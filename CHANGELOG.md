@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-07
+
+### Added
+
+- **AI with your subscription instead of an API key**: OpenAI, Anthropic and Gemini each let you choose between an API key and the vendor's own command-line tool (Codex CLI, Claude Code, Gemini CLI). With the CLI, commit messages, reviews and Ask AI use the plan you already pay for: no key to paste, no API bill. The app says whether the tool is installed and signed in, installs it with one click when it is missing (needs Node.js), and opens a terminal to sign in.
+- **Ollama and LM Studio found by themselves**: under OpenAI-compatible, the app looks for both on this computer. **Use** fills in the server address and lists the models you have downloaded (read with `ollama list` and `lms ls`), so you pick one instead of typing its name. **Start server** starts a server that is installed but not running. The API key is optional for local servers.
+
+### Fixed
+
+- A folder that holds a second Git repository inside it (a subfolder with its own `.git`) no longer breaks staging. The subfolder is marked "Separate repo", Stage and Stage all skip it, and a notice offers to open it as its own repository or to add it to `.gitignore`. Before, staging it once turned it into a broken link and every later stage of its files failed.
+
+### Changed
+
+- Clearer wording in the app and the guide: menu paths, ranges and the AI button are written the same way everywhere.
+
 ## [1.4.1] - 2026-11-26
 
 ### Fixed
