@@ -1,4 +1,4 @@
-//! Minimal glob → regex translation for rule matching.
+//! Minimal glob -> regex translation for rule matching.
 //!
 //! - `**` matches any number of path segments (including none: `a/**/b` matches `a/b`, and a
 //!   trailing `/**` also matches the directory itself),
@@ -28,11 +28,11 @@ pub fn to_regex_source(pattern: &str) -> String {
                 let after = i + 2;
                 let at_segment_start = i == 0 || chars[i - 1] == '/';
                 if at_segment_start && chars.get(after) == Some(&'/') {
-                    // `**/` → zero or more whole segments.
+                    // `**/` -> zero or more whole segments.
                     out.push_str("(?:[^/]*/)*");
                     i = after + 1;
                 } else if at_segment_start && after == chars.len() && i > 0 {
-                    // Trailing `/**` → the directory itself or anything below it.
+                    // Trailing `/**` -> the directory itself or anything below it.
                     out.pop();
                     out.push_str("(?:/.*)?");
                     i = after;

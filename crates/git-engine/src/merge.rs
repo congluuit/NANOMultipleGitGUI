@@ -175,7 +175,7 @@ mod tests {
     use crate::ops::{FailureKind, abort_operation, current_operation};
     use crate::progress::test_support::TestRepo;
 
-    /// main: init → m1; topic: init → t1 (no conflict between them).
+    /// main: init -> m1; topic: init -> t1 (no conflict between them).
     fn diverged() -> TestRepo {
         let r = TestRepo::new();
         r.git(&["switch", "-q", "-c", "topic"]);

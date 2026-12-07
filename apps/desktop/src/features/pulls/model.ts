@@ -1,7 +1,7 @@
 /** Pure helpers of the pull / merge request feature (Phase 4.1). No React, no IPC. */
 import type { Account, Provider, ProviderFamily, PullComment, PullSide } from "@/ipc";
 
-/** "PR" on GitHub, "MR" on GitLab (unknown family → "PR"). */
+/** "PR" on GitHub, "MR" on GitLab (unknown family -> "PR"). */
 export const shortTerm = (family: ProviderFamily | null | undefined) =>
   family === "gitlab" ? "MR" : "PR";
 
@@ -20,7 +20,7 @@ export function familyOfAccount(
   return kind === "gitlab" || kind === "gitlabSelfHosted" ? "gitlab" : "github";
 }
 
-// ── Unified diff ────────────────────────────────────────────────────────────────────────────
+// Unified diff
 
 export type PatchRow =
   | { kind: "hunk"; text: string }
@@ -79,7 +79,7 @@ export function rowAnchor(
   };
 }
 
-// ── Comment threads ─────────────────────────────────────────────────────────────────────────
+// Comment threads
 
 export interface Thread {
   id: string;
@@ -159,7 +159,7 @@ export function timeline(comments: readonly PullComment[]): PullComment[] {
   });
 }
 
-// ── Display ─────────────────────────────────────────────────────────────────────────────────
+// Display
 
 /** `owner:branch` for a branch of another project, else the branch. */
 export function branchLabel(branch: string, repo: string | null, base: string): string {
@@ -167,7 +167,7 @@ export function branchLabel(branch: string, repo: string | null, base: string): 
   return `${repo.split("/")[0]}:${branch}`;
 }
 
-/** Comma / whitespace separated names → list (no empty, no `@`, no duplicates). */
+/** Comma / whitespace separated names -> list (no empty, no `@`, no duplicates). */
 export function splitNames(text: string): string[] {
   const out: string[] = [];
   for (const raw of text.split(/[\s,]+/)) {

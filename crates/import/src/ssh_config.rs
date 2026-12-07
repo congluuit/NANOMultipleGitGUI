@@ -1,4 +1,4 @@
-//! `~/.ssh/config` scanner: `Host` blocks → SSH host ↔ key suggestions.
+//! `~/.ssh/config` scanner: `Host` blocks -> SSH host ↔ key suggestions.
 //!
 //! Follows `ssh_config(5)`: case-insensitive keywords, `Keyword value` or `Keyword=value`,
 //! quoted arguments, first obtained value wins (except `IdentityFile`, which accumulates),
@@ -47,7 +47,7 @@ pub struct SuggestedSshHost {
     pub identity_files: Vec<SuggestedKeyFile>,
     pub identities_only: Option<bool>,
     pub provider: ProviderKind,
-    /// `HostName` differs from the alias (`github.com-work` → `github.com`).
+    /// `HostName` differs from the alias (`github.com-work` -> `github.com`).
     pub is_alias: bool,
     pub wildcard: bool,
     pub notes: Vec<SuggestionNote>,

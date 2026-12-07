@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { openBackupDialog } from "./store";
 
-/** Phase 6.3: "Export configuration…" / "Import configuration…" in Account manager → Accounts. */
+/** Phase 6.3: "Export configuration…" / "Import configuration…" in Account manager -> Accounts. */
 export function AccountsBackupButtons({ canExport }: { canExport: boolean }) {
   const { t } = useTranslation();
   return (

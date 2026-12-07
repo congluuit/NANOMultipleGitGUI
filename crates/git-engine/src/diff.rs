@@ -130,15 +130,14 @@ pub struct LineSelection {
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub enum PatchAction {
-    /// Unstaged lines → index.
+    /// Unstaged lines -> index.
     Stage,
-    /// Staged lines → back out of the index.
+    /// Staged lines -> back out of the index.
     Unstage,
-    /// Unstaged lines → removed from the working tree.
+    /// Unstaged lines -> removed from the working tree.
     Discard,
 }
 
-// ---------------------------------------------------------------------------------------------
 // Raw unified-diff model (bytes are kept as-is so patches round-trip any encoding/line ending).
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -180,7 +179,7 @@ fn looks_binary(bytes: &[u8]) -> bool {
     bytes[..bytes.len().min(BINARY_SNIFF)].contains(&0)
 }
 
-/// `-12,3` / `+4` → (start, count).
+/// `-12,3` / `+4` -> (start, count).
 fn parse_range(s: &str) -> Option<(u32, u32)> {
     let s = &s[1..];
     match s.split_once(',') {

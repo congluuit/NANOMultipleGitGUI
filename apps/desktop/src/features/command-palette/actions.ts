@@ -37,7 +37,7 @@ import { queryClient } from "@/lib/queryClient";
 import { useGraphStore } from "@/stores/graph";
 import { EMPTY_DRAFT, useWorktreeStore } from "@/stores/worktree";
 
-// ── Confirmations shown by `PaletteConfirmHost` ─────────────────────────────────────────────
+// Confirmations shown by `PaletteConfirmHost`
 
 export type PaletteConfirm =
   | { kind: "force"; repoId: number; plan: PushRequest; refs: RepoRefs }
@@ -70,7 +70,7 @@ export const usePaletteConfirm = create<ConfirmState>()((set) => ({
   set: (confirm) => set({ confirm }),
 }));
 
-// ── Remote ──────────────────────────────────────────────────────────────────────────────────
+// Remote
 
 // One-shot "… as" overrides (switcher) are taken right before each command starts.
 
@@ -148,7 +148,7 @@ async function gitPush(repoId: number, p: PushRequest, shot: OneShot | null) {
     `${p.remote}/${p.remoteBranch ?? p.branch}`,
     shot,
   );
-  // Phase 4.1: a new branch on GitHub/GitLab → offer "Create PR/MR".
+  // Phase 4.1: a new branch on GitHub/GitLab -> offer "Create PR/MR".
   if (s && !s.upToDate && p.setUpstream) void offerCreatePull(repoId, p.remote, p.branch);
   return s;
 }
@@ -233,7 +233,7 @@ export function confirmLfsPush(repoId: number, p: PushRequest, shot: OneShot | n
   return runLfsPush(repoId, p.remote, p.branch, () => void gitPush(repoId, p, shot), null, shot);
 }
 
-// ── Focus helpers ───────────────────────────────────────────────────────────────────────────
+// Focus helpers
 
 const byLabel = (label: string) => `[aria-label="${label.replace(/["\\]/g, "\\$&")}"]`;
 

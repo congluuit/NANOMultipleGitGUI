@@ -63,7 +63,7 @@ describe("stageWithProgress", () => {
     const stage = vi.spyOn(commands, "stageFiles").mockImplementation(async () => {
       seen.push(useStageProgress.getState().byRepo[3]?.doneFiles ?? -1);
       quiet.push(isQuiet(3));
-      return null;
+      return [];
     });
     const ok = await stageWithProgress(3, many(CHUNK_FILES * 2 + 5));
     expect(ok).toBe(true);
@@ -77,7 +77,7 @@ describe("stageWithProgress", () => {
   it("stops between chunks when cancelled", async () => {
     const stage = vi.spyOn(commands, "stageFiles").mockImplementation(async () => {
       cancelStaging(4);
-      return null;
+      return [];
     });
     const ok = await stageWithProgress(4, many(CHUNK_FILES * 3));
     expect(ok).toBe(false);

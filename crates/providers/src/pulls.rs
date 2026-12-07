@@ -159,7 +159,7 @@ pub enum PullMergeState {
     Unstable,
     /// Draft pull requests cannot be merged.
     Draft,
-    /// The provider is still computing it — ask again in a moment.
+    /// The provider is still computing it: ask again in a moment.
     Checking,
     /// Already merged / closed, or not reported.
     Unknown,

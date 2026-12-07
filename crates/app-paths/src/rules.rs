@@ -5,7 +5,7 @@
 //!   that subfolder must be empty or new. Our folders therefore never share a folder with the
 //!   user's files, so "clear cache" / "delete old logs" can only ever touch app files.
 //! - It must not be inside, nor contain, any current or default app folder (log, cache, data,
-//!   the pointer's folder) — this also forbids moving a folder into itself.
+//!   the pointer's folder): this also forbids moving a folder into itself.
 //! - The default location of the kind is always accepted (the app owns it), even if not empty.
 //! - It must be writable (probe file) and have room for the data plus a margin.
 

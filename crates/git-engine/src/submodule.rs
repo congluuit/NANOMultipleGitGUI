@@ -1,5 +1,5 @@
 //! Submodules (PLAN §5.9): listing with the recorded vs checked-out commit and the state inside
-//! each submodule, and the usual operations — init + update (with progress and cancel), update
+//! each submodule, and the usual operations: init + update (with progress and cancel), update
 //! to the recorded commit, sync URLs, add, deinit and remove.
 //!
 //! The list is built without parsing `git submodule status` (whose output is not NUL-safe):
@@ -131,7 +131,7 @@ pub fn parse_gitmodules(raw: &[u8]) -> Vec<ModuleConfig> {
     out
 }
 
-/// Gitlinks (`mode 160000`) of `git ls-files --stage -z`: path → (recorded oid, conflicted).
+/// Gitlinks (`mode 160000`) of `git ls-files --stage -z`: path -> (recorded oid, conflicted).
 pub fn parse_gitlinks(raw: &[u8]) -> HashMap<String, (String, bool)> {
     let mut out: HashMap<String, (String, bool)> = HashMap::new();
     for entry in raw.split(|b| *b == 0).filter(|e| !e.is_empty()) {
@@ -160,7 +160,7 @@ pub fn parse_gitlinks(raw: &[u8]) -> HashMap<String, (String, bool)> {
     out
 }
 
-/// Submodule flags of `git status --porcelain=v2 -z`: path → (modified, untracked).
+/// Submodule flags of `git status --porcelain=v2 -z`: path -> (modified, untracked).
 pub fn parse_status_flags(raw: &[u8]) -> HashMap<String, (bool, bool)> {
     let mut out = HashMap::new();
     let mut it = raw.split(|b| *b == 0).filter(|e| !e.is_empty());

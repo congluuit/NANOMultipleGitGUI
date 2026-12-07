@@ -1,7 +1,7 @@
 pub mod accounts;
 // Phase 6.4: AI commit message suggestions (Ollama local / user API keys).
 mod ai;
-// Phase 3B.3: log / cache / app-data folders (Settings → Storage).
+// Phase 3B.3: log / cache / app-data folders (Settings -> Storage).
 mod app_paths;
 pub mod auth;
 // Phase 6.3 / 6.6: encrypted account export/import, full backup/restore.
@@ -106,6 +106,7 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
             worktree::stage_files,
             worktree::unstage_files,
             worktree::stage_all,
+            worktree::worktree_ignore_nested,
             worktree::unstage_all,
             worktree::discard_files,
             worktree::apply_lines,
@@ -347,7 +348,7 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
             updater::updater_install,
             updater::updater_skip_version,
             updater::updater_set_channel,
-            // Phase 3B.3: Settings → Storage (log / cache / app-data folders).
+            // Phase 3B.3: Settings -> Storage (log / cache / app-data folders).
             app_paths::storage_overview,
             app_paths::storage_status,
             app_paths::storage_check_target,
@@ -363,7 +364,7 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
             branch_switch::branch_switch_restore,
             branch_switch::branch_switch_prefs_get,
             branch_switch::branch_switch_prefs_set,
-            // Phase 6.2 / 6.5: custom themes, personal notes, Settings → Storage summary.
+            // Phase 6.2 / 6.5: custom themes, personal notes, Settings -> Storage summary.
             user_data::custom_theme_list,
             user_data::custom_theme_save,
             user_data::custom_theme_delete,
@@ -397,6 +398,11 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
             ai::ai_ollama_start,
             ai::ai_ollama_pull,
             ai::ai_ollama_delete,
+            ai::ai_cli_status,
+            ai::ai_cli_install,
+            ai::ai_cli_login,
+            ai::ai_local_services,
+            ai::ai_local_start,
             // "Hỏi AI" about an error, chats kept on this computer.
             ai::chat::ai_chat_list,
             ai::chat::ai_chat_send,

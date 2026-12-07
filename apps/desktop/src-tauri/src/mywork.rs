@@ -1,5 +1,5 @@
 //! "My work" panel (Phase 4.2): PR/MRs waiting for my review, my PR/MRs and issues assigned to
-//! me, gathered from every account that has a token — one task per account, so a failing
+//! me, gathered from every account that has a token: one task per account, so a failing
 //! account (expired token, rate limit, offline instance) only marks its own row.
 
 use std::collections::HashMap;

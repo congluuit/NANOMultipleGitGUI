@@ -1,4 +1,4 @@
-// Phase 6.2: custom themes — presets, token groups, contrast checks (pure logic).
+// Phase 6.2: custom themes, presets, token groups, contrast checks (pure logic).
 import type { CustomTheme } from "@/ipc";
 import { expandHex } from "@/theme/color";
 import { AA_NON_TEXT, CONTRAST_RULES, contrastRatio, type ContrastRule } from "@/theme/contrast";
@@ -148,7 +148,7 @@ export function isPresetId(id: string | null | undefined): id is PresetId {
   return id === "hc-dark" || id === "hc-light";
 }
 
-/** `#rgb` / `#rrggbb` (any case, spaces around) → lowercase `#rrggbb`; `null` otherwise. */
+/** `#rgb` / `#rrggbb` (any case, spaces around) -> lowercase `#rrggbb`; `null` otherwise. */
 export function normalizeHex(value: string): string | null {
   let v = value.trim();
   if (!v.startsWith("#")) v = `#${v}`;
@@ -237,7 +237,7 @@ type TokenName =
   | "info"
   | `lane-${0 | 1 | 2 | 3 | 4 | 5 | 6 | 7}`;
 
-/** i18n key suffix of a token: `--surface-2` → `surface-2`. */
+/** i18n key suffix of a token: `--surface-2` -> `surface-2`. */
 export function tokenKey(token: ThemeToken): TokenName {
   return token.slice(2) as TokenName;
 }

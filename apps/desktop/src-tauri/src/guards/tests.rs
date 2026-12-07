@@ -21,7 +21,7 @@ use crate::accounts::commands::{
 
 const MIB_USIZE: usize = 1024 * 1024;
 
-// ----- pure builders -------------------------------------------------------------------------
+// pure builders
 
 fn account(id: &str, provider: &str, username: &str) -> Account {
     Account {
@@ -202,7 +202,7 @@ fn unbound_unverified_and_signing() {
     let [CommitFinding::Unbound { suggestions }] = report.findings.as_slice() else {
         panic!("{:?}", report.findings);
     };
-    // Both accounts are on github.com; neither owns `acme-corp` → work via org domain first.
+    // Both accounts are on github.com; neither owns `acme-corp` -> work via org domain first.
     assert_eq!(suggestions[0].account_id, "work");
     assert_eq!(suggestions.len(), 2);
 
@@ -352,7 +352,7 @@ fn push_report_levels_mismatch_and_blocking() {
     assert!(r.findings.is_empty() && !r.blocked);
 }
 
-// ----- end to end ----------------------------------------------------------------------------
+// end to end
 
 struct World {
     tmp: tempfile::TempDir,
@@ -525,7 +525,7 @@ async fn commit_guard_end_to_end_with_provider_emails() {
     let http =
         nanomgg_providers::build_http_client(&nanomgg_providers::HttpConfig::default()).unwrap();
 
-    // Rule → work account: clean. (The emails mock answers for any token and expects a single
+    // Rule -> work account: clean. (The emails mock answers for any token and expects a single
     // call, kept for the personal account below, so this run skips the API.)
     let mut facts = commit_facts(&w.st, id).unwrap();
     assert_eq!(facts.bound.as_ref().unwrap().account_id, w.work);
@@ -579,7 +579,7 @@ async fn commit_guard_end_to_end_with_provider_emails() {
     let again = commit_guard_impl(commit_facts(&w.st, id).unwrap(), Some(&http)).await;
     assert_eq!(again.findings, report.findings);
 
-    // Offline: no http client → emails skipped, mismatch still reported.
+    // Offline: no http client -> emails skipped, mismatch still reported.
     let offline = commit_guard_impl(commit_facts(&w.st, id).unwrap(), None).await;
     assert!(!offline.emails_checked);
     assert_eq!(offline.findings.len(), 1);
@@ -644,7 +644,7 @@ async fn push_guard_end_to_end_permission_blobs_and_fix() {
     assert_eq!(report.heavy_blobs[0].level, GuardLevel::Block);
     assert!(report.blocked && report.is_current && report.rewritable);
 
-    // Network failure → unknown, not blocking.
+    // Network failure -> unknown, not blocking.
     let facts = push_facts(&w.st, id, "origin", "main", None)
         .unwrap()
         .unwrap();
@@ -675,7 +675,7 @@ async fn push_guard_end_to_end_permission_blobs_and_fix() {
             .any(|f| matches!(f, PushFinding::PermissionDenied { .. }))
     );
 
-    // Fix authors on every unpushed commit → no more mismatch; the backup can undo it.
+    // Fix authors on every unpushed commit -> no more mismatch; the backup can undo it.
     let before = w.git(&root, &["rev-parse", "HEAD"]);
     let out = fix_authors_impl(&w.st, id, "origin", "main", FixAuthorMode::RewriteUnpushed)
         .unwrap()

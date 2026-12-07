@@ -1,7 +1,7 @@
 //! SQLite storage and schema migrations.
 //!
 //! Holds non-secret app data only: settings, repos, and (schema v3) providers, accounts,
-//! identities, SSH key metadata, rules, repo bindings and workspaces — see [`accounts`].
+//! identities, SSH key metadata, rules, repo bindings and workspaces: see [`accounts`].
 //! Secrets live in the OS keychain and are referenced from here by id.
 
 pub mod accounts;

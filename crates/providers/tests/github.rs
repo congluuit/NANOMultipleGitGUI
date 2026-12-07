@@ -236,7 +236,7 @@ async fn search_reports_total_and_next_page() {
         .unwrap();
     assert_eq!(page.total, Some(321));
     assert_eq!(page.next_page, Some(2));
-    // No `permissions` in search results → at least readable.
+    // No `permissions` in search results -> at least readable.
     assert_eq!(page.repos[0].permissions.level, AccessLevel::Read);
     assert!(
         client(&server)
@@ -431,7 +431,7 @@ async fn timeouts_and_network_errors() {
     );
     assert_eq!(c.current_user().await.unwrap_err(), ProviderError::Timeout);
 
-    // A port nobody listens on any more → connection refused. (wiremock pools its servers, so
+    // A port nobody listens on any more -> connection refused. (wiremock pools its servers, so
     // a dropped MockServer would still answer.)
     let dead = {
         let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();

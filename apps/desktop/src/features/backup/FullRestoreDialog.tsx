@@ -23,7 +23,7 @@ import { pickOpenPath } from "./files";
 import { FileRow, ProblemBox } from "./parts";
 import { useBackupUi } from "./store";
 
-/** Phase 6.6: Settings → Backup & restore → "Restore from backup…". */
+/** Phase 6.6: Settings -> Backup & restore -> "Restore from backup…". */
 export function FullRestoreDialog() {
   const open = useBackupUi((s) => s.dialog === "fullRestore");
   const close = useBackupUi((s) => s.close);

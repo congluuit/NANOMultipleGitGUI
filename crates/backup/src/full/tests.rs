@@ -79,7 +79,7 @@ fn source(root: &Path) -> (PathBuf, Storage, MemorySecretStore) {
     (data, storage, secrets)
 }
 
-/// Payload → encrypted file → payload, like the app does.
+/// Payload -> encrypted file -> payload, like the app does.
 fn through_file(payload: &FullPayload) -> (BackupInfo, FullPayload) {
     let json = Zeroizing::new(serde_json::to_vec(payload).unwrap());
     let file = crypto::seal(BackupKind::Full, &json, PW, "1.0.0", KdfCost::TEST).unwrap();

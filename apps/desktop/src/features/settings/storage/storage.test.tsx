@@ -141,7 +141,7 @@ describe("Storage dialog", () => {
     const cache = screen.getByTestId("storage-cache");
     expect(within(cache).getByText("Tùy chỉnh")).toBeInTheDocument();
     expect(within(cache).getByRole("button", { name: /Về mặc định/ })).toBeEnabled();
-    // Measuring hit its time limit → lower bound.
+    // Measuring hit its time limit -> lower bound.
     const data = screen.getByTestId("storage-data");
     expect(within(data).getByText("≥ 512 KB · 5 file")).toBeInTheDocument();
     expect(within(data).queryByRole("button", { name: /Xóa/ })).toBeNull();

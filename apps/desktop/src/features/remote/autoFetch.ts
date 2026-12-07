@@ -28,7 +28,7 @@ export const useLastFetch = create<LastFetchState>((set) => ({
  * Keeps ahead / behind counts current so "pull before you push" is visible: fetches the
  * remotes of the open repository on open, every few minutes and when the window regains focus.
  *
- * Only remotes bound to an account with a stored token are fetched — their credentials come from
+ * Only remotes bound to an account with a stored token are fetched: their credentials come from
  * the app's helper, so a background fetch can never pop up a password prompt. Quiet: no queue
  * item; a failure simply leaves the counts as they were. When it brought something new, a
  * short summary says so (unless another message is on screen).

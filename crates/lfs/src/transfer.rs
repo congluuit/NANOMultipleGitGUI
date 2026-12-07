@@ -41,7 +41,7 @@ use crate::LfsError;
 use crate::setup::normalize_path;
 use progress::{ProgressFile, ProgressTracker, parse_progress_line};
 
-/// Tunables passed as `-c` to each command (Settings → LFS, overridable per repository).
+/// Tunables passed as `-c` to each command (Settings -> LFS, overridable per repository).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]

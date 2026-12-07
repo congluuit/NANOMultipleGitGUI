@@ -166,7 +166,7 @@ impl Provider {
         vec![Self::github_com(), Self::gitlab_com()]
     }
 
-    /// `host[:port]` of the base URL — what the credential server compares requests against.
+    /// `host[:port]` of the base URL, what the credential server compares requests against.
     pub fn host(&self) -> Option<String> {
         url::RemoteUrl::parse(&self.base_url)
             .filter(|u| !u.is_local())
@@ -428,7 +428,7 @@ db_enum!(BindingSource {
     Clone => "clone",
 });
 
-/// Repo → account binding, either for one remote or (remote `None`) as the repo default.
+/// Repo -> account binding, either for one remote or (remote `None`) as the repo default.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
@@ -436,7 +436,7 @@ pub struct RepoBinding {
     pub repo_id: i64,
     pub remote_name: Option<String>,
     pub account_id: String,
-    /// `None` → the account's default identity.
+    /// `None` -> the account's default identity.
     pub identity_id: Option<String>,
     /// Preferred transport for clone/new remotes; existing remotes follow their URL.
     pub transport: Option<Transport>,

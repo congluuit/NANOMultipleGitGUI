@@ -1,4 +1,4 @@
-/** Phase 6.7: Full Guide — English. Keep the same structure as `vi.ts`. `**x**` = bold. */
+/** Phase 6.7: Full Guide, English. Keep the same structure as `vi.ts`. `**x**` = bold. */
 import type { GuideTopic } from "./types";
 
 export const guideEn: GuideTopic[] = [
@@ -27,7 +27,7 @@ export const guideEn: GuideTopic[] = [
           },
           {
             kind: "tip",
-            text: "The first time you open the app, the short **Getting started** wizard checks that Git is installed and helps you add accounts. You can run it again from **Settings → Getting started**.",
+            text: "The first time you open the app, the short **Getting started** wizard checks that Git is installed and helps you add accounts. You can run it again from **Settings > Getting started**.",
           },
         ],
       },
@@ -104,7 +104,7 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Click **+** → **New repository…** and choose (or create) an empty folder.",
+              "Click **+** > **New repository…** and choose (or create) an empty folder.",
               "Keep the initial branch name (usually main) and click **Create repository**.",
               "The **New project** strip under the toolbar walks you through the rest: pick files in the Changes panel, write a message and click **Commit**.",
               "Click **Publish** (the Push button becomes Publish while the repository has no remote): choose the account, where to create it (your account or an organization / group), the name, Private / Public, then **Create and push**. The app creates an empty repository on GitHub / GitLab, adds it as remote origin bound to that account and pushes your branch.",
@@ -125,7 +125,7 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Click **+** → **Clone repository…**.",
+              "Click **+** > **Clone repository…**.",
               "Search the list (it shows the repositories of every signed-in account) or paste a URL in **Or paste URL**. The app guesses the right account; change it under **Account** if needed.",
               "Choose the **Folder**. Under **Options** you can also download submodules, make a shallow copy or choose which LFS files to download.",
               "Click **Clone**. Progress shows in the dialog; you can cancel at any time (the half-downloaded folder is removed).",
@@ -143,7 +143,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "With more than one repository open, **All repos** in the toolbar (or command palette → **All repositories…**) lists every open repository with its branch, the commits to pull or push, uncommitted changes and stashes. Click a row to go to that repository.",
+            text: "With more than one repository open, **All repos** in the toolbar (or command palette > **All repositories…**) lists every open repository with its branch, the commits to pull or push, uncommitted changes and stashes. Click a row to go to that repository.",
           },
           {
             kind: "list",
@@ -168,7 +168,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "In a very big repository you can keep only the folders you work on: command palette → **Sparse checkout (keep only some folders)…**, tick the folders, **Keep**. The other folders leave your disk but stay in the repository; **Turn off** brings every file back.",
+            text: "In a very big repository you can keep only the folders you work on: command palette > **Sparse checkout (keep only some folders)…**, tick the folders, **Keep**. The other folders leave your disk but stay in the repository; **Turn off** brings every file back.",
           },
         ],
       },
@@ -206,7 +206,7 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Open **Settings** (gear on the toolbar) → **Manage accounts…** → tab **Accounts** → **Add account**.",
+              "Open **Settings** (gear on the toolbar) > **Manage accounts…** > tab **Accounts** > **Add account**.",
               "Choose where the account lives: GitHub.com, GitHub Enterprise, GitLab.com or a self-hosted GitLab. Gitea / Forgejo, Bitbucket and Azure DevOps sign in with an access token; for Bitbucket and Azure DevOps the app uses the account for push, pull and clone and does not show pull requests or issues yet.",
               "Choose how to sign in: a short device code typed on the website, signing in with the browser, or pasting a personal access token (PAT).",
             ],
@@ -233,7 +233,7 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "list",
             items: [
-              "**Rules** (account manager → tab **Rules**) pick the account automatically, for example “everything from github.com/my-company uses the Work account”. They are checked from top to bottom.",
+              "**Rules** (account manager > tab **Rules**) pick the account automatically, for example “everything from github.com/my-company uses the Work account”. They are checked from top to bottom.",
               "Each account can have several **commit identities** (name + email written into commits). E.g. a work email and a personal one.",
               "A repository can use a different account per remote (shown under **Per remote** in the pill).",
             ],
@@ -270,7 +270,7 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Account manager → tab **Accounts** → **SSH keys…** on the account.",
+              "Account manager > tab **Accounts** > **SSH keys…** on the account.",
               "**Generate key** (or **Import from file…**), then **Upload to provider** and **Test connection**.",
             ],
           },
@@ -296,7 +296,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Moving to another computer? Account manager → tab **Accounts** → **Export configuration…** saves your accounts, identities and rules to a file protected by a password you choose. On the other computer use **Import configuration…** with the same password. See also “Backup & moving to a new computer”.",
+            text: "Moving to another computer? Account manager > tab **Accounts** > **Export configuration…** saves your accounts, identities and rules to a file protected by a password you choose. On the other computer use **Import configuration…** with the same password. See also “Backup & moving to a new computer”.",
           },
         ],
       },
@@ -324,7 +324,7 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "list",
             items: [
-              "Right panel → **Unstaged**: click **Stage** on a file (or **Stage all**).",
+              "Right panel > **Unstaged**: click **Stage** on a file (or **Stage all**).",
               "Staged by mistake? Under **Staged** click **Unstage** (or **Unstage all**).",
               "Click a file name to open its diff (what changed, line by line). In the diff you can stage only a hunk or only some lines: click the lines, then **Stage N lines**.",
               "**Undo** on an unstaged file throws away your edits to it (asks first; this cannot be undone).",
@@ -435,13 +435,13 @@ export const guideEn: GuideTopic[] = [
       },
       {
         id: "ai",
-        title: "Commit messages written by AI ✨",
+        title: "Commit messages written by AI",
         blocks: [
           {
             kind: "steps",
             items: [
-              "Turn it on once: **Settings → AI commit messages → AI settings…**, switch on **Turn on AI commit messages** and choose where the AI runs (your computer with Ollama, free and private, or a service such as OpenAI with your own API key).",
-              "Stage your files, then click **✨** next to the summary box. The suggestion fills the message. Read it and change it before committing.",
+              "Turn it on once: **Settings > AI commit messages > AI settings…**, switch on **Turn on AI commit messages** and choose where the AI runs (your computer with Ollama, free and private, or a service such as OpenAI with your own API key).",
+              "Stage your files, then click the **AI** button (pen icon) next to the summary box. The suggestion fills the message. Read it and change it before committing.",
             ],
           },
           {
@@ -456,7 +456,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "When AI is on, the magnifier button next to the summary box (or command palette → **AI review of my changes…**) asks the AI to look for mistakes in what you are about to commit: bugs, leftover debug code, secrets, files committed by accident.",
+            text: "When AI is on, the magnifier button next to the summary box (or command palette > **AI review of my changes…**) asks the AI to look for mistakes in what you are about to commit: bugs, leftover debug code, secrets, files committed by accident.",
           },
           {
             kind: "warn",
@@ -471,9 +471,9 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "list",
             items: [
-              "Right-click a commit → **Save as patch…** writes the commit to a file you can send to someone.",
-              "Command palette → **Save uncommitted changes as a patch…** does the same for work you have not committed.",
-              "Command palette → **Apply a patch file…** shows what the file contains first, then applies it as changes (you commit them yourself) or as the original commits.",
+              "Right-click a commit > **Save as patch…** writes the commit to a file you can send to someone.",
+              "Command palette > **Save uncommitted changes as a patch…** does the same for work you have not committed.",
+              "Command palette > **Apply a patch file…** shows what the file contains first, then applies it as changes (you commit them yourself) or as the original commits.",
             ],
           },
         ],
@@ -508,7 +508,7 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Click **Branch** on the toolbar (or right-click a commit → **Create branch here…**).",
+              "Click **Branch** on the toolbar (or right-click a commit > **Create branch here…**).",
               "Type a name without spaces, e.g. feature/login, keep **Check out the new branch** ticked and click **Create**.",
             ],
           },
@@ -534,7 +534,7 @@ export const guideEn: GuideTopic[] = [
             items: [
               "**Stash changes, then switch** (recommended): your changes are put aside safely (in a stash named “nanomgg-autostash: <branch>”), the switch happens, and when you come back to that branch they are **put back automatically**.",
               "**Bring the changes along**: the changes follow you to the other branch. If Git refuses because they would overwrite files there, the app tells you and offers the first option.",
-              "Tick **Remember my choice** to stop asking. Change it later in **Settings → Branch switching** (Always ask / Always stash / Always bring along, and turn automatic restore on or off).",
+              "Tick **Remember my choice** to stop asking. Change it later in **Settings > Branch switching** (Always ask / Always stash / Always bring along, and turn automatic restore on or off).",
             ],
           },
           {
@@ -564,11 +564,11 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "list",
             items: [
-              "Right-click a branch → **Merge into <current>…**, choose how to merge, then **Merge**.",
+              "Right-click a branch > **Merge into <current>…**, choose how to merge, then **Merge**.",
               "**Conflict forecast**: while you choose how to merge, the dialog checks in the background whether the merge will conflict and names the files. Nothing in your folder changes. The rebase dialog shows the same check as an estimate, because a rebase replays commits one by one. To check without opening the dialog, right-click a branch and choose **Check for conflicts with <current>**. Needs Git 2.38 or newer.",
-              "Right-click → **Rebase <current> onto <branch>**. The app makes a backup first, so you can always undo.",
+              "Right-click > **Rebase <current> onto <branch>**. The app makes a backup first, so you can always undo.",
               "**Drag & drop**: drag a branch in the left panel (or its label in the graph) onto another branch, then choose Fast-forward, Merge or Rebase.",
-              "**Interactive rebase** (right-click a commit → **Interactive rebase from here…**): reorder commits by dragging (or Alt+↑ / Alt+↓), and choose pick / reword / squash / fixup / drop / edit for each one.",
+              "**Interactive rebase** (right-click a commit > **Interactive rebase from here…**): reorder commits by dragging (or Alt+↑ / Alt+↓), and choose pick / reword / squash / fixup / drop / edit for each one.",
             ],
           },
           {
@@ -583,7 +583,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Right-click the branch → **Rename…** or **Delete…**. You cannot delete the branch you are on. Switch to another one first. Deleting a branch whose commits are not merged anywhere asks again (**Delete anyway**). The branch menu can also delete the copy on the server, or both.",
+            text: "Right-click the branch > **Rename…** or **Delete…**. You cannot delete the branch you are on. Switch to another one first. Deleting a branch whose commits are not merged anywhere asks again (**Delete anyway**). The branch menu can also delete the copy on the server, or both.",
           },
         ],
       },
@@ -670,7 +670,7 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Click a file under **Conflicts** → **Resolve conflict**.",
+              "Click a file under **Conflicts** > **Resolve conflict**.",
               "At the top, “mine” and “theirs” side by side (read-only); at the bottom, the **Result** that will be saved. For each block click **Take** mine, **Take** theirs or **Take both**, or type in the result directly. ‹ › jump between blocks.",
               "Click **Save & mark resolved**. The next conflicted file opens by itself.",
               "When none are left, click **Continue** in the yellow bar (or **Abort** to go back to how things were before).",
@@ -719,7 +719,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Press Ctrl+F (or click the search box above the graph) and type words from the message, an author or a SHA. Enter / Shift+Enter jump to the next / previous match. Command palette → **Go to commit by SHA…** jumps directly.",
+            text: "Press Ctrl+F (or click the search box above the graph) and type words from the message, an author or a SHA. Enter / Shift+Enter jump to the next / previous match. Command palette > **Go to commit by SHA…** jumps directly.",
           },
         ],
       },
@@ -730,8 +730,8 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "list",
             items: [
-              "Right-click a file (in **Changes** or in **Commit details**) → **File history**: every commit that changed it.",
-              "→ **Blame (who changed each line)**: each line with the commit and author that last changed it; click a line to see that commit in the graph.",
+              "Right-click a file (in **Changes** or in **Commit details**) > **File history**: every commit that changed it.",
+              " >  **Blame (who changed each line)**: each line with the commit and author that last changed it; click a line to see that commit in the graph.",
               "In file history, **View file at this commit** shows the whole file as it was then.",
             ],
           },
@@ -743,7 +743,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Deleted a branch or reset too far? Command palette → **Find a lost commit (reflog)…** lists everywhere HEAD has been. Find the commit, then **Branch** creates a branch on it and the work is back.",
+            text: "Deleted a branch or reset too far? Command palette > **Find a lost commit (reflog)…** lists everywhere HEAD has been. Find the commit, then **Branch** creates a branch on it and the work is back.",
           },
         ],
       },
@@ -754,7 +754,7 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Right-click an old commit where it still worked → **Find the commit that broke it → It still worked here**.",
+              "Right-click an old commit where it still worked > **Find the commit that broke it > It still worked here**.",
               "The app checks out a commit in the middle. Run your project and click **It works** or **It is broken** in the blue bar (**Cannot test** when that commit does not build).",
               "After a few rounds the bar names the first broken commit. **Finish** takes you back to where you started.",
             ],
@@ -767,7 +767,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Command palette → **Repository statistics…** shows the number of commits and authors, commits per week over the last year, the most active authors and the files that change most.",
+            text: "Command palette > **Repository statistics…** shows the number of commits and authors, commits per week over the last year, the most active authors and the files that change most.",
           },
         ],
       },
@@ -792,7 +792,7 @@ export const guideEn: GuideTopic[] = [
             items: [
               "**Stash** on the toolbar: put your changes aside (optionally with a message and new files included).",
               "**Pop** on the toolbar: bring back the latest stash and remove it from the list.",
-              "Left panel → **Stashes**: double-click a stash to see its files; right-click it to **Apply** (keep it in the list), **Pop** or **Drop** it.",
+              "Left panel > **Stashes**: double-click a stash to see its files; right-click it to **Apply** (keep it in the list), **Pop** or **Drop** it.",
             ],
           },
           {
@@ -844,7 +844,7 @@ export const guideEn: GuideTopic[] = [
           },
           {
             kind: "p",
-            text: "Left panel → **LFS** shows whether the repository uses LFS and which file patterns it tracks. **Manage LFS…** opens the Git LFS window: **Overview** (where files are stored, quota, sizes), **Files** (download files that are only pointers), **Locks** (lock a file so others do not edit it at the same time), **Patterns**, **Maintenance** (free disk space, check integrity).",
+            text: "Left panel > **LFS** shows whether the repository uses LFS and which file patterns it tracks. **Manage LFS…** opens the Git LFS window: **Overview** (where files are stored, quota, sizes), **Files** (download files that are only pointers), **Locks** (lock a file so others do not edit it at the same time), **Patterns**, **Maintenance** (free disk space, check integrity).",
           },
         ],
       },
@@ -863,7 +863,7 @@ export const guideEn: GuideTopic[] = [
           },
           {
             kind: "p",
-            text: "**Manage LFS… → Overview** explains this for the current repository: the server and its quota table, the usage the server reports when its API allows it (GitLab project statistics, GitHub billing), the total size of the LFS files, the largest files and how to clean up.",
+            text: "**Manage LFS… > Overview** explains this for the current repository: the server and its quota table, the usage the server reports when its API allows it (GitLab project statistics, GitHub billing), the total size of the LFS files, the largest files and how to clean up.",
           },
           {
             kind: "warn",
@@ -877,7 +877,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "When you commit a big file, the app stops and offers **Track with LFS (recommended)**, **Add to .gitignore** (do not save it in Git at all) or **Commit anyway** (not possible above the server's hard limit). The limits can be changed per server in the account manager → tab **Servers**.",
+            text: "When you commit a big file, the app stops and offers **Track with LFS (recommended)**, **Add to .gitignore** (do not save it in Git at all) or **Commit anyway** (not possible above the server's hard limit). The limits can be changed per server in the account manager > tab **Servers**.",
           },
           {
             kind: "tip",
@@ -904,9 +904,9 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "list",
             items: [
-              "Left panel → **PRs / MRs**: the list for this repository; click one to open it (Overview, Commits, Files changed).",
+              "Left panel > **PRs / MRs**: the list for this repository; click one to open it (Overview, Commits, Files changed).",
               "In a PR: comment, comment on a line (hover a line in Files changed), **Review** (approve / request changes), **Checkout** (get its branch locally), **Merge**.",
-              "Create one: right-click your branch → **Start a pull request from <branch>…** (the app offers to push first), or after pushing a new branch.",
+              "Create one: right-click your branch > **Start a pull request from <branch>…** (the app offers to push first), or after pushing a new branch.",
             ],
           },
         ],
@@ -917,7 +917,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Left panel → **Issues**: filter, open, comment, close / reopen, create a **New issue**. In an issue, **Create a branch for this issue** makes a branch named like feature/123-title.",
+            text: "Left panel > **Issues**: filter, open, comment, close / reopen, create a **New issue**. In an issue, **Create a branch for this issue** makes a branch named like feature/123-title.",
           },
           {
             kind: "tip",
@@ -949,7 +949,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "In the same window, the **My notes** tab is a small notebook for yourself (to-dos, reminders, commands you keep forgetting), with tags to sort them. Notes stay on this computer; you can delete them in **Settings → Storage → Manage storage… → Your data in the app**.",
+            text: "In the same window, the **My notes** tab is a small notebook for yourself (to-dos, reminders, commands you keep forgetting), with tags to sort them. Notes stay on this computer; you can delete them in **Settings > Storage > Manage storage… > Your data in the app**.",
           },
         ],
       },
@@ -988,7 +988,7 @@ export const guideEn: GuideTopic[] = [
           },
           {
             kind: "p",
-            text: "Left panel → **Submodules** shows each one with its state (not downloaded, up to date, other commit, has changes). **Update all** downloads them and checks out the commit your repository records. Right-click one to open it as a tab, sync its URL, deinit or remove it. Each submodule uses the account that matches its own URL.",
+            text: "Left panel > **Submodules** shows each one with its state (not downloaded, up to date, other commit, has changes). **Update all** downloads them and checks out the commit your repository records. Right-click one to open it as a tab, sync its URL, deinit or remove it. Each submodule uses the account that matches its own URL.",
           },
         ],
       },
@@ -1003,7 +1003,7 @@ export const guideEn: GuideTopic[] = [
           },
           {
             kind: "p",
-            text: "Left panel → **Worktrees** → **Add worktree…** (or right-click a branch → **Create worktree from <branch>…**). Open it as a tab, lock it, or remove it. A branch can be checked out in only one worktree at a time.",
+            text: "Left panel > **Worktrees** > **Add worktree…** (or right-click a branch > **Create worktree from <branch>…**). Open it as a tab, lock it, or remove it. A branch can be checked out in only one worktree at a time.",
           },
         ],
       },
@@ -1021,7 +1021,7 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Account manager → tab **Accounts** → the account's **Commit identities** → **Edit**.",
+              "Account manager > tab **Accounts** > the account's **Commit identities** > **Edit**.",
               "Under **Sign commits** choose GPG or SSH and pick the key, then click **Test signing**.",
             ],
           },
@@ -1045,7 +1045,7 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "**Settings** → **Theme**: Light / Dark / System / **Custom**.",
+              "**Settings** > **Theme**: Light / Dark / System / **Custom**.",
               "**Manage themes…** opens the theme editor: start from **High contrast (Dark)** or **High contrast (Light)**, or make your own colors.",
               "**Language**: English or Tiếng Việt (changes at once).",
             ],
@@ -1070,8 +1070,8 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "**Settings → Backup & restore → Create backup…**, choose a password and where to save the file.",
-              "On the new computer: install the app, then **Settings → Backup & restore → Restore from backup…** and enter the same password.",
+              "**Settings > Backup & restore > Create backup…**, choose a password and where to save the file.",
+              "On the new computer: install the app, then **Settings > Backup & restore > Restore from backup…** and enter the same password.",
             ],
           },
           {
@@ -1086,7 +1086,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Account manager → tab **Accounts** → **Export configuration…** / **Import configuration…** moves just the accounts, identities and rules.",
+            text: "Account manager > tab **Accounts** > **Export configuration…** / **Import configuration…** moves just the accounts, identities and rules.",
           },
         ],
       },
@@ -1103,7 +1103,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "**Settings → Storage → Manage storage…** shows the size and place of the **Logs**, **Cache** and **App data**. You can move each one to another drive (**Change…**), go **Back to default**, **Clear all cache** (nothing is lost) or **Delete old logs**. Your repositories are never stored or deleted here.",
+            text: "**Settings > Storage > Manage storage…** shows the size and place of the **Logs**, **Cache** and **App data**. You can move each one to another drive (**Change…**), go **Back to default**, **Clear all cache** (nothing is lost) or **Delete old logs**. Your repositories are never stored or deleted here.",
           },
           {
             kind: "p",
@@ -1128,7 +1128,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "The app checks at most once a day after starting. You can also go to **Settings → Updates** and click the check button, or use the command palette → **Check for updates**. When a version is available: **Update & restart**, **Later** or **Skip this version**. Choose **Stable** (recommended) or **Beta** under Update channel.",
+            text: "The app checks at most once a day after starting. You can also go to **Settings > Updates** and click the check button, or use the command palette > **Check for updates**. When a version is available: **Update & restart**, **Later** or **Skip this version**. Choose **Stable** (recommended) or **Beta** under Update channel.",
           },
           {
             kind: "p",
@@ -1237,7 +1237,7 @@ export const guideEn: GuideTopic[] = [
           },
           {
             kind: "p",
-            text: "Create a branch there (right-click the commit → **Create branch here…**) or double-click an existing branch to go back.",
+            text: "Create a branch there (right-click the commit > **Create branch here…**) or double-click an existing branch to go back.",
           },
         ],
       },
@@ -1247,7 +1247,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Git LFS is missing or the files were not downloaded. Install git-lfs (**Settings → Getting started** checks it), then **Manage LFS… → Files** and download them.",
+            text: "Git LFS is missing or the files were not downloaded. Install git-lfs (**Settings > Getting started** checks it), then **Manage LFS… > Files** and download them.",
           },
         ],
       },
@@ -1257,7 +1257,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Open **Technical details** in the message to see Git's own words. The logs are in **Settings → Storage → Manage storage… → Logs → Open folder**. Attach today's file when reporting a bug.",
+            text: "Open **Technical details** in the message to see Git's own words. The logs are in **Settings > Storage > Manage storage… > Logs > Open folder**. Attach today's file when reporting a bug.",
           },
         ],
       },

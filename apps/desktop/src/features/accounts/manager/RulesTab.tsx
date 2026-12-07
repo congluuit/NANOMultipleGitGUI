@@ -107,7 +107,7 @@ export function RulesTab({
             </span>
             <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
               <RuleConditions rule={r} />
-              <span className="text-muted-foreground">→</span>
+              <span className="text-muted-foreground">{t("accounts.rules.uses")}</span>
               <span className="font-medium">
                 {accountName(accounts.find((a) => a.id === r.accountId))}
               </span>

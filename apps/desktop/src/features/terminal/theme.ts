@@ -4,7 +4,7 @@ import { readToken } from "@/theme/theme";
 
 type Read = (name: `--${string}`) => string;
 
-/** `#rrggbb` + alpha (0–1) → `#rrggbbaa`; other formats are returned unchanged. */
+/** `#rrggbb` + alpha (0 to 1) -> `#rrggbbaa`; other formats are returned unchanged. */
 export function withAlpha(hex: string, alpha: number): string {
   const a = Math.round(Math.min(1, Math.max(0, alpha)) * 255)
     .toString(16)

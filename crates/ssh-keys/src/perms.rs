@@ -1,7 +1,7 @@
 //! Restricting private key files to the current user.
 //!
 //! OpenSSH refuses private keys other users can read ("UNPROTECTED PRIVATE KEY FILE!"):
-//! - Unix: the file must not be accessible by group/others → mode `0600` (directory `0700`).
+//! - Unix: the file must not be accessible by group/others -> mode `0600` (directory `0700`).
 //! - Windows (Win32-OpenSSH, shipped with Windows 10+ and used by many Git setups): the ACL
 //!   may only grant access to the owner, `SYSTEM` and `Administrators`. Files created under
 //!   `%APPDATA%` inherit ACEs from the profile folder (and sometimes extra groups), so we

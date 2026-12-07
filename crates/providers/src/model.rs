@@ -29,7 +29,7 @@ pub struct ProviderEmail {
     /// Commits authored with an unverified email are not linked to the profile (Commit Guard).
     pub verified: bool,
     pub primary: bool,
-    /// GitLab `commit_email` — the address the web UI uses for commits.
+    /// GitLab `commit_email`: the address the web UI uses for commits.
     pub commit_email: bool,
 }
 
@@ -52,7 +52,7 @@ pub enum AccessLevel {
 }
 
 impl AccessLevel {
-    /// GitLab numeric access level → [`AccessLevel`].
+    /// GitLab numeric access level -> [`AccessLevel`].
     pub fn from_gitlab(level: u32) -> Self {
         match level {
             50.. => Self::Admin,
@@ -71,7 +71,7 @@ impl AccessLevel {
 pub struct RepoPermission {
     pub level: AccessLevel,
     /// GitHub `push`, GitLab access level ≥ 30 (Developer). Protected branches may still refuse
-    /// a push — that is checked by git itself.
+    /// a push: that is checked by git itself.
     pub can_push: bool,
     /// GitHub `admin`, GitLab ≥ 40 (Maintainer: project settings).
     pub can_admin: bool,
@@ -147,7 +147,7 @@ pub struct RepoListing {
 /// Paging limits for [`crate::list_all_repositories`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ListOptions {
-    /// 1–100 (both providers cap at 100).
+    /// 1 to 100 (both providers cap at 100).
     pub per_page: u8,
     /// Safety cap: 50 pages × 100 = 5 000 repositories.
     pub max_pages: u32,

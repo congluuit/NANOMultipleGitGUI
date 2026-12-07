@@ -38,7 +38,7 @@ const INSTALL_TIMEOUT: Duration = Duration::from_secs(30 * 60);
 /// Lines of installer output kept for "Chi tiết kỹ thuật".
 const OUTPUT_LINES: usize = 80;
 
-// ----- DTOs ----------------------------------------------------------------------------------
+// DTOs
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
@@ -107,6 +107,8 @@ pub enum SetupPackageManager {
     /// The official release archive from GitHub, unpacked by the app (git-lfs on macOS when
     /// Homebrew cannot install it: Intel Macs, or no Homebrew).
     GithubRelease,
+    /// `npm install -g` (the AI command-line tools).
+    Npm,
 }
 
 #[derive(Debug, Clone, Serialize, Type)]
@@ -204,7 +206,7 @@ impl SetupInstallProgress {
     }
 }
 
-// ----- environment ---------------------------------------------------------------------------
+// environment
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum TargetOs {
@@ -375,7 +377,7 @@ fn locate(tool: SetupToolId, name: &str, env: &ProbeEnv) -> Option<(PathBuf, boo
         .map(|p| (p, false))
 }
 
-// ----- running tools -------------------------------------------------------------------------
+// running tools
 
 pub(crate) fn command(program: &Path) -> Command {
     let mut cmd = Command::new(program);
@@ -617,7 +619,7 @@ pub(crate) fn parse_ssh_version(s: &str) -> Option<String> {
     v.starts_with(|c: char| c.is_ascii_digit()).then_some(v)
 }
 
-// ----- probing -------------------------------------------------------------------------------
+// probing
 
 pub(crate) fn download_url(tool: SetupToolId, os: TargetOs) -> &'static str {
     match (tool, os) {
@@ -988,7 +990,7 @@ pub(crate) fn probe_tools(env: &ProbeEnv, webview: Option<String>) -> SetupTools
     }
 }
 
-// ----- installing ----------------------------------------------------------------------------
+// installing
 
 /// winget HRESULTs (`APPINSTALLER_CLI_ERROR_*`) as process exit codes.
 const WINGET_NO_PACKAGE: u32 = 0x8A15_0014;
@@ -1374,7 +1376,7 @@ fn cancel_install() -> bool {
     }
 }
 
-// ----- progress ------------------------------------------------------------------------------
+// progress
 
 pub(crate) fn status_impl(st: &AppState) -> AppResult<SetupStatus> {
     let progress: SetupProgress = st.storage.get_setting(KEY_SETUP)?.unwrap_or_default();
@@ -1405,7 +1407,7 @@ pub(crate) fn save_impl(st: &AppState, mut progress: SetupProgress) -> AppResult
     status_impl(st)
 }
 
-// ----- commands ------------------------------------------------------------------------------
+// commands
 
 async fn blocking<T: Send + 'static>(
     app: AppHandle,
@@ -1660,7 +1662,7 @@ mod tests {
         }
         assert!(install_plan(SetupToolId::Ssh, TargetOs::Windows, &winget).is_none());
         assert!(install_plan(SetupToolId::Webview2, TargetOs::Windows, &winget).is_none());
-        // No winget → no button.
+        // No winget -> no button.
         assert!(install_plan(SetupToolId::Git, TargetOs::Windows, &Managers::default()).is_none());
 
         let brew = Managers {

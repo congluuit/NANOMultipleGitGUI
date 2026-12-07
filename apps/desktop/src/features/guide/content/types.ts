@@ -14,7 +14,7 @@ export type GuideBlock =
   /** Good to know / be careful. */
   | { kind: "tip"; text: string }
   | { kind: "warn"; text: string }
-  /** Keyboard shortcuts: keys → what they do. */
+  /** Keyboard shortcuts: keys -> what they do. */
   | { kind: "keys"; rows: [keys: string, action: string][] };
 
 export interface GuideSection {

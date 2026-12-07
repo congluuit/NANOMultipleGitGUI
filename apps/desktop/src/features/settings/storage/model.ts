@@ -66,7 +66,7 @@ export function warningText(t: TFunction, w: StorageWarning): WarningText {
   }
 }
 
-/** 0–100 for the progress bar (copying and verifying each take half). */
+/** 0 to 100 for the progress bar (copying and verifying each take half). */
 export function progressPercent(p: StorageMoveProgress): number {
   if (p.phase === "cleaning") return 100;
   const part =

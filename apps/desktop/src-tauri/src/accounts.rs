@@ -10,10 +10,10 @@
 //! ```
 //!
 //! - `remote: Some(name)` for commands talking to one remote (fetch/pull/push/ls-remote…);
-//!   `None` for local commands (commit, merge, stash…) — this uses the repo default, i.e. the
+//!   `None` for local commands (commit, merge, stash…): this uses the repo default, i.e. the
 //!   identity for commits. An unknown remote name (e.g. pushing to a raw URL) also gets the default.
 //! - An unbound repo yields `AccountContext::default()`: git runs with the user's own config,
-//!   exactly like before Phase 2 (PLAN §4.3 step 5 — read-only work is never blocked).
+//!   exactly like before Phase 2 (PLAN §4.3 step 5: read-only work is never blocked).
 //! - "Only for this operation" / clone: [`context_for_account`] with an explicit account
 //!   ([`context_with`] picks between the two for commands taking an `asAccount` override).
 //! - The context carries identity (`user.name/email` via `GIT_CONFIG_*`), the HTTPS helper
@@ -24,7 +24,7 @@
 //!
 //! Both functions are blocking (SQLite + at most one `git config` process, cached on the
 //! repo's config file stamp): call them inside `spawn_blocking`, like the git command itself.
-//! They lock `state.workspace()` briefly — never call them while holding that guard (std
+//! They lock `state.workspace()` briefly: never call them while holding that guard (std
 //! mutexes are not re-entrant). Resolve right before each command rather than caching the
 //! context: bindings, rules and remotes can change between commands.
 
@@ -76,17 +76,17 @@ pub struct AccountsRuntime {
     /// Where tokens are written (`account_save_token`): the OS keychain in the app.
     pub secrets: Arc<dyn SecretStore>,
     /// App-owned `known_hosts` (`<app data>/known_hosts`, seeded with the pinned github.com /
-    /// gitlab.com keys) used with `StrictHostKeyChecking=accept-new`; `None` → ssh defaults.
+    /// gitlab.com keys) used with `StrictHostKeyChecking=accept-new`; `None` -> ssh defaults.
     pub known_hosts: Option<PathBuf>,
     /// App data directory (`allowed_signers` for SSH signature verification lives there);
-    /// `None` in tests → a temp-dir fallback.
+    /// `None` in tests -> a temp-dir fallback.
     pub data_dir: Option<PathBuf>,
     remotes: Mutex<HashMap<PathBuf, (Stamp, Vec<RemoteInfo>)>>,
 }
 
 impl AccountsRuntime {
     /// No credential server, secrets in memory only. Used by `AppState::new` (tests, and a
-    /// fallback) — commands still work, git just gets identities but no tokens.
+    /// fallback): commands still work, git just gets identities but no tokens.
     pub fn disabled() -> Self {
         Self::new(None, None, Arc::new(MemorySecretStore::default()))
     }
@@ -152,7 +152,7 @@ impl AccountsRuntime {
 }
 
 /// Locates the `nanomgg-credential` sidecar: next to the app executable (bundles, `cargo run`,
-/// `tauri dev` — build.rs + tauri-build put it there) or one level up (test binaries live in
+/// `tauri dev`: build.rs + tauri-build put it there) or one level up (test binaries live in
 /// `target/<profile>/deps`). Debug builds honour `NANOMGG_CREDENTIAL_HELPER` as an override.
 pub fn sidecar_path() -> Option<PathBuf> {
     if cfg!(debug_assertions)
@@ -391,7 +391,7 @@ pub fn context_for(st: &AppState, repo_id: i64, remote: Option<&str>) -> AppResu
 #[serde(rename_all = "camelCase")]
 pub struct AccountOverride {
     pub account_id: String,
-    /// Must belong to the account; omitted → its default identity.
+    /// Must belong to the account; omitted -> its default identity.
     #[serde(default)]
     #[specta(optional)]
     pub identity_id: Option<String>,
@@ -518,7 +518,7 @@ fn set_local_config(git: &GitRunner, root: &Path, key: &str, value: &str) -> App
 /// `core.sshCommand` (setting `ssh.writeCoreSshCommand`, default off) so git outside the app
 /// uses the same identity/key. Never writes tokens; leaves the config alone for unbound repos.
 /// Only writes keys whose value differs. Runs after binding / identity / rule / setting changes
-/// and right before a commit — not on reads such as `repo_account_context`.
+/// and right before a commit: not on reads such as `repo_account_context`.
 /// Returns whether anything changed.
 pub fn sync_repo_config(st: &AppState, repo_id: i64) -> AppResult<bool> {
     let (write_identity, write_ssh) = write_flags(&st.storage)?;

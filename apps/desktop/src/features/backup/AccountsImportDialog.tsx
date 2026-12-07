@@ -19,7 +19,7 @@ import { defaultSelection, importSummary, toggleKey } from "./model";
 import { CheckRow, FileRow, ProblemBox } from "./parts";
 import { useBackupUi } from "./store";
 
-/** Phase 6.3: Account manager → Accounts → "Import configuration…". */
+/** Phase 6.3: Account manager -> Accounts -> "Import configuration…". */
 export function AccountsImportDialog() {
   const open = useBackupUi((s) => s.dialog === "accountsImport");
   const close = useBackupUi((s) => s.close);

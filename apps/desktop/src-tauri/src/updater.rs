@@ -116,7 +116,7 @@ pub fn ensure_plugin_config(config: &mut tauri::Config) {
     }
 }
 
-// ----- DTOs ----------------------------------------------------------------------------------
+// DTOs
 
 #[derive(Debug, Clone, Serialize, Type)]
 #[serde(rename_all = "camelCase")]
@@ -148,7 +148,7 @@ pub struct AvailableUpdate {
     pub version: String,
     /// Unix seconds, from the manifest's `pub_date`.
     pub date: Option<i64>,
-    /// Plain text (Markdown source) — never rendered as HTML.
+    /// Plain text (Markdown source): never rendered as HTML.
     pub notes: Option<String>,
     /// The user chose "Bỏ qua bản này" for this version.
     pub skipped: bool,
@@ -255,7 +255,7 @@ fn classify(err: &tauri_plugin_updater::Error, stage: Stage) -> UpdateError {
     }
 }
 
-// ----- Pure logic ----------------------------------------------------------------------------
+// Pure logic
 
 /// The startup check runs when there was none yet, a day has passed, or the clock went back.
 pub fn check_due(last_check: Option<i64>, now: i64) -> bool {
@@ -305,7 +305,7 @@ fn now_secs() -> i64 {
         .unwrap_or_default()
 }
 
-// ----- Settings ------------------------------------------------------------------------------
+// Settings
 
 struct Stored {
     channel: UpdateChannel,
@@ -343,7 +343,7 @@ fn set_skipped(db: &Storage, version: Option<&str>) -> AppResult<()> {
     Ok(())
 }
 
-// ----- Check / download ----------------------------------------------------------------------
+// Check / download
 
 /// The update found by the last check, waiting for "Cập nhật & khởi động lại".
 static PENDING: Mutex<Option<Update>> = Mutex::new(None);
@@ -440,7 +440,7 @@ fn app_version(app: &AppHandle) -> String {
     app.package_info().version.to_string()
 }
 
-// ----- Commands ------------------------------------------------------------------------------
+// Commands
 
 #[tauri::command]
 #[specta::specta]
@@ -830,7 +830,7 @@ mod tests {
         ));
     }
 
-    // ----- Against a fake release server --------------------------------------------------
+    // Against a fake release server
 
     fn mock_app() -> tauri::App<MockRuntime> {
         let mut ctx = mock_context(noop_assets());

@@ -1,7 +1,7 @@
 /**
  * CI status of commits (PLAN §5.6, Phase 4.3).
  *
- * - Graph: `useCiStatuses(repoId, ciCandidateHashes(refs, rows))` → `bySha.get(hash)?.status.state`,
+ * - Graph: `useCiStatuses(repoId, ciCandidateHashes(refs, rows))` -> `bySha.get(hash)?.status.state`,
  *   drawn with `drawCiBadge(ctx, x, y, state, readCiColors())`.
  * - Commit details: `<CommitCiRow repoId hash />`; status bar: `<HeadCiIndicator />`.
  * - PR / MR pages: `<CiSummary accountId fullName sha />`.

@@ -77,7 +77,7 @@ struct Shared {
 }
 
 /// The log file writer, which can be pointed at another folder while the app runs
-/// (Settings → Storage). Keep it alive until exit: dropping it stops file logging.
+/// (Settings -> Storage). Keep it alive until exit: dropping it stops file logging.
 #[derive(Clone)]
 pub struct LogHandle(Arc<Shared>);
 

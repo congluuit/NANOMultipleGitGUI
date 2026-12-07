@@ -147,7 +147,7 @@ describe("CommandPalette", () => {
     await user.keyboard("{Enter}");
     expect(input()).toHaveAttribute("placeholder", "Nhập SHA (ít nhất 4 ký tự)…");
     await user.type(input(), "xyz{Enter}");
-    expect(screen.getByText(/SHA chỉ gồm 4–40 ký tự hex/)).toBeInTheDocument();
+    expect(screen.getByText(/SHA chỉ gồm 4 đến 40 ký tự hex/)).toBeInTheDocument();
     await user.clear(input());
     await user.type(input(), "abc1234{Enter}");
     expect(useGraphStore.getState().jump).toMatchObject({ repoId: 7, oid: "abc1234" });

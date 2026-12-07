@@ -209,7 +209,7 @@ ${t("remote.viaAccount", { account: remoteAccountName(r) })}`
       `${p.remote}/${p.remoteBranch ?? p.branch}`,
       shot,
     ).then((s) => {
-      // Phase 4.1: a new branch on GitHub/GitLab → offer "Create PR/MR".
+      // Phase 4.1: a new branch on GitHub/GitLab -> offer "Create PR/MR".
       if (s && !s.upToDate && p.setUpstream) void offerCreatePull(repoId, p.remote, p.branch);
     });
   };

@@ -1,4 +1,4 @@
-//! Linked worktrees (`git worktree`, PLAN §5.9) — not to be confused with the *working tree*
+//! Linked worktrees (`git worktree`, PLAN §5.9): not to be confused with the *working tree*
 //! of [`crate::status`] / [`crate::index`]: list (`git worktree list --porcelain -z`), add on an
 //! existing or a new branch, remove (force when it has changes), prune, lock / unlock.
 //!
@@ -63,7 +63,7 @@ fn canonical(p: &str) -> Option<String> {
 /// Same folder? (case-insensitive and separator-agnostic on Windows). Git prints worktree
 /// paths resolved, so when the spellings differ and both folders exist their real paths are
 /// compared: a folder given through a short name (`C:/Users/RUNNER~1/…`) or a symlink
-/// (`/var` → `/private/var` on macOS) still matches what `git worktree list` prints.
+/// (`/var` -> `/private/var` on macOS) still matches what `git worktree list` prints.
 pub fn same_path(a: &str, b: &str) -> bool {
     if normalize(a) == normalize(b) {
         return true;

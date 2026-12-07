@@ -101,7 +101,7 @@ export function AiReviewDialog({ repoId, onClose }: { repoId: number; onClose: (
                 })
               : t(away ? "aiReview.consent.cloud" : "aiReview.consent.local", {
                   service,
-                  model: modelOf(config),
+                  model: modelOf(config, t("ai.cli.defaultModel")),
                 })}
           </DialogDescription>
         </DialogHeader>

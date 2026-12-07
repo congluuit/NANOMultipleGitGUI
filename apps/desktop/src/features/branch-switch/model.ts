@@ -45,7 +45,7 @@ export function targetLabel(target: SwitchTarget): string {
   return target.kind === "local" ? target.name : `${target.remote}/${target.branch}`;
 }
 
-/** Last path segment of a worktree folder (`C:/src/app-wt` → `app-wt`). */
+/** Last path segment of a worktree folder (`C:/src/app-wt` -> `app-wt`). */
 export function folderOf(path: string): string {
   const parts = path.replace(/[\\/]+$/, "").split(/[\\/]/);
   return parts[parts.length - 1] || path;

@@ -44,6 +44,7 @@ fn cfg(provider: AiProvider) -> AiConfig {
 
 fn target(provider: AiProvider, base: &str, key: Option<&str>) -> Target {
     Target {
+        cli: false,
         provider,
         base_url: base.to_owned(),
         model: "test-model".into(),
@@ -63,7 +64,7 @@ fn answer_json() -> String {
     json!({ "summary": "feat: add login page", "body": "- Add form\n- Validate input" }).to_string()
 }
 
-// ----- config / keychain -------------------------------------------------------------------------
+// config / keychain
 
 #[test]
 fn config_defaults_and_normalization() {
@@ -178,7 +179,7 @@ fn targets_need_keys_models_and_https() {
     assert_eq!(t.base_url, config::GEMINI_BASE_URL);
 }
 
-// ----- diff context ----------------------------------------------------------------------------
+// diff context
 
 #[test]
 fn numstat_parsing_flags_binary_and_generated_files() {
@@ -381,7 +382,7 @@ fn nothing_staged_offers_the_unstaged_changes() {
     assert!(ctx.diff.contains("new.txt (new file, not added yet)"));
 }
 
-// ----- prompt / answer -------------------------------------------------------------------------
+// prompt / answer
 
 fn ctx() -> CommitContext {
     CommitContext {
@@ -469,7 +470,7 @@ fn answers_are_read_forgivingly() {
     assert!(prompt::parse_answer("<think>only thinking", true).is_none());
 }
 
-// ----- the four APIs ---------------------------------------------------------------------------
+// the four APIs
 
 #[tokio::test]
 async fn openai_chat_completions() {
@@ -587,7 +588,7 @@ async fn gemini_generate_content_key_in_header_only() {
         .unwrap();
     assert_eq!(raw, answer_json());
 
-    // Blocked prompt → no candidates.
+    // Blocked prompt -> no candidates.
     let v = json!({ "promptFeedback": { "blockReason": "SAFETY" } });
     assert!(matches!(
         client::completion_text(AiProvider::Gemini, &v),
@@ -1016,7 +1017,7 @@ async fn review_with_a_real_ollama_model() {
     );
 }
 
-// ----- Ollama management -----------------------------------------------------------------------
+// Ollama management
 
 #[tokio::test]
 async fn ollama_version_tags_pull_and_delete() {

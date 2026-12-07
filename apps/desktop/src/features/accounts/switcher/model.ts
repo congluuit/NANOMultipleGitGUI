@@ -17,7 +17,7 @@ import type { SignInTarget } from "../dialogs";
 /** Fields of an account needed to name it. */
 export type NamedAccount = Pick<Account, "label" | "displayName" | "username">;
 
-/** "Công ty" → user label, else the display name, else the username. */
+/** "Công ty" -> user label, else the display name, else the username. */
 export const accountLabel = (a: NamedAccount) =>
   a.label?.trim() || a.displayName?.trim() || a.username;
 
@@ -169,7 +169,7 @@ export interface ShortcutKey {
 }
 
 /**
- * `Ctrl+Alt+1..9` (`⌘+⌥+1..9` on macOS) → account index 0..8, else `null`. Uses the physical key
+ * `Ctrl+Alt+1..9` (`⌘+⌥+1..9` on macOS) -> account index 0..8, else `null`. Uses the physical key
  * (`Digit1`, `Numpad1`) so it works on any keyboard layout.
  */
 export function accountShortcutIndex(e: ShortcutKey, isMac: boolean): number | null {

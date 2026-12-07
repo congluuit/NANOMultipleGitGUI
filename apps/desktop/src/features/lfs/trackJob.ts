@@ -43,7 +43,7 @@ export interface TrackProgress {
   doneFiles: number;
   bytes: number;
   doneBytes: number;
-  /** 0–100, weighted by size. */
+  /** 0 to 100, weighted by size. */
   percent: number;
   /** Biggest file of the chunk being converted (what takes the time). */
   current: string | null;

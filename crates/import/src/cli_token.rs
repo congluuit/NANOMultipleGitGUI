@@ -1,4 +1,4 @@
-//! Copies a token out of the `gh` / `glab` CLI — only when the user asked for it (PLAN 3B.1).
+//! Copies a token out of the `gh` / `glab` CLI: only when the user asked for it (PLAN 3B.1).
 //!
 //! The CLI is run directly (no shell), with stdin closed, a timeout, no console window on
 //! Windows, and the token environment variables removed (`GH_TOKEN` & co. would make the CLI

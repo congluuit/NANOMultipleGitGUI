@@ -4,7 +4,7 @@
  *
  * ## Contract for the git commands (commit / push / fetch)
  *
- * The code that starts the operation — not the backend — consumes the override right before
+ * The code that starts the operation, not the backend, consumes the override right before
  * invoking the command, and passes it as the optional "as account" parameter:
  *
  * ```ts
@@ -28,7 +28,7 @@
  *   returns `null` and leaves it alone. An override set for `"any"` applies to the next commit
  *   OR push (whichever comes first); `"fetch"` is only consumed by an override set for
  *   `"fetch"` (background/auto fetches must never eat a one-shot meant for a push).
- * - `identityId: null` → the account's default identity (same as a binding without identity).
+ * - `identityId: null` -> the account's default identity (same as a binding without identity).
  * - `peekOneShot(repoId, op)` reads without consuming (UI, e.g. the "Commit as" block).
  * - Pull = fetch + merge/rebase: pass `"fetch"` for its network part.
  */
@@ -82,7 +82,7 @@ export function takeOneShot(repoId: number, op: TakeOp): OneShot | null {
   return shot;
 }
 
-/** The `asAccount` argument of the git commands for a taken override (`null` → none). */
+/** The `asAccount` argument of the git commands for a taken override (`null` -> none). */
 export const asAccountOf = (shot: OneShot | null): AccountOverride | null =>
   shot ? { accountId: shot.accountId, identityId: shot.identityId } : null;
 
@@ -91,10 +91,10 @@ const sameShot = (a: OneShot, b: OneShot) =>
 
 /**
  * Settles an override taken with {@link takeOneShot} once its operation finished:
- * - not run (`ok: false`: cancelled, or a local failure such as a commit hook) → given back so
+ * - not run (`ok: false`: cancelled, or a local failure such as a commit hook) -> given back so
  *   the next attempt uses it again, unless the user picked another override meanwhile;
  *   transfers refused by the server count as run (`ok: true`);
- * - succeeded → removed if it had been given back by an earlier failed attempt (a queue
+ * - succeeded -> removed if it had been given back by an earlier failed attempt (a queue
  *   "Retry" re-runs with the account it captured).
  */
 export function settleOneShot(repoId: number, shot: OneShot | null, ok: boolean) {

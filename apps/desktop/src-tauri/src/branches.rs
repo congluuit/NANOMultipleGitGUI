@@ -180,7 +180,6 @@ pub(crate) fn fetch_all(
     Ok(Ok(total))
 }
 
-// ---------------------------------------------------------------------------------------------
 // Transfers (fetch / pull / push): progress events and cancellation.
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
@@ -514,7 +513,6 @@ pub async fn remote_delete_branch(
     .await
 }
 
-// ---------------------------------------------------------------------------------------------
 // Branches.
 
 /// Creates `name` at `start` (commit id or ref name), optionally switching to it.
@@ -647,7 +645,6 @@ pub async fn branch_track_remote(
     .await
 }
 
-// ---------------------------------------------------------------------------------------------
 // Commit menu.
 
 /// Creates a tag at `oid`: annotated when `message` is set, lightweight otherwise.

@@ -115,7 +115,7 @@ impl Drop for QueueEntry {
 
 /// Account context of a transfer, resolved on the blocking thread right before git-lfs runs:
 /// the one-shot override when given, else the account bound to `remote` (`None` = the repo
-/// default, which follows `origin` — the remote `git lfs pull/fetch` use unless configured
+/// default, which follows `origin`: the remote `git lfs pull/fetch` use unless configured
 /// otherwise). The credential server only answers for the account's provider host, so an
 /// `lfs.url` on another host never receives the token.
 fn context(

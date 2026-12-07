@@ -343,7 +343,7 @@ fn one_failing_account_does_not_hide_the_others() {
     assert_eq!(account_ids(&st, Some(wanted)).unwrap(), [no_token, fine]);
 }
 
-// ----- real clone through the sidecar --------------------------------------------------------
+// real clone through the sidecar
 
 struct Harness {
     tmp: tempfile::TempDir,

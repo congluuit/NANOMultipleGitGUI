@@ -146,7 +146,7 @@ pub fn parse_progress(line: &str) -> Option<Progress> {
             progress.total = total.trim().parse().ok();
         }
     } else {
-        // `Enumerating objects: 11` — a plain counter; nothing else may follow it.
+        // `Enumerating objects: 11`, a plain counter; nothing else may follow it.
         if head.split_whitespace().count() != 1 {
             return None;
         }

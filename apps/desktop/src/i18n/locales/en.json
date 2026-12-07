@@ -193,7 +193,7 @@
     "initNewBody": "Initialize a git repository in {{path}} (the folder is created if needed).",
     "initialBranch": "Initial branch name",
     "create": "Create repository",
-    "initNextSteps": "Next, the app guides you step by step: first commit → Publish to GitHub / GitLab (creates the repository with your account) → Push."
+    "initNextSteps": "Next, the app guides you step by step: the first commit, then Publish to GitHub / GitLab (creates the repository with your account), then Push."
   },
   "tools": {
     "gitMissing": "Git was not found. Install Git {{min}} or later (https://git-scm.com/downloads), then click Check again.",
@@ -274,7 +274,16 @@
     "staging": "Staging {{done}}/{{total}} files",
     "stageStopping": "Stopping…",
     "stageStopped": "Stopped: {{done}} of {{total}} files staged",
-    "stagePartly": "{{done}} of {{total}} files were staged before the error; they stay staged."
+    "stagePartly": "{{done}} of {{total}} files were staged before the error; they stay staged.",
+    "nested": {
+      "badge": "Separate repo",
+      "badgeTitle": "This folder has its own .git. It is a separate repository, so its files are committed there, not here.",
+      "messageOne": "{{path}} is a separate Git repository inside this folder, so it was not staged here.",
+      "messageMany": "{{count}} folders, such as {{path}}, are separate Git repositories inside this folder, so they were not staged here.",
+      "hint": "Open it as its own repository to commit its files, or ignore it here so it stops showing up.",
+      "open": "Open as repository",
+      "ignore": "Ignore here (.gitignore)"
+    }
   },
   "diff": {
     "title": "Diff",
@@ -295,7 +304,7 @@
     "newFile": "New file",
     "deletedFile": "Deleted file",
     "renamed": "Renamed from {{path}}",
-    "modeChange": "File mode {{from}} → {{to}}",
+    "modeChange": "File mode changed from {{from}} to {{to}}",
     "stageFile": "Stage file",
     "unstageFile": "Unstage file",
     "discardFile": "Discard",
@@ -882,7 +891,7 @@
     },
     "lfsDisabled": {
       "title": "Git LFS is disabled for this project.",
-      "hint": "Enable Git LFS in the project's Settings → General → Visibility, project features, permissions:"
+      "hint": "Enable Git LFS in the project's Settings > General > Visibility, project features, permissions:"
     },
     "notFound": {
       "title": "Repository or LFS endpoint not found (or {{account}} cannot see it).",
@@ -981,7 +990,7 @@
     "graph": {
       "goto": "Go to commit by SHA…",
       "gotoPlaceholder": "Enter a SHA (at least 4 characters)…",
-      "gotoInvalid": "A SHA is 4–40 hex characters (0-9, a-f).",
+      "gotoInvalid": "A SHA is 4 to 40 hex characters (0-9, a-f).",
       "search": "Search commits"
     },
     "app": {
@@ -1211,7 +1220,7 @@
     "rules": {
       "hint": "Rules are checked top to bottom; the first match decides a repository's account.",
       "add": "Add rule",
-      "empty": "No rules yet. Example: github.com/acme-corp → Work account.",
+      "empty": "No rules yet. Example: everything from github.com/acme-corp uses the Work account.",
       "title": "Rules",
       "disabled": "Disabled",
       "moveUp": "Higher priority",
@@ -1238,7 +1247,8 @@
       "testPath": "Repository folder",
       "testRun": "Test",
       "testMatch": "Uses {{account}} · {{identity}} ({{matches}} matching rules)",
-      "testNone": "No rule matches. The repository stays unbound."
+      "testNone": "No rule matches. The repository stays unbound.",
+      "uses": "uses"
     },
     "settings": {
       "writeIdentity": "Write the identity to the repository's .git/config",
@@ -1480,7 +1490,7 @@
     "makeDefault": "Make default",
     "ruleIdentity": "uses {{email}}",
     "ruleRemote": "Remote URL {{glob}}",
-    "aliasUnnecessary": "Alias {{alias}} → {{host}} is no longer needed: the app picks the key per account, so remotes can use the real host again.",
+    "aliasUnnecessary": "Alias {{alias}} for {{host}} is no longer needed: the app picks the key per account, so remotes can use the real host again.",
     "keyMissing": "Key file not found",
     "keyKnown": "Already in the app",
     "passphrase": "Passphrase (if the key has one)",
@@ -1557,8 +1567,8 @@
     "updated": "updated {{when}}",
     "url": "Or paste URL",
     "urlPlaceholder": "https://… or git@host:owner/repo.git",
-    "guessOne": "→ account: {{account}}",
-    "guessMany": "→ {{count}} accounts can clone this: choose one",
+    "guessOne": "Account: {{account}}",
+    "guessMany": "{{count}} accounts can clone this: choose one",
     "guessNone": "No account for this host. Git's own credentials will be used.",
     "account": "Account",
     "noAccount": "No account (git defaults)",
@@ -1690,7 +1700,7 @@
     "permissionDenied": "{{account}} is signed in but cannot write to this repository. Switch to an account that can (account pill at the top), or ask the owner to add you as a collaborator.",
     "workflowScope": "You are pushing files under .github/workflows/ (GitHub Actions). GitHub requires the 'workflow' permission for that, and the current token of {{account}} does not have it. Click the button below to sign in again. GitHub asks you to grant the extra permission; click Authorize, then Push again. With a personal access token (PAT), create a new one with 'workflow' ticked.",
     "protectedBranch": "The repository owner protects this branch (no direct push, no force push or reviews required). Create a new branch, push it and open a Pull Request / Merge Request.",
-    "emailPrivacy": "You enabled 'Block command line pushes that expose my email' on GitHub. Change the identity's email to your …@users.noreply.github.com address (see GitHub Settings → Emails), fix the author of the unpushed commits, then Push again.",
+    "emailPrivacy": "You enabled 'Block command line pushes that expose my email' on GitHub. Change the identity's email to your …@users.noreply.github.com address (see GitHub Settings > Emails), fix the author of the unpushed commits, then Push again.",
     "secretDetected": "An unpushed commit contains a password, API key or token. Remove it from the file, rewrite the commit (Amend, or reset before that commit and commit again), revoke/rotate the leaked secret, then Push again.",
     "fileTooLarge": "The server does not accept files over its size limit (GitHub: 100 MB). Retrying as is only waits for the same long upload and fails again. Click 'Move big files to LFS and push again': the app finds the big files in the unpushed commits, puts them in Git LFS and pushes again. If a file is too big even for LFS, choose 'Take big files out of the commits': the file stays on your computer.",
     "action": {
@@ -1700,10 +1710,10 @@
       "emailSettings": "Open GitHub email settings"
     },
     "pushedCommits": "Rewriting pushed commits only changes the history on your computer; updating the remote afterwards needs a force push, which can cause trouble for anyone using those commits. If you are sure (e.g. only you use this branch), open the dialog again and tick “I understand, rewrite anyway”. Otherwise, pick only commits that are not pushed yet.",
-    "checkedOutElsewhere": "Git allows a branch in only one worktree at a time. Open that worktree (sidebar → Worktrees) and work there, switch it to another branch, or remove it.",
+    "checkedOutElsewhere": "Git allows a branch in only one worktree at a time. Open that worktree (sidebar > Worktrees) and work there, switch it to another branch, or remove it.",
     "dirtyWorktree": "It contains modified or new files. Open it, commit or stash them, then try again. Or choose the force option to discard them.",
-    "worktreeLocked": "Unlock it first (sidebar → Worktrees → right-click → Unlock), then try again.",
-    "signingFailed": "The identity of {{account}} signs commits, but the key did not work. Open Accounts → the identity → Test signing: check the key exists (GPG: gpg --list-secret-keys; SSH: the .pub file), or turn signing off for that identity."
+    "worktreeLocked": "Unlock it first (sidebar > Worktrees > right-click > Unlock), then try again.",
+    "signingFailed": "The identity of {{account}} signs commits, but the key did not work. Open Accounts > the identity > Test signing: check the key exists (GPG: gpg --list-secret-keys; SSH: the .pub file), or turn signing off for that identity."
   },
   "recovery": {
     "hostMismatch": {
@@ -1954,7 +1964,7 @@
     }
   },
   "dnd": {
-    "ghost": "{{source}} → {{target}}",
+    "ghost": "{{source}} onto {{target}}",
     "menuTitle": "Drop {{source}} on {{target}}",
     "merge": "Merge {{source}} into {{target}}",
     "rebase": "Rebase {{source}} onto {{target}}",
@@ -2538,8 +2548,8 @@
     "expandSidebar": "Show sidebar",
     "collapseRight": "Collapse right panel",
     "expandRight": "Show right panel",
-    "resizeSidebar": "Resize sidebar (drag, or use ←/→; double-click to reset)",
-    "resizeRight": "Resize right panel (drag, or use ←/→; double-click to reset)",
+    "resizeSidebar": "Resize sidebar (drag, or use the Left and Right arrow keys; double-click to reset)",
+    "resizeRight": "Resize right panel (drag, or use the Left and Right arrow keys; double-click to reset)",
     "cmd": {
       "toggleSidebar": "Show / hide the sidebar",
       "toggleRight": "Show / hide the right panel",
@@ -2582,7 +2592,8 @@
         "winget": "winget (the Windows package installer) is not available, so \"Install it for me\" cannot be used. Install \"App Installer\" from the Microsoft Store, or use \"Open official download page\".",
         "brew": "Homebrew is not installed, so only Git and Git LFS can be installed for you. For the others use \"Open official download page\" or install Homebrew from brew.sh.",
         "xcodeSelect": "xcode-select was not found. Use \"Open official download page\".",
-        "githubRelease": "GitHub could not be reached. Use \"Open official download page\"."
+        "githubRelease": "GitHub could not be reached. Use \"Open official download page\".",
+        "npm": "npm (comes with Node.js) is not installed. Install Node.js from nodejs.org first."
       }
     },
     "tool": {
@@ -2636,7 +2647,8 @@
       "winget": "winget",
       "brew": "Homebrew",
       "xcodeSelect": "Xcode Command Line Tools",
-      "githubRelease": "the official GitHub release"
+      "githubRelease": "the official GitHub release",
+      "npm": "npm"
     },
     "install": {
       "cancel": "Cancel install",
@@ -2682,7 +2694,7 @@
       "accounts": "Accounts: {{count}}",
       "openRepo": "Open a repo on this computer",
       "clone": "Clone a repo",
-      "rerunHint": "You can run this guide again from Settings → Getting started."
+      "rerunHint": "You can run this guide again from Settings > Getting started."
     },
     "settings": {
       "title": "Getting started",
@@ -2776,7 +2788,7 @@
     "description": "Where the app keeps its own logs, cache and data. Move them to another drive if this one is getting full. Your code (repositories) is not stored here.",
     "sectionHint": "See sizes, move or clean up the log, cache and app data folders.",
     "manage": "Manage storage…",
-    "openSettings": "Open Settings → Storage",
+    "openSettings": "Open Settings > Storage",
     "kind": {
       "log": "Logs",
       "cache": "Cache",
@@ -2845,7 +2857,7 @@
     "cloneHint": "That is your code. The app never deletes it. Change it in Manage accounts.",
     "openAccounts": "Manage accounts",
     "lowSpace": "Only {{free}} free on the drive holding the app data",
-    "lowSpaceHint": "When the drive is full the app may fail to save accounts, settings or logs. Free up some space, or move the app data to another drive in Settings → Storage. (In use: {{path}})",
+    "lowSpaceHint": "When the drive is full the app may fail to save accounts, settings or logs. Free up some space, or move the app data to another drive in Settings > Storage. (In use: {{path}})",
     "problem": {
       "invalidPath": "Invalid path. Choose the folder with the Change… button.",
       "notAFolder": "This is a file, not a folder. Choose a folder.",
@@ -2858,12 +2870,12 @@
     },
     "warning": {
       "pointerUnreadable": "Could not read the storage location settings. Using the default folders for now",
-      "pointerUnreadableHint": "Open Settings → Storage to choose the folders again; the settings file is rewritten when you change one.",
+      "pointerUnreadableHint": "Open Settings > Storage to choose the folders again; the settings file is rewritten when you change one.",
       "missingFolder": "{{kind}} folder not found: {{path}}",
-      "missingFolderHint": "A removable drive may be unplugged. The app uses {{fallback}} for now. Plug the drive back in and restart the app, or choose another folder in Settings → Storage.",
+      "missingFolderHint": "A removable drive may be unplugged. The app uses {{fallback}} for now. Plug the drive back in and restart the app, or choose another folder in Settings > Storage.",
       "dataMoved": "App data moved to {{to}}.",
       "dataMoveFailed": "Could not move the app data to {{to}}",
-      "dataMoveFailedHint": "Nothing was lost: the app still uses the data in {{from}}. You can try again in Settings → Storage.",
+      "dataMoveFailedHint": "Nothing was lost: the app still uses the data in {{from}}. You can try again in Settings > Storage.",
       "oldFilesLeft_one": "{{count}} old file in {{path}} could not be deleted. You can delete it by hand.",
       "oldFilesLeft_other": "{{count}} old files in {{path}} could not be deleted. You can delete them by hand."
     }
@@ -3006,7 +3018,7 @@
     "remoteName": "Remote name for the fork",
     "mode": {
       "add": "Add the fork as remote",
-      "swap": "Rename origin → upstream, fork becomes origin",
+      "swap": "Rename origin to upstream, fork becomes origin",
       "addHelp": "origin stays as it is; push to the fork through the new remote.",
       "swapHelp": "The original remote is renamed to upstream (branches keep tracking it); a plain git push goes to the fork."
     },
@@ -3530,8 +3542,8 @@
       "wrongPassword": "Wrong password, or the file was modified.",
       "wrongPasswordHint": "Check the password (upper and lower case matter). If you are sure it is right, the file may have been damaged while copying. Get the original file again.",
       "notABackup": "This file is not a NANOMultipleGitGUI backup. Choose a file created by the app.",
-      "wrongKindAccounts": "This is a full app backup, not an account configuration file. Open it from Settings → Backup & restore.",
-      "wrongKindFull": "This is an account configuration file, not a full app backup. Open it from Account manager → Import configuration…",
+      "wrongKindAccounts": "This is a full app backup, not an account configuration file. Open it from Settings > Backup & restore.",
+      "wrongKindFull": "This is an account configuration file, not a full app backup. Open it from Account manager > Import configuration…",
       "newerVersion": "The file was made by a newer version of the app. Update the app and try again.",
       "tooLarge": "The file is too large (50 MB at most). Maybe the wrong file was chosen.",
       "corrupt": "The file is damaged and cannot be read. Try another file or create it again on the old computer.",
@@ -3901,7 +3913,7 @@
       "stashHint": "Your changes are put aside safely and come back by themselves when you return to {{branch}}.",
       "carry": "Bring the changes along",
       "carryHint": "The changes follow you to {{target}}. If they clash with files there, nothing happens and the app tells you.",
-      "remember": "Remember my choice (change it in Settings → Branch switching)"
+      "remember": "Remember my choice (change it in Settings > Branch switching)"
     },
     "carry": {
       "refused": "Could not bring your changes to {{branch}}.",
@@ -3934,7 +3946,7 @@
       "pending": "{{branch}} has {{count}} stashed changes from last time.",
       "pending_one": "{{branch}} has {{count}} stashed change from last time.",
       "pendingDirty": "They were not restored automatically because you brought other changes along. Click Restore now when ready.",
-      "pendingOff": "Automatic restore is off (Settings → Branch switching). Click Restore now to get them back.",
+      "pendingOff": "Automatic restore is off (Settings > Branch switching). Click Restore now to get them back.",
       "now": "Restore now",
       "failed": "Could not restore the stashed changes of {{branch}}.",
       "failedHint": "They are still safe in the stash “nanomgg-autostash: {{branch}}”. Commit or stash your current changes, then Pop it from Stashes in the left panel.",
@@ -3989,7 +4001,7 @@
     "useUnstaged": "Use unstaged changes",
     "retry": "Try again",
     "loading": "Loading settings…",
-    "cloudWarning": "Your staged changes (code) will be sent to {{service}} each time you click ✨. Do not use it with secret code unless you are allowed to. To keep code on your computer, choose Ollama.",
+    "cloudWarning": "Your staged changes (code) will be sent to {{service}} each time you ask AI for a commit message. Do not use it with secret code unless you are allowed to. To keep code on your computer, choose Ollama.",
     "copy": "Copy",
     "copied": "Copied",
     "cmd": {
@@ -3997,7 +4009,7 @@
       "suggest": "Suggest a commit message with AI"
     },
     "error": {
-      "notEnabled": "AI suggestions are off. Turn them on in Settings → AI commit messages.",
+      "notEnabled": "AI suggestions are off. Turn them on in Settings > AI commit messages.",
       "missingKey": "No API key for this service yet. Enter one in the AI settings.",
       "missingModel": "No model chosen. Pick or type a model name in the AI settings.",
       "missingBaseUrl": "No service address (base URL) yet. Enter it in the AI settings.",
@@ -4017,14 +4029,16 @@
       "busy": "An installation is already running. Wait for it to finish and try again.",
       "invalidInput": "Setting not valid: {{message}}",
       "git": "Could not read the changes from git. See the details below.",
-      "internal": "Something went wrong while writing the suggestion. See the details below."
+      "internal": "Something went wrong while writing the suggestion. See the details below.",
+      "cliMissing": "The command-line tool is not installed. Open the AI settings and click Install.",
+      "cliSignedOut": "The command-line tool is not signed in. Open the AI settings and click Sign in."
     },
     "settings": {
       "title": "AI commit messages",
-      "description": "Click ✨ next to the commit summary: AI reads your staged changes and writes the summary (and a description). You can always review and edit it before committing.",
+      "description": "Click the AI button next to the commit summary: AI reads your staged changes and writes the summary (and a description). You can always review and edit it before committing.",
       "enable": "Turn on AI commit messages",
-      "enableHint": "When off, the ✨ button is hidden and the app sends nothing anywhere.",
-      "hint": "Off. Turn it on to get a ✨ button that writes commit messages for you.",
+      "enableHint": "When off, the AI button is hidden and the app sends nothing anywhere.",
+      "hint": "Off. Turn it on to get a button that writes commit messages for you.",
       "using": "Using: {{service}} · {{model}}",
       "open": "AI settings…"
     },
@@ -4036,19 +4050,19 @@
       },
       "openai": {
         "name": "OpenAI",
-        "hint": "Fast and accurate. Needs an API key (paid per use)."
+        "hint": "Fast and accurate. Use an API key, or Codex CLI with your ChatGPT plan."
       },
       "anthropic": {
         "name": "Anthropic (Claude)",
-        "hint": "Natural writing. Needs an API key (paid per use)."
+        "hint": "Natural writing. Use an API key, or Claude Code with your Claude plan."
       },
       "gemini": {
         "name": "Google Gemini",
-        "hint": "Has a limited free tier. Needs an API key from Google AI Studio."
+        "hint": "Use an API key from Google AI Studio, or Gemini CLI with your Google account."
       },
       "compatible": {
         "name": "OpenAI-compatible service",
-        "hint": "OpenRouter, Groq, LM Studio, vLLM… Enter the service address (base URL)."
+        "hint": "Ollama, LM Studio, OpenRouter, Groq, vLLM. Finds local services by itself."
       }
     },
     "key": {
@@ -4063,9 +4077,10 @@
       "save": "Save key",
       "delete": "Delete key",
       "hint": "The key is kept in your system's password store, never shown again and never logged.",
-      "optionalHint": "Not needed for LM Studio / vLLM running on your computer. The key is kept in your system's password store.",
+      "optionalHint": "Only needed when the service asks for one. Local services such as Ollama and LM Studio work without a key.",
       "deleteTitle": "Delete the API key?",
-      "deleteBody": "The {{service}} key will be removed from this computer. To use it again you must paste it again."
+      "deleteBody": "The {{service}} key will be removed from this computer. To use it again you must paste it again.",
+      "optional": "Optional"
     },
     "baseUrl": {
       "label": "Service address (base URL)",
@@ -4088,7 +4103,8 @@
       "cancel": "Testing… click to cancel",
       "ok": "Connected ({{n}} models available).",
       "okModel": "Connected. Model \"{{model}}\" is available.",
-      "modelMissing": "Connected, but model \"{{model}}\" is not among the service's {{n}} models. Check the model name."
+      "modelMissing": "Connected, but model \"{{model}}\" is not among the service's {{n}} models. Check the model name.",
+      "okCli": "{{service}} answered. It is ready to write commit messages."
     },
     "options": {
       "title": "Message style",
@@ -4123,7 +4139,7 @@
       "notRunning": "Ollama is installed but not running.",
       "start": "Start Ollama",
       "starting": "Starting…",
-      "startingHint": "This usually takes 5–30 seconds. Ollama keeps running in the background, even after you close the app.",
+      "startingHint": "This usually takes 5 to 30 seconds. Ollama keeps running in the background, even after you close the app.",
       "running": "Ollama is running (version {{version}}).",
       "chosenMissing": "The chosen model \"{{model}}\" is not downloaded yet. Click \"Download model\" below.",
       "suggested": "Suggested models (light, good enough for commit messages)",
@@ -4150,6 +4166,44 @@
       "advanced": "Advanced",
       "url": "Ollama address",
       "urlHint": "Default http://127.0.0.1:11434. Only change it if Ollama runs on another port or computer."
+    },
+    "access": {
+      "title": "How to connect",
+      "key": "API key",
+      "keyHint": "Paid per use on the provider's API account.",
+      "cli": "{{cli}} (your subscription)",
+      "cliHint": "Uses the command-line tool you are signed in to. No API key, no API charges.",
+      "cliFound": "{{cli}} is installed on this computer. You can use your subscription instead of an API key.",
+      "useCli": "Use it"
+    },
+    "cli": {
+      "found": "Installed",
+      "foundVersion": "Installed ({{version}})",
+      "recheck": "Check again",
+      "checking": "Looking for the tool...",
+      "missing": "{{cli}} is not installed on this computer.",
+      "install": "Install {{cli}}",
+      "docs": "Install guide",
+      "npmMissing": "Installing needs Node.js (npm). Install Node.js first, or follow the install guide.",
+      "loginHint": "Sign in once in a terminal window with the account that has your subscription. Then click Test connection.",
+      "login": "Sign in",
+      "loginOpened": "A terminal window opened. Finish the sign-in there.",
+      "defaultModel": "Tool default",
+      "modelHint": "Leave empty to use the tool's default model. A small model is faster for commit messages."
+    },
+    "local": {
+      "title": "Found on this computer",
+      "rescan": "Scan again",
+      "scanning": "Looking for Ollama and LM Studio...",
+      "none": "No Ollama or LM Studio found. Install one of them, or type the address of another service below.",
+      "running": "Running",
+      "stopped": "Not running",
+      "models_one": "{{count}} model downloaded",
+      "models_other": "{{count}} models downloaded",
+      "use": "Use",
+      "inUse": "In use",
+      "start": "Start server",
+      "noModels": "{{service}} has no model downloaded yet. Download one in {{service}}, then click Scan again."
     }
   },
   "shortcuts": {

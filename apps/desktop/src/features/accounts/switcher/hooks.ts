@@ -24,7 +24,7 @@ import {
 
 /**
  * Account context of a repository with display fields: `{ account, identity, source, color,
- * label, providerName, transport, … }`. `repoId` `null` (or a missing folder) → unbound.
+ * label, providerName, transport, … }`. `repoId` `null` (or a missing folder) -> unbound.
  */
 export function useRepoAccount(repoId: number | null | undefined): RepoAccount & {
   loading: boolean;
@@ -53,7 +53,7 @@ export function useAllIdentities(): Identity[] {
   return useIdentities(null).data ?? [];
 }
 
-/** `providerId → "GitLab acme"` (`null` while providers load). */
+/** `providerId -> "GitLab acme"` (`null` while providers load). */
 export function useProviderName() {
   const providers = useProviders().data;
   return (providerId: string) => providerNameOf({ providerId }, providers);
@@ -68,7 +68,7 @@ export function useSourceText() {
       : t(`switcher.source.${r.source}`);
 }
 
-// ── Flat account summaries (status bar, transfers) ─────────────────────────────────────────
+// Flat account summaries (status bar, transfers)
 
 /**
  * The active repo's account as an {@link AccountSummary} (`label`, `color`, `providerName`,

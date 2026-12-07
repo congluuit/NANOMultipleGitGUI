@@ -176,7 +176,7 @@ export function pushGuardReason(report: PushGuardReport): string {
     .join(" ");
 }
 
-// ── Push ────────────────────────────────────────────────────────────────────────────────────
+// Push
 
 /** Everything a single Push checks before it starts, without asking anything. */
 export async function checkPush(row: RepoOverview): Promise<Check<PushRequest>> {
@@ -438,7 +438,7 @@ export function bulkPush(
   });
 }
 
-// ── Quick commit ────────────────────────────────────────────────────────────────────────────
+// Quick commit
 
 /** Everything a single commit checks before it runs, without asking anything. */
 export async function checkCommit(row: RepoOverview): Promise<Check<string[]>> {

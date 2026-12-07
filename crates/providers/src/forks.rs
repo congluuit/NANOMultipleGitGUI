@@ -2,7 +2,7 @@
 //! fork of the account, creating a fork and waiting until it can be cloned.
 //!
 //! - GitHub: `POST /repos/{o}/{r}/forks` (`organization`, `name`, `default_branch_only`) answers
-//!   `202 Accepted` at once and copies the git data in the background — and returns the
+//!   `202 Accepted` at once and copies the git data in the background: and returns the
 //!   existing fork when the account already has one. Readiness = the fork's commits endpoint
 //!   answers (`409 Git Repository is empty` / `404` while copying).
 //! - GitLab: `POST /projects/:id/fork` (`namespace_path`, `name`, `path`); readiness is the
@@ -42,7 +42,7 @@ pub enum ForkNamespaceKind {
 #[serde(rename_all = "camelCase")]
 pub struct ForkNamespace {
     pub kind: ForkNamespaceKind,
-    /// Login / org login / group full path — what [`ForkOptions::namespace`] takes.
+    /// Login / org login / group full path: what [`ForkOptions::namespace`] takes.
     pub path: String,
     /// Display name when the provider has one.
     pub name: Option<String>,
@@ -207,7 +207,7 @@ impl ProviderClient {
     }
 }
 
-// ----- GitHub --------------------------------------------------------------------------------
+// GitHub
 
 #[derive(Deserialize)]
 struct RawLogin {
@@ -332,7 +332,7 @@ impl GithubClient {
     }
 }
 
-// ----- GitLab --------------------------------------------------------------------------------
+// GitLab
 
 #[derive(Deserialize)]
 struct RawGitlabUser {

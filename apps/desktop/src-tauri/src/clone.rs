@@ -6,8 +6,8 @@
 //!   and cached in memory. A stale cache is returned at once and refreshed in the background
 //!   ([`CloneListUpdated`] tells the frontend to re-read it). Each account carries its own
 //!   error, so one failing account never hides the others. Searching/filtering is client-side.
-//! - [`clone_guess`]: parses a URL, then lists candidate accounts — rule-engine matches first,
-//!   then every account on that host — plus the HTTPS / SSH form of the URL.
+//! - [`clone_guess`]: parses a URL, then lists candidate accounts, rule-engine matches first,
+//!   then every account on that host: plus the HTTPS / SSH form of the URL.
 //! - [`clone_destination`]: `{clone_dir}/{owner}/{repo}` (template setting
 //!   [`KEY_PATH_TEMPLATE`]) under the account's `defaultCloneDir` (fallback `~/Source`), the
 //!   free space of that volume, and the repository / LFS size when the provider reported it.
@@ -60,7 +60,7 @@ fn now_ms() -> i64 {
         .map_or(0, |d| d.as_millis() as i64)
 }
 
-// ----- repository list -----------------------------------------------------------------------
+// repository list
 
 /// A repository row of the clone browser.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
@@ -192,7 +192,7 @@ fn in_flight() -> MutexGuard<'static, HashSet<String>> {
     IN_FLIGHT.lock().unwrap_or_else(|e| e.into_inner())
 }
 
-/// Forgets every cached repository list (Settings → Storage → "Clear cache").
+/// Forgets every cached repository list (Settings -> Storage -> "Clear cache").
 pub fn clear_list_cache() {
     cache().clear();
 }
@@ -411,7 +411,7 @@ pub async fn clone_repo_list(
     Ok(snapshot(&ids, &refreshing))
 }
 
-// ----- URL guess -----------------------------------------------------------------------------
+// URL guess
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Type)]
 #[serde(rename_all = "camelCase")]
@@ -542,7 +542,7 @@ pub(crate) fn clone_guess_impl(st: &AppState, url: &str) -> AppResult<CloneGuess
         }
     }
     // Among accounts matched only by host, the one whose username is the URL's owner
-    // (`github.com/bob/x` → @bob) is the likely choice; rule matches keep their precedence.
+    // (`github.com/bob/x` -> @bob) is the likely choice; rule matches keep their precedence.
     let owner = parsed
         .namespace()
         .and_then(|ns| ns.split('/').next())
@@ -594,7 +594,7 @@ pub async fn clone_guess(app: AppHandle, url: String) -> AppResult<CloneGuess> {
     blocking(app, move |st| clone_guess_impl(st, &url)).await
 }
 
-// ----- destination ---------------------------------------------------------------------------
+// destination
 
 /// Values substituted into the destination template.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -863,7 +863,7 @@ pub async fn clone_set_template(app: AppHandle, template: String) -> AppResult<S
     .await
 }
 
-// ----- clone ---------------------------------------------------------------------------------
+// clone
 
 #[derive(Debug, Clone, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]

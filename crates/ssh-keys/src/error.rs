@@ -31,7 +31,7 @@ pub enum SshKeyError {
     /// Comments must fit on the public key line.
     #[error("the key comment must not contain line breaks")]
     InvalidComment,
-    /// Key ids become file names: `[A-Za-z0-9._-]`, 1–64 chars, not starting with `.`.
+    /// Key ids become file names: `[A-Za-z0-9._-]`, 1 to 64 chars, not starting with `.`.
     #[error("invalid key id {0:?}")]
     InvalidKeyId(String),
     /// A different key is already stored under this id; keys are never overwritten.

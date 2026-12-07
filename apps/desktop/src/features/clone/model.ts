@@ -86,7 +86,7 @@ export interface TemplateVars {
   account: string;
 }
 
-/** Same rules as the backend: reserved/control characters → `_`, no `.`/`..` segments. */
+/** Same rules as the backend: reserved/control characters -> `_`, no `.`/`..` segments. */
 export function sanitizeSegments(value: string): string {
   return value
     .split(/[/\\]/)

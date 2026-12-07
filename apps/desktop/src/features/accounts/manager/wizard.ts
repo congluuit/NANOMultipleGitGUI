@@ -40,7 +40,7 @@ export function methodsFor(kind: ProviderKind): AuthMethodChoice[] {
 
 export type UrlProblem = "required" | "invalid" | "insecure";
 
-/** `git.acme.vn/gitlab/` → `https://git.acme.vn/gitlab`. */
+/** `git.acme.vn/gitlab/` -> `https://git.acme.vn/gitlab`. */
 export function normalizeBaseUrl(input: string): string {
   const trimmed = input.trim();
   const withScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;

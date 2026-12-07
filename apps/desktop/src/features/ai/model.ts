@@ -1,7 +1,20 @@
-import type { AiConfig, AiError, AiModels, AiProvider } from "@/ipc";
+import type {
+  AiAccess,
+  AiAccessModes,
+  AiCliId,
+  AiCliModels,
+  AiConfig,
+  AiError,
+  AiModels,
+  AiProvider,
+} from "@/ipc";
 
 /** `AiConfig` with every field present (the backend fills defaults; TS sees them optional). */
-export type FullAiConfig = Required<Omit<AiConfig, "models">> & { models: Required<AiModels> };
+export type FullAiConfig = Required<Omit<AiConfig, "models" | "access" | "cliModels">> & {
+  models: Required<AiModels>;
+  access: Required<AiAccessModes>;
+  cliModels: Required<AiCliModels>;
+};
 
 export const DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434";
 export const OLLAMA_DOWNLOAD_URL = "https://ollama.com/download";
@@ -15,6 +28,8 @@ export const DEFAULT_MODELS: Required<AiModels> = {
   compatible: "",
 };
 
+export const DEFAULT_CLI_MODELS: Required<AiCliModels> = { openai: "", anthropic: "", gemini: "" };
+
 export const DEFAULT_CONFIG: FullAiConfig = {
   enabled: false,
   provider: "ollama",
@@ -24,7 +39,12 @@ export const DEFAULT_CONFIG: FullAiConfig = {
   language: "app",
   style: "conventional",
   includeBody: true,
+  access: { openai: "key", anthropic: "key", gemini: "key" },
+  cliModels: DEFAULT_CLI_MODELS,
 };
+
+const defined = <T extends object>(o: T | null | undefined) =>
+  Object.fromEntries(Object.entries(o ?? {}).filter(([, v]) => v !== undefined && v !== null));
 
 export function normalizeConfig(config: AiConfig | null | undefined): FullAiConfig {
   const c = config ?? {};
@@ -37,6 +57,8 @@ export function normalizeConfig(config: AiConfig | null | undefined): FullAiConf
         Object.entries(c.models ?? {}).filter(([, v]) => v !== undefined && v !== null),
       ),
     },
+    access: { ...DEFAULT_CONFIG.access, ...defined(c.access) },
+    cliModels: { ...DEFAULT_CLI_MODELS, ...defined(c.cliModels) },
   } as FullAiConfig;
 }
 
@@ -52,6 +74,29 @@ export const PROVIDERS: readonly AiProvider[] = [
 export type CloudProvider = Exclude<AiProvider, "ollama">;
 
 export const isCloudProvider = (p: AiProvider): p is CloudProvider => p !== "ollama";
+
+/** Services that also have a command-line tool signed in with the user's subscription. */
+export type CliProvider = "openai" | "anthropic" | "gemini";
+
+export const CLI_OF: Record<CliProvider, AiCliId> = {
+  openai: "codex",
+  anthropic: "claude",
+  gemini: "gemini",
+};
+
+export const hasCli = (p: AiProvider): p is CliProvider =>
+  p === "openai" || p === "anthropic" || p === "gemini";
+
+export function accessOf(config: FullAiConfig, p: AiProvider): AiAccess {
+  return hasCli(p) ? config.access[p] : "key";
+}
+
+/** Model passed to each tool (empty: the tool's default). */
+export const CLI_MODELS: Record<CliProvider, readonly string[]> = {
+  openai: [],
+  anthropic: ["haiku", "sonnet"],
+  gemini: ["gemini-2.5-flash", "gemini-2.5-flash-lite"],
+};
 
 export interface ModelSuggestion {
   id: string;
@@ -86,9 +131,19 @@ export const CLOUD_MODELS: Record<CloudProvider, readonly ModelSuggestion[]> = {
 export const COMPATIBLE_PRESETS: readonly { label: string; url: string }[] = [
   { label: "OpenRouter", url: "https://openrouter.ai/api/v1" },
   { label: "Groq", url: "https://api.groq.com/openai/v1" },
-  { label: "LM Studio", url: "http://localhost:1234/v1" },
   { label: "vLLM", url: "http://localhost:8000/v1" },
 ];
+
+/** Same server whatever the host spelling (`localhost`, `127.0.0.1`) or trailing slash. */
+export function sameBaseUrl(a: string, b: string): boolean {
+  const norm = (u: string) =>
+    u
+      .trim()
+      .replace(/\/+$/, "")
+      .replace(/^(https?:\/\/)(127\.0\.0\.1|\[::1\]|0\.0\.0\.0)(?=[:/]|$)/i, "$1localhost")
+      .toLowerCase();
+  return a.trim() !== "" && norm(a) === norm(b);
+}
 
 export const KEY_PAGES: Record<Exclude<CloudProvider, "compatible">, string> = {
   openai: "https://platform.openai.com/api-keys",
@@ -148,6 +203,8 @@ export function sendsCodeAway(config: FullAiConfig): boolean {
 
 /** Name of the service for messages ("OpenAI", "openrouter.ai", ...). */
 export function serviceName(config: FullAiConfig): string {
+  const p = config.provider;
+  if (hasCli(p) && config.access[p] === "cli") return CLI_NAMES[CLI_OF[p]];
   switch (config.provider) {
     case "ollama":
       return "Ollama";
@@ -162,7 +219,18 @@ export function serviceName(config: FullAiConfig): string {
   }
 }
 
-export const modelOf = (config: FullAiConfig) => config.models[config.provider];
+export const CLI_NAMES: Record<AiCliId, string> = {
+  claude: "Claude Code",
+  codex: "Codex CLI",
+  gemini: "Gemini CLI",
+};
+
+/** Chosen model for messages; `cliDefault` names the tool's own default when none is set. */
+export const modelOf = (config: FullAiConfig, cliDefault = "") => {
+  const p = config.provider;
+  if (hasCli(p) && config.access[p] === "cli") return config.cliModels[p] || cliDefault;
+  return config.models[p];
+};
 
 /** Plain `http://` to another machine with a key: the backend refuses it. */
 export function insecureRemote(url: string): boolean {
@@ -193,6 +261,8 @@ const SETTINGS_KINDS = new Set<AiError["kind"]>([
   "modelNotFound",
   "ollamaNotRunning",
   "ollamaNotInstalled",
+  "cliMissing",
+  "cliSignedOut",
   "invalidInput",
 ]);
 

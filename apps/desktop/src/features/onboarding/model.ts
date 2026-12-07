@@ -81,7 +81,7 @@ export function keyCandidates(scan: ImportScan): KeyCandidate[] {
   return [...byPath.values()];
 }
 
-/** Host name of a provider (`https://gitlab.acme.dev:8443` → `gitlab.acme.dev`). */
+/** Host name of a provider (`https://gitlab.acme.dev:8443` -> `gitlab.acme.dev`). */
 export function providerHost(provider: Pick<Provider, "baseUrl">): string | null {
   try {
     return new URL(provider.baseUrl).hostname.toLowerCase();

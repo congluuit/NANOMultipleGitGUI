@@ -20,7 +20,7 @@ export function submoduleStatus(s: Submodule): { key: SubmoduleStatusKey; tone: 
   }
 }
 
-/** Last path segment (`lib/my sub` → `my sub`). */
+/** Last path segment (`lib/my sub` -> `my sub`). */
 export function baseName(path: string): string {
   const parts = path.split("/").filter(Boolean);
   return parts[parts.length - 1] ?? path;
@@ -46,7 +46,7 @@ export function outOfDate(list: readonly SubmoduleInfo[]): number {
   return list.filter((s) => s.submodule.state === "outOfDate").length;
 }
 
-/** Default folder for a new submodule from its URL (`…/team/lib.git` → `lib`). */
+/** Default folder for a new submodule from its URL (`…/team/lib.git` -> `lib`). */
 export function pathFromUrl(url: string): string {
   const trimmed = url.trim().replace(/[\\/]+$/, "");
   const last = trimmed.split(/[\\/:]/).pop() ?? "";

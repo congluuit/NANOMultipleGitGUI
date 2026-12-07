@@ -4,7 +4,7 @@
 //!   facts about the repository, never a token). The user agreed to send it before the first
 //!   question; `context` goes with every question of that chat so the model keeps the facts.
 //! - Chats are kept on this computer only, in the settings table (`ai.chats`), newest first,
-//!   at most [`MAX_CHATS`]. Settings → AI and the chat window can delete one or all of them.
+//!   at most [`MAX_CHATS`]. Settings -> AI and the chat window can delete one or all of them.
 //! - Text is scrubbed of credentials (`nanomgg_logging::redact`) before it is stored or sent.
 
 use std::sync::Mutex;
@@ -266,7 +266,7 @@ pub async fn send_impl(
     Ok(chat)
 }
 
-// ----- commands ------------------------------------------------------------------------------
+// commands
 
 /// Stored chats, newest first.
 #[tauri::command]
@@ -385,6 +385,7 @@ mod tests {
             (Speaker::User, "Q2"),
         ];
         let target = |provider| Target {
+            cli: false,
             provider,
             base_url: "https://x".into(),
             model: "m".into(),

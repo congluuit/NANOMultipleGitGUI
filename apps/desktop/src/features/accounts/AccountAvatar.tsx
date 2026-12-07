@@ -20,7 +20,7 @@ const nameOf = (a: AvatarAccount) =>
 
 /**
  * Round avatar of an account: its provider avatar (`avatarUrl`), or the initial on the account
- * color when there is none or it fails to load. `null` → dashed "?" (unbound).
+ * color when there is none or it fails to load. `null` -> dashed "?" (unbound).
  */
 export function AccountAvatar({
   account,

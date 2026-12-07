@@ -274,7 +274,7 @@ pub fn billing_url(remote_url: &str) -> Option<String> {
     }
 }
 
-/// GitLab project settings page (Visibility, project features, permissions → Git LFS).
+/// GitLab project settings page (Visibility, project features, permissions -> Git LFS).
 pub fn lfs_settings_url(remote_url: &str) -> Option<String> {
     let (host, path) = remote_location(remote_url)?;
     if host == "github.com" || host.ends_with(".github.com") {

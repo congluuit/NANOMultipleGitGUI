@@ -2,7 +2,7 @@
 //!
 //! The frontend drives the steps so each one shows its own progress and error:
 //! [`publish_create_repo`] creates an empty repository on GitHub / GitLab with the chosen
-//! account → [`publish_add_remote`] adds it as `origin` (or any name) bound to that account →
+//! account -> [`publish_add_remote`] adds it as `origin` (or any name) bound to that account ->
 //! `remote_push` with `--set-upstream` pushes the current branch.
 //!
 //! [`publish_add_remote`] also serves "Add remote…" with a URL the user pastes (a repository
@@ -59,7 +59,7 @@ pub async fn publish_create_repo(
     }
 }
 
-/// Adds remote `name` → `url`; reusing a remote that already has this URL is not an error.
+/// Adds remote `name` -> `url`; reusing a remote that already has this URL is not an error.
 pub(crate) fn add_remote(
     git: &GitRunner,
     root: &Path,
@@ -97,7 +97,7 @@ pub(crate) fn add_remote(
     })
 }
 
-/// Adds remote `name` → `url` to the open repository and, when `account_id` is given, binds
+/// Adds remote `name` -> `url` to the open repository and, when `account_id` is given, binds
 /// that remote to the account so fetch / push use its credentials.
 #[tauri::command]
 #[specta::specta]

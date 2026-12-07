@@ -272,7 +272,7 @@ fn reorder(tx: &Transaction<'_>, table: &str, column: &str, ids: &[String]) -> R
 }
 
 impl Storage {
-    // ----- providers -----------------------------------------------------------------------
+    // providers
 
     /// Built-in providers first, then by name.
     pub fn providers(&self) -> Result<Vec<Provider>> {
@@ -393,7 +393,7 @@ impl Storage {
         }
     }
 
-    // ----- accounts ------------------------------------------------------------------------
+    // accounts
 
     /// In switcher order.
     pub fn accounts(&self) -> Result<Vec<Account>> {
@@ -513,7 +513,7 @@ impl Storage {
         Ok(())
     }
 
-    // ----- identities ----------------------------------------------------------------------
+    // identities
 
     /// Identities of one account (or all), default first.
     pub fn identities(&self, account_id: Option<&str>) -> Result<Vec<Identity>> {
@@ -668,7 +668,7 @@ impl Storage {
         Ok(true)
     }
 
-    // ----- SSH keys ------------------------------------------------------------------------
+    // SSH keys
 
     pub fn ssh_keys(&self, account_id: Option<&str>) -> Result<Vec<SshKey>> {
         let conn = self.conn();
@@ -763,7 +763,7 @@ impl Storage {
             > 0)
     }
 
-    // ----- rules ---------------------------------------------------------------------------
+    // rules
 
     /// In evaluation order (priority, then creation).
     pub fn rules(&self) -> Result<Vec<Rule>> {
@@ -864,7 +864,7 @@ impl Storage {
         self.rules()
     }
 
-    // ----- repo bindings -------------------------------------------------------------------
+    // repo bindings
 
     /// Bindings of a repo: repo-level default first, then per remote by name.
     pub fn repo_bindings(&self, repo_id: i64) -> Result<Vec<RepoBinding>> {
@@ -932,7 +932,7 @@ impl Storage {
         )?)
     }
 
-    // ----- workspaces ----------------------------------------------------------------------
+    // workspaces
 
     pub fn workspaces(&self) -> Result<Vec<Workspace>> {
         let conn = self.conn();

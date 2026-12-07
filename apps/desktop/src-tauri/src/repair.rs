@@ -174,7 +174,7 @@ pub fn safe_directory_value(path: &Path) -> String {
 }
 
 /// Trusts a repository folder owned by another user (`git config --global --add
-/// safe.directory <folder>`), after which git — and the app — can open it.
+/// safe.directory <folder>`), after which git, and the app, can open it.
 #[tauri::command]
 #[specta::specta]
 pub async fn repair_trust_folder(app: AppHandle, path: String) -> AppResult<()> {

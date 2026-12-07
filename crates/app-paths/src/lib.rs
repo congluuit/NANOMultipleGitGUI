@@ -3,7 +3,7 @@
 //! The locations are resolved once at startup from a small pointer file
 //! (`locations.json`) that always lives at the *default* local-data location, so a moved
 //! folder is found again on the next start. A broken pointer or a missing custom folder
-//! falls back to the default and yields a [`StorageWarning`] for the UI — the app must
+//! falls back to the default and yields a [`StorageWarning`] for the UI: the app must
 //! always open.
 //!
 //! The app-data folder (SQLite database, SSH keys) is in use while the app runs, so moving
@@ -76,7 +76,7 @@ impl Locations {
         }
     }
 
-    /// The folders of the *other* kinds — never copied along when `kind` moves (on macOS and
+    /// The folders of the *other* kinds: never copied along when `kind` moves (on macOS and
     /// Linux the default log/cache folders live inside the default data folder).
     pub fn others(&self, kind: StorageKind) -> Vec<PathBuf> {
         StorageKind::ALL
@@ -252,7 +252,7 @@ pub fn resolve(defaults: &Locations, pointer_path: &Path) -> Resolution {
     }
 }
 
-/// A missing log/cache folder is recreated (only if its parent is there — a missing drive
+/// A missing log/cache folder is recreated (only if its parent is there: a missing drive
 /// stays missing); a missing data folder is never recreated: an empty database there would
 /// silently hide the user's accounts.
 fn usable_custom(kind: StorageKind, path: &Path) -> bool {

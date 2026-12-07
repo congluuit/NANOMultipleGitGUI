@@ -1,4 +1,4 @@
-//! GitHub CLI (`gh`) `hosts.yml` and GitLab CLI (`glab`) `config.yml` → suggested accounts.
+//! GitHub CLI (`gh`) `hosts.yml` and GitLab CLI (`glab`) `config.yml` -> suggested accounts.
 //!
 //! Tokens are never returned: before the YAML parser sees the text, the value of every key
 //! containing `token` is replaced by a placeholder, and the raw text is zeroized. The scan

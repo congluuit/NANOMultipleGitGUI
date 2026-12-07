@@ -95,7 +95,7 @@ pub fn required_scopes(family: ProviderFamily, feature: Feature) -> &'static [&'
     }
 }
 
-/// Scopes that `scope` implies (parent → children), including itself.
+/// Scopes that `scope` implies (parent -> children), including itself.
 fn implied(family: ProviderFamily, scope: &str) -> &'static [&'static str] {
     match (family, scope) {
         (ProviderFamily::Github, "repo") => &[

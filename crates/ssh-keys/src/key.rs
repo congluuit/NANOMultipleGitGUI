@@ -78,7 +78,7 @@ pub enum PublicFileCheck {
     /// No `.pub` file (the public key is embedded in the OpenSSH private key anyway).
     Missing,
     Matches,
-    /// The `.pub` belongs to another key — the UI should warn, the private key wins.
+    /// The `.pub` belongs to another key: the UI should warn, the private key wins.
     Mismatch,
     /// The `.pub` exists but cannot be parsed.
     Unreadable,

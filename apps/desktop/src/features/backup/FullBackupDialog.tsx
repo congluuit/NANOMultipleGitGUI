@@ -19,7 +19,7 @@ import { passwordProblem } from "./model";
 import { CheckRow, NewPasswordFields, SecretsWarning } from "./parts";
 import { useBackupUi } from "./store";
 
-/** Phase 6.6: Settings → Backup & restore → "Create backup…". */
+/** Phase 6.6: Settings -> Backup & restore -> "Create backup…". */
 export function FullBackupDialog() {
   const open = useBackupUi((s) => s.dialog === "fullCreate");
   const close = useBackupUi((s) => s.close);

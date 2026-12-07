@@ -1,4 +1,4 @@
-// Phase 6.5: "My notes" — tags, filtering, sorting, Markdown export (pure logic).
+// Phase 6.5: "My notes", tags, filtering, sorting, Markdown export (pure logic).
 import type { TFunction } from "i18next";
 import type { Note, NoteInput, NotePriority, NoteTag } from "@/ipc";
 
@@ -18,7 +18,7 @@ export const BUILTIN_TAGS: readonly { id: BuiltinTagId; color: string }[] = [
   { id: "done", color: "#2f9e44" },
 ];
 
-/** Colors offered for the user's own tags (label text is black or white, ≥ 4.5:1 — tested). */
+/** Colors offered for the user's own tags (label text is black or white, ≥ 4.5:1, tested). */
 export const TAG_COLORS: readonly string[] = [
   "#868e96",
   "#c92a2a",

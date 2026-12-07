@@ -1,7 +1,7 @@
 //! Issues of one hosted project (Phase 4.2): list with filters and paging, details, comments,
 //! create, close / reopen, labels and assignees.
 //!
-//! GitHub: REST `repos/{owner}/{repo}/issues` (which also returns pull requests — those are
+//! GitHub: REST `repos/{owner}/{repo}/issues` (which also returns pull requests, those are
 //! dropped from listings), text search through `search/issues`. GitLab: REST v4
 //! `projects/{url-encoded path}/issues`, addressed by the project-scoped `iid`.
 
@@ -183,7 +183,7 @@ fn invalid(message: String) -> ProviderError {
     ProviderError::InvalidInput { message }
 }
 
-/// `owner/repo` → `[owner, repo]` (GitHub).
+/// `owner/repo` -> `[owner, repo]` (GitHub).
 pub(crate) fn github_repo(full_name: &str) -> Result<[&str; 2], ProviderError> {
     match full_name.trim_matches('/').split_once('/') {
         Some((owner, name)) if !owner.is_empty() && !name.is_empty() && !name.contains('/') => {
@@ -233,7 +233,7 @@ fn non_empty(s: Option<&str>) -> Option<&str> {
     s.map(str::trim).filter(|s| !s.is_empty())
 }
 
-/// `rrggbb` / `#rrggbb` → `#rrggbb`; anything else is dropped (the UI uses it in styles).
+/// `rrggbb` / `#rrggbb` -> `#rrggbb`; anything else is dropped (the UI uses it in styles).
 pub(crate) fn label_color(raw: Option<&str>) -> Option<String> {
     let hex = raw?.trim().trim_start_matches('#');
     (hex.len() == 6 && hex.bytes().all(|b| b.is_ascii_hexdigit()))
@@ -268,7 +268,6 @@ where
     Ok((out, true))
 }
 
-// ---------------------------------------------------------------------------------------------
 // GitHub.
 
 #[derive(Deserialize)]
@@ -650,7 +649,6 @@ impl GithubClient {
     }
 }
 
-// ---------------------------------------------------------------------------------------------
 // GitLab.
 
 #[derive(Deserialize)]
@@ -1044,7 +1042,6 @@ impl GitlabClient {
     }
 }
 
-// ---------------------------------------------------------------------------------------------
 // Provider-neutral entry points.
 
 macro_rules! delegate {

@@ -1,6 +1,6 @@
 //! Encrypted files of NANOMultipleGitGUI (Phase 6.3 / 6.6).
 //!
-//! - [`crypto`]: the shared envelope — JSON header (format, version, kind, KDF parameters…)
+//! - [`crypto`]: the shared envelope, JSON header (format, version, kind, KDF parameters…)
 //!   authenticated as AAD, payload encrypted with XChaCha20-Poly1305 under a key derived from
 //!   the user's password with Argon2id.
 //! - [`accounts`]: account configuration export/import between machines (`.nanomgg-accounts`):

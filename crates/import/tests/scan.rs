@@ -294,7 +294,7 @@ fn gitconfig_edge_cases() {
     assert_eq!(scan.identities[0].name.as_deref(), Some("Custom"));
     assert_eq!(scan.identities[0].email, None);
 
-    // Nothing configured → nothing suggested, no warnings.
+    // Nothing configured -> nothing suggested, no warnings.
     let empty = root.path().join("empty-home");
     std::fs::create_dir_all(&empty).unwrap();
     let scan = scan_gitconfig(&empty, &ScanEnv::default());
@@ -554,12 +554,12 @@ fn gh_hosts_multi_account_and_legacy() {
     let json = serde_json::to_string(&scan).unwrap();
     assert!(!json.contains("SECRET"), "{json}");
 
-    // Broken YAML → warning with a line, no panic.
+    // Broken YAML -> warning with a line, no panic.
     write(&path, "github.com:\n  user: [unclosed\n");
     let broken = scan_gh_hosts(&path);
     assert!(broken.accounts.is_empty());
     assert_eq!(broken.warnings[0].kind, WarningKind::Parse);
-    // Empty file → nothing.
+    // Empty file -> nothing.
     write(&path, "");
     let empty = scan_gh_hosts(&path);
     assert!(empty.accounts.is_empty() && empty.warnings.is_empty());

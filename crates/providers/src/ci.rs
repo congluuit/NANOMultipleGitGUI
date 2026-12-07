@@ -186,7 +186,7 @@ impl ProviderClient {
     }
 }
 
-// ----- GitHub --------------------------------------------------------------------------------
+// GitHub
 
 #[derive(Deserialize)]
 struct RawCheckRuns {
@@ -413,7 +413,7 @@ impl GithubClient {
     }
 }
 
-// ----- GitLab --------------------------------------------------------------------------------
+// GitLab
 
 #[derive(Deserialize)]
 struct RawPipeline {
@@ -447,7 +447,7 @@ fn gitlab_job_state(status: &str) -> CiJobState {
     }
 }
 
-/// Pipeline status → overall state (the pipeline already accounts for `allow_failure`).
+/// Pipeline status -> overall state (the pipeline already accounts for `allow_failure`).
 fn gitlab_pipeline_state(status: &str) -> CiState {
     match status {
         "success" => CiState::Success,

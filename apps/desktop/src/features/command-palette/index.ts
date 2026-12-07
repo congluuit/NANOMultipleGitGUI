@@ -1,10 +1,10 @@
 /**
  * Command palette (`Ctrl/Cmd+K`). Public API for other features:
  *
- * - `registerCommands(source, provider)` — contribute commands (see `registry.ts` for an example).
- * - `openCommandPalette({ commandId?, query? })` — open it, optionally inside a command's sub-list
+ * - `registerCommands(source, provider)`: contribute commands (see `registry.ts` for an example).
+ * - `openCommandPalette({ commandId?, query? })`: open it, optionally inside a command's sub-list
  *   (e.g. the account pill could open `"accounts.switch"`).
- * - `modKey(ctx)` — `Ctrl` / `⌘` for shortcut hints.
+ * - `modKey(ctx)`: `Ctrl` / `⌘` for shortcut hints.
  *
  * Feature contributions: add ONE import line below per module that calls `registerCommands`.
  * The built-in "accounts" placeholders (Switch account…, Commit as…, Push as…, Clone as…) are

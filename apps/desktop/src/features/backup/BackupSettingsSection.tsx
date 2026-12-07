@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useUi } from "@/stores/ui";
 import { openBackupDialog, type BackupDialog } from "./store";
 
-/** Phase 6.6: Settings → "Sao lưu & khôi phục". */
+/** Phase 6.6: Settings -> "Sao lưu & khôi phục". */
 export function BackupSettingsSection() {
   const { t } = useTranslation();
   const open = (dialog: BackupDialog) => {

@@ -8,7 +8,7 @@ const BIG_STEP = 64;
  * Vertical drag handle between two panels, sizing the panel on its `side`.
  *
  * Pointer events (not HTML5 drag and drop, which Tauri swallows on Windows) with pointer
- * capture; ←/→ (Shift = bigger steps), Home/End, Escape cancels a drag, double-click resets.
+ * capture; ←/-> (Shift = bigger steps), Home/End, Escape cancels a drag, double-click resets.
  */
 export function Splitter({
   value,

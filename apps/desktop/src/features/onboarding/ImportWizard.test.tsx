@@ -100,7 +100,7 @@ describe("ImportWizard", () => {
     // gh accounts are added with their token from the CLI panel (PLAN 3B.1).
     expect(screen.getByRole("checkbox", { name: "an-dev @ github.com" })).toBeChecked();
 
-    // The only account is preselected everywhere → 2 identities + 2 rules + 1 key.
+    // The only account is preselected everywhere -> 2 identities + 2 rules + 1 key.
     const applyButton = screen.getByRole("button", { name: "Áp dụng (5)" });
     await user.click(screen.getByRole("checkbox", { name: "an@personal.dev" }));
     expect(screen.getByRole("button", { name: "Áp dụng (4)" })).toBe(applyButton);

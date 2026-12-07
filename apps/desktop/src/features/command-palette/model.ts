@@ -21,7 +21,7 @@ export interface PaletteSection {
 
 const idWords = (id: string) => id.split(/[./_-]+/).filter(Boolean);
 
-/** "Theme…" → "Theme" (for "Theme: Dark"). */
+/** "Theme…" -> "Theme" (for "Theme: Dark"). */
 const stem = (title: string) => title.replace(/(…|\.\.\.)$/, "").trim();
 
 const runnable = (cmd: PaletteCommand) => !!(cmd.run || cmd.children || cmd.input);

@@ -13,7 +13,7 @@ pub fn expand_tilde(s: &str, home: &Path) -> PathBuf {
     }
 }
 
-/// `C:\Users\a` → `C:/Users/a`.
+/// `C:\Users\a` -> `C:/Users/a`.
 pub fn to_slash(path: &Path) -> String {
     path.to_string_lossy().replace('\\', "/")
 }
@@ -26,7 +26,7 @@ pub fn is_absolute_like(s: &str) -> bool {
         || (b.len() >= 2 && b[0].is_ascii_alphabetic() && b[1] == b':')
 }
 
-/// Resolves `s` like git/ssh do: `~` → home, absolute stays, otherwise relative to `base`.
+/// Resolves `s` like git/ssh do: `~` -> home, absolute stays, otherwise relative to `base`.
 pub fn resolve(s: &str, home: &Path, base: &Path) -> PathBuf {
     if s == "~" || s.starts_with("~/") || s.starts_with("~\\") {
         expand_tilde(s, home)

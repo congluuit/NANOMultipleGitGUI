@@ -10,7 +10,7 @@ use serde::Serialize;
 use crate::rules::{fold, key};
 
 /// Size of a folder. `complete == false` when the walk hit its deadline (the numbers are a
-/// lower bound) — huge folders never block the UI.
+/// lower bound): huge folders never block the UI.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Usage {
     pub bytes: u64,
@@ -409,7 +409,7 @@ fn far_future() -> Instant {
     Instant::now() + std::time::Duration::from_secs(3600)
 }
 
-/// Deletes old log files (`<prefix>*.log`) in `dir`, keeping the most recently written one —
+/// Deletes old log files (`<prefix>*.log`) in `dir`, keeping the most recently written one ,
 /// the file the app is writing to today.
 pub fn prune_logs(dir: &Path, prefix: &str) -> CleanReport {
     let mut report = CleanReport::default();

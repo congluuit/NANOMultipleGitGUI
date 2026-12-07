@@ -176,7 +176,7 @@ export interface RefLabel {
   kind: "head" | "branch" | "remote" | "tag";
 }
 
-/** Turns full `%D` decorations into labels (`HEAD -> refs/heads/main` → head "main"). */
+/** Turns full `%D` decorations into labels (`HEAD -> refs/heads/main` -> head "main"). */
 export function parseRefs(refs: string[]): RefLabel[] {
   const strip = (ref: string, prefix: string) =>
     ref.startsWith(prefix) ? ref.slice(prefix.length) : ref;
@@ -515,7 +515,7 @@ export interface TextMeasure {
 }
 
 /**
- * Tooltip of a cell: its full text when the canvas had to cut it, plus — on the message — the
+ * Tooltip of a cell: its full text when the canvas had to cut it, plus, on the message, the
  * author and date while their columns are hidden in a narrow window; on the "Branch / Tag"
  * cell, every ref of the row. `null` = nothing to show.
  */

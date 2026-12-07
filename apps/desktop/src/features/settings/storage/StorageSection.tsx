@@ -6,7 +6,7 @@ import { useUi } from "@/stores/ui";
 import { useStorageStatus } from "./queries";
 import { openStorageSettings } from "./store";
 
-/** Settings → "Lưu trữ": free space of the data drive + entry to the Storage dialog. */
+/** Settings -> "Lưu trữ": free space of the data drive + entry to the Storage dialog. */
 export function StorageSection() {
   const { t } = useTranslation();
   const setSettingsOpen = useUi((s) => s.setSettingsOpen);

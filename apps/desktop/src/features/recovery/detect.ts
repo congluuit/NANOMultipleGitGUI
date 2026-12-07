@@ -1,5 +1,5 @@
 /**
- * Recognises git problems the app can explain in plain words — and often fix in one click —
+ * Recognises git problems the app can explain in plain words: and often fix in one click ,
  * from git's (English) error output.
  */
 export type Problem =

@@ -12,10 +12,12 @@
 //! - Every network call can be cancelled with `ai_cancel(requestId)`.
 
 pub mod chat;
+pub mod cli;
 pub mod client;
 pub mod config;
 pub mod context;
 pub mod describe;
+pub mod local;
 pub mod ollama;
 pub mod prompt;
 pub mod review;
@@ -82,6 +84,12 @@ pub enum AiError {
     OllamaNotRunning { message: String },
     #[error("{message}")]
     OllamaNotInstalled { message: String },
+    /// The command-line tool of the service is not installed.
+    #[error("{message}")]
+    CliMissing { message: String, cli: cli::AiCliId },
+    /// The command-line tool is installed but not signed in.
+    #[error("{message}")]
+    CliSignedOut { message: String, cli: cli::AiCliId },
     #[error("{message}")]
     Network { message: String },
     #[error("{message}")]
@@ -147,7 +155,7 @@ impl From<nanomgg_storage::StorageError> for AiError {
 
 pub type AiResult<T> = Result<T, AiError>;
 
-// ----- DTOs ----------------------------------------------------------------------------------
+// DTOs
 
 /// Settings as the UI sees them: the config plus which keys are stored.
 #[derive(Debug, Clone, Serialize, Type)]
@@ -178,7 +186,7 @@ pub struct AiSuggestion {
     pub model: String,
 }
 
-// ----- running requests ----------------------------------------------------------------------
+// running requests
 
 static RUNNING: Mutex<Option<HashMap<String, CancellationToken>>> = Mutex::new(None);
 
@@ -226,7 +234,7 @@ impl InstallSlot {
         let mut slot = INSTALLING.lock().unwrap_or_else(|e| e.into_inner());
         if slot.is_some() {
             return Err(AiError::Busy {
-                message: "Ollama is already being installed".into(),
+                message: "another install is running".into(),
             });
         }
         let flag = Arc::new(AtomicBool::new(false));
@@ -241,7 +249,7 @@ impl Drop for InstallSlot {
     }
 }
 
-// ----- implementation (testable without Tauri) ------------------------------------------------
+// implementation (testable without Tauri)
 
 pub fn load_config(storage: &Storage) -> AiResult<AiConfig> {
     Ok(storage.get_setting(KEY_AI_CONFIG)?.unwrap_or_default())
@@ -273,6 +281,21 @@ pub async fn test_impl(
     cancel: &CancellationToken,
 ) -> AiResult<AiTestResult> {
     let cfg = cfg.normalized()?;
+    if cfg.uses_cli() {
+        // Proves the tool is installed and signed in with a tiny real request.
+        cli::ask(
+            cfg.provider,
+            cfg.model(),
+            "Reply with the single word OK.",
+            "OK?",
+            cancel,
+        )
+        .await?;
+        return Ok(AiTestResult {
+            models: Vec::new(),
+            model_found: None,
+        });
+    }
     let key = config::read_key(secrets, cfg.provider)?;
     let target = Target::new(&cfg, key, endpoints, false)?;
     let models = client::list_models(http, &target, cancel).await?;
@@ -332,7 +355,7 @@ pub async fn generate_impl(
     })
 }
 
-// ----- commands ------------------------------------------------------------------------------
+// commands
 
 fn http(app: &AppHandle) -> reqwest::Client {
     app.state::<AuthRuntime>().http.clone()
@@ -617,7 +640,7 @@ pub async fn ai_ollama_status(app: AppHandle) -> AiResult<OllamaStatus> {
     Ok(ollama::status(&http(&app), &base, &env).await)
 }
 
-/// Installs Ollama with winget (Windows) / Homebrew (macOS). Linux / no manager →
+/// Installs Ollama with winget (Windows) / Homebrew (macOS). Linux / no manager ->
 /// `managerMissing` (the UI opens the download page). Progress arrives as
 /// [`ollama::AiInstallProgress`].
 #[tauri::command]
@@ -721,4 +744,64 @@ pub async fn ai_ollama_pull(app: AppHandle, model: String, request_id: String) -
 pub async fn ai_ollama_delete(app: AppHandle, model: String) -> AiResult<()> {
     let base = ollama_url(&app)?;
     ollama::delete(&http(&app), &base, model.trim()).await
+}
+
+// command-line tools and local servers
+
+/// Which of Claude Code, Codex and Gemini CLI are installed.
+#[tauri::command]
+#[specta::specta]
+pub async fn ai_cli_status() -> AiResult<Vec<cli::AiCliStatus>> {
+    tauri::async_runtime::spawn_blocking(|| {
+        let env = ProbeEnv::current();
+        cli::AiCliId::ALL
+            .into_iter()
+            .map(|id| cli::status(id, &env))
+            .collect()
+    })
+    .await
+    .map_err(|e| AiError::internal(e.to_string()))
+}
+
+/// `npm install -g` of one tool; progress arrives as [`ollama::AiInstallProgress`] and is
+/// cancelled with `ai_ollama_install_cancel` (one install at a time).
+#[tauri::command]
+#[specta::specta]
+pub async fn ai_cli_install(app: AppHandle, cli: cli::AiCliId) -> AiResult<AiInstallResult> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let (_slot, cancel) = InstallSlot::take()?;
+        let mut emit = |p: ollama::AiInstallProgress| {
+            if let Err(e) = p.emit(&app) {
+                tracing::warn!(error = %e, "failed to emit ai install progress");
+            }
+        };
+        Ok(cli::install(cli, &cancel, &mut emit))
+    })
+    .await
+    .map_err(|e| AiError::internal(e.to_string()))?
+}
+
+/// Opens a terminal window running the tool's sign-in.
+#[tauri::command]
+#[specta::specta]
+pub async fn ai_cli_login(cli: cli::AiCliId) -> AiResult<()> {
+    tauri::async_runtime::spawn_blocking(move || cli::open_login(cli))
+        .await
+        .map_err(|e| AiError::internal(e.to_string()))?
+}
+
+/// Ollama and LM Studio on this computer, with their OpenAI-compatible address and models.
+#[tauri::command]
+#[specta::specta]
+pub async fn ai_local_services(app: AppHandle) -> AiResult<Vec<local::LocalService>> {
+    Ok(local::detect_all(&http(&app)).await)
+}
+
+/// Starts Ollama or LM Studio's server in the background.
+#[tauri::command]
+#[specta::specta]
+pub async fn ai_local_start(service: local::LocalServiceId) -> AiResult<()> {
+    tauri::async_runtime::spawn_blocking(move || local::start(service))
+        .await
+        .map_err(|e| AiError::internal(e.to_string()))?
 }

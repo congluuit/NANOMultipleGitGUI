@@ -612,7 +612,7 @@ pub fn fingerprint(rule_id: &str, path: &str, secret: &str) -> String {
         .collect()
 }
 
-// ----- added lines -----------------------------------------------------------------------------
+// added lines
 
 /// The lines a commit adds to one file.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -773,7 +773,7 @@ pub fn staged_diff(git: &GitRunner, repo: &Path) -> Result<(Vec<u8>, bool), GitE
     Ok((out, false))
 }
 
-// ----- scanning --------------------------------------------------------------------------------
+// scanning
 
 /// What the guard reports about one secret.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]

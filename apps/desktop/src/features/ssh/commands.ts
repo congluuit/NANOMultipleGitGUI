@@ -1,5 +1,5 @@
 /**
- * Command palette: "SSH keys…" → one entry per account (source `"ssh"`, separate from the
+ * Command palette: "SSH keys…" -> one entry per account (source `"ssh"`, separate from the
  * accounts feature's `"accounts"` commands). Accounts come from the query cache.
  */
 import { KeyRound } from "lucide-react";

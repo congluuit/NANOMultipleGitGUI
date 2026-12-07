@@ -290,7 +290,7 @@ export const GraphCanvas = forwardRef<GraphCanvasHandle, Props>(function GraphCa
   );
 
   /**
-   * Local branch under a point: its pill, or — when `rowFallback` — the only local branch of
+   * Local branch under a point: its pill, or, when `rowFallback`, the only local branch of
    * the row under the pointer (so dropping anywhere on that row works).
    */
   const branchAtPoint = useCallback(

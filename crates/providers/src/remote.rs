@@ -29,7 +29,7 @@ pub fn parse_remote_url(url: &str) -> Option<RemoteRef> {
         };
         (host, path)
     } else {
-        // scp-like: [user@]host:path — but not a Windows path such as C:/x.
+        // scp-like: [user@]host:path, but not a Windows path such as C:/x.
         let (left, path) = url.split_once(':')?;
         let host = left.rsplit_once('@').map_or(left, |(_, h)| h);
         if host.len() < 2 || host.contains('/') || host.contains('\\') {

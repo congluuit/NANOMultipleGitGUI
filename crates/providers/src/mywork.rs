@@ -63,7 +63,7 @@ pub struct WorkLists {
     pub assigned: WorkList,
 }
 
-/// `.../repos/{owner}/{repo}` (GitHub `repository_url`) → `owner/repo`.
+/// `.../repos/{owner}/{repo}` (GitHub `repository_url`) -> `owner/repo`.
 pub(crate) fn full_name_from_repo_url(url: &str) -> Option<String> {
     let (_, rest) = url.rsplit_once("/repos/")?;
     let mut parts = rest.trim_end_matches('/').split('/');
@@ -73,7 +73,7 @@ pub(crate) fn full_name_from_repo_url(url: &str) -> Option<String> {
 }
 
 /// GitLab `references.full` (`grp/sub/proj!12`, `grp/proj#3`) or the web URL
-/// (`https://gl/grp/proj/-/merge_requests/12`) → `grp/sub/proj`.
+/// (`https://gl/grp/proj/-/merge_requests/12`) -> `grp/sub/proj`.
 pub(crate) fn gitlab_path(reference: Option<&str>, web_url: &str) -> Option<String> {
     if let Some(r) = reference
         && let Some(i) = r.rfind(['!', '#'])

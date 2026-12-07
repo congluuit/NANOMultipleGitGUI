@@ -15,7 +15,7 @@ export function relativeLuminance(hex: string): number {
   return 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4);
 }
 
-/** WCAG 2.1 contrast ratio between two `#rrggbb` colors (1–21). */
+/** WCAG 2.1 contrast ratio between two `#rrggbb` colors (1 to 21). */
 export function contrastRatio(a: string, b: string): number {
   const la = relativeLuminance(a);
   const lb = relativeLuminance(b);

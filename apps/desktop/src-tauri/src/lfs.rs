@@ -118,7 +118,7 @@ pub async fn large_file_check(
     .await
 }
 
-// ----- locks, files, maintenance (PLAN §6.6, §6.7) ---------------------------------------------
+// locks, files, maintenance (PLAN §6.6, §6.7)
 
 /// Result of a lock command.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
@@ -145,7 +145,7 @@ fn lock_outcome<T>(result: Result<T, LockError>) -> AppResult<LockOutcome<T>> {
 }
 
 /// Context + user name of the account the lock API runs as (the repo default, which follows
-/// `origin` — the remote git-lfs uses unless configured otherwise).
+/// `origin`: the remote git-lfs uses unless configured otherwise).
 fn lock_context(
     st: &AppState,
     repo_id: i64,
@@ -305,7 +305,7 @@ pub async fn lfs_fsck(
     .await
 }
 
-// ----- server side: where the LFS objects are pushed and how much they use ----------------------
+// server side: where the LFS objects are pushed and how much they use
 
 /// Why the server's LFS usage could not be read.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Type)]

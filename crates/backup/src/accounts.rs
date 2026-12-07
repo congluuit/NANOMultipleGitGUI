@@ -192,7 +192,7 @@ pub fn export(
     })
 }
 
-// ----- preview -------------------------------------------------------------------------------
+// preview
 
 #[derive(Debug, Clone, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
@@ -326,7 +326,7 @@ pub fn preview(storage: &Storage, payload: &AccountsPayload) -> Result<AccountsP
     })
 }
 
-// ----- import --------------------------------------------------------------------------------
+// import
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
@@ -452,7 +452,7 @@ impl Importer<'_> {
         Ok(())
     }
 
-    /// Copies the entry's SSH keys that come with their private key; returns old → new
+    /// Copies the entry's SSH keys that come with their private key; returns old -> new
     /// `(key id, private path, public path)` for remapping references.
     fn import_keys(
         &mut self,

@@ -258,7 +258,7 @@ pub struct FsckReport {
     pub problems: Vec<FsckProblem>,
 }
 
-/// `name (oid)` → `(name, oid)`.
+/// `name (oid)` -> `(name, oid)`.
 fn name_and_oid(s: &str) -> (Option<String>, Option<String>) {
     let s = s.trim();
     if let Some(open) = s.find(" (") {

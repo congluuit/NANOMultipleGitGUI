@@ -1,4 +1,4 @@
-// Phase 6.2: Settings → theme: Light / Dark / System / Custom (+ theme list, "Manage themes…").
+// Phase 6.2: Settings -> theme: Light / Dark / System / Custom (+ theme list, "Manage themes…").
 import { Monitor, Moon, Paintbrush, Sun, SwatchBook } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";

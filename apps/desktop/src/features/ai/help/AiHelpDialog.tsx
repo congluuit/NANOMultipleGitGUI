@@ -58,7 +58,7 @@ function ConsentDialog({ req }: { req: HelpRequest }) {
       title={t("aiHelp.consent.title", { service })}
       description={t(away ? "aiHelp.consent.cloud" : "aiHelp.consent.local", {
         service,
-        model: modelOf(config),
+        model: modelOf(config, t("ai.cli.defaultModel")),
       })}
       confirmLabel={t("aiHelp.consent.confirm")}
       onCancel={() => useAiHelp.getState().setConsent(null)}
@@ -241,7 +241,10 @@ function AiHelpDialog() {
               <DialogTitle className="truncate text-sm">{title}</DialogTitle>
               <DialogDescription className="text-[11px]">
                 {config
-                  ? t("aiHelp.using", { service: serviceName(config), model: modelOf(config) })
+                  ? t("aiHelp.using", {
+                      service: serviceName(config),
+                      model: modelOf(config, t("ai.cli.defaultModel")),
+                    })
                   : null}
               </DialogDescription>
             </DialogHeader>

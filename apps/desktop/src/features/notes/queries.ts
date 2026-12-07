@@ -5,7 +5,7 @@ import { commands, type NoteInput, type NotesData } from "@/ipc";
 import { queryClient } from "@/lib/queryClient";
 
 export const notesKey = ["notes"] as const;
-/** Settings → Storage → "Your data in the app" (counts and sizes). */
+/** Settings -> Storage -> "Your data in the app" (counts and sizes). */
 export const userDataKey = ["userData", "summary"] as const;
 
 const EMPTY: NotesData = { notes: [], tags: [] };

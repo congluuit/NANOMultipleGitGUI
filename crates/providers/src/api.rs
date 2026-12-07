@@ -44,7 +44,7 @@ impl Default for HttpConfig {
 /// Redirects are followed (max 5); reqwest drops `Authorization` on cross-host redirects.
 pub fn build_http_client(config: &HttpConfig) -> Result<reqwest::Client, ProviderError> {
     if rustls::crypto::CryptoProvider::get_default().is_none() {
-        // Err only means another thread installed one first — fine either way.
+        // Err only means another thread installed one first: fine either way.
         let _ = rustls::crypto::ring::default_provider().install_default();
     }
     reqwest::Client::builder()

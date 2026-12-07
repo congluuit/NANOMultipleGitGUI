@@ -46,7 +46,7 @@ impl GitlabClient {
     }
 
     /// Introspects a personal/project/group access token. Fails with `NotFound`/`Unauthorized`
-    /// for OAuth tokens and on GitLab < 15.5 — callers fall back to `/user`.
+    /// for OAuth tokens and on GitLab < 15.5: callers fall back to `/user`.
     pub async fn personal_access_token_self(&self) -> Result<GitlabTokenSelf, ProviderError> {
         Ok(self
             .api
@@ -242,8 +242,8 @@ struct RawUser {
     email: Option<String>,
     commit_email: Option<String>,
     public_email: Option<String>,
-    /// Outer `None`: field absent (older GitLab) — the primary is then assumed confirmed.
-    /// `Some(None)`: explicitly null — unconfirmed.
+    /// Outer `None`: field absent (older GitLab), the primary is then assumed confirmed.
+    /// `Some(None)`: explicitly null, unconfirmed.
     #[serde(default, deserialize_with = "present_option")]
     confirmed_at: Option<Option<String>>,
 }

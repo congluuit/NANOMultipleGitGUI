@@ -340,7 +340,7 @@ fn recurses_into_submodules() {
     );
 }
 
-// ----- HTTPS with account credentials (local test server) -----------------------------------
+// HTTPS with account credentials (local test server)
 
 /// Credential helper script answering with alice's token (stands in for the sidecar).
 fn helper_ctx(dir: &Path, token: &str) -> AccountContext {

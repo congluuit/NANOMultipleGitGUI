@@ -3,12 +3,12 @@
  * ("chuyen nhanh" finds "Chuyển nhánh"). Higher is better; `null` means no match.
  *
  * Tiers for one query token against one text: exact > prefix > word-start prefix > substring >
- * word-start acronym ("cb" → "Create Branch") > plain subsequence (scored by how tight it is).
+ * word-start acronym ("cb" -> "Create Branch") > plain subsequence (scored by how tight it is).
  */
 
 const COMBINING_MARKS = /[\u0300-\u036f]/g;
 
-/** Lower-case, strip diacritics (NFD + combining marks) and map `đ` → `d`. */
+/** Lower-case, strip diacritics (NFD + combining marks) and map `đ` -> `d`. */
 export function normalize(text: string): string {
   return text.normalize("NFD").replace(COMBINING_MARKS, "").replace(/[đĐ]/g, "d").toLowerCase();
 }

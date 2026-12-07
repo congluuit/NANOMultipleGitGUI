@@ -156,7 +156,7 @@ function LockChip({ lock }: { lock: LfsLock }) {
   );
 }
 
-// ----- files ---------------------------------------------------------------------------------
+// files
 
 function FilesTab({ repoId }: { repoId: number }) {
   const { t } = useTranslation();
@@ -413,7 +413,7 @@ function ForceUnlockDialog({
   );
 }
 
-// ----- locks ---------------------------------------------------------------------------------
+// locks
 
 function LocksTab({ repoId }: { repoId: number }) {
   const { t } = useTranslation();
@@ -514,7 +514,7 @@ function LocksTab({ repoId }: { repoId: number }) {
   );
 }
 
-// ----- patterns ------------------------------------------------------------------------------
+// patterns
 
 function PatternsTab({ repoId }: { repoId: number }) {
   const { t } = useTranslation();
@@ -597,7 +597,7 @@ function PatternsTab({ repoId }: { repoId: number }) {
   );
 }
 
-// ----- maintenance ---------------------------------------------------------------------------
+// maintenance
 
 function MaintenanceTab({ repoId }: { repoId: number }) {
   const { t } = useTranslation();

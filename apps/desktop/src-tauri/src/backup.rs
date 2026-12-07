@@ -2,8 +2,8 @@
 //! (logic in `nanomgg_backup`).
 //!
 //! The frontend picks the file with the dialog plugin and sends its path; this module reads
-//! and writes it (≤ 50 MB). Problems the user can fix — wrong password or modified file, not
-//! a backup, wrong kind, newer app — come back as `problem`, not as errors.
+//! and writes it (≤ 50 MB). Problems the user can fix: wrong password or modified file, not
+//! a backup, wrong kind, newer app: come back as `problem`, not as errors.
 //!
 //! Restoring a full backup only *stages* it ([`nanomgg_backup::full::stage_restore`]); the app
 //! then restarts and [`apply_pending_restore`] swaps the database in during setup, before
@@ -125,7 +125,7 @@ pub fn apply_pending_restore(data_dir: &Path) -> RestoreStartup {
     RestoreStartup(Mutex::new(notice))
 }
 
-// ----- helpers -------------------------------------------------------------------------------
+// helpers
 
 fn problem_of(e: &BackupError) -> Option<BackupProblem> {
     Some(match e {
@@ -218,7 +218,7 @@ async fn blocking<T: Send + 'static>(
         .map_err(|e| AppError::Internal(e.to_string()))?
 }
 
-// ----- Phase 6.3: account configuration ------------------------------------------------------
+// Phase 6.3: account configuration
 
 /// Writes the chosen accounts (all when `accountIds` is empty) to an encrypted file. Tokens and
 /// the app's SSH keys only with `includeSecrets`.
@@ -360,7 +360,7 @@ pub async fn backup_accounts_import(
     .await
 }
 
-// ----- Phase 6.6: full backup / restore ------------------------------------------------------
+// Phase 6.6: full backup / restore
 
 /// Writes an encrypted snapshot of all app data; with `includeSecrets` also the tokens, SSH
 /// passphrases, AI keys and the app's SSH key files.

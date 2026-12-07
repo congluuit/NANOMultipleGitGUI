@@ -25,7 +25,7 @@ pub struct PinnedHostKey {
 /// GitHub's SSH host keys.
 ///
 /// Source: <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints>
-/// (also `GET https://api.github.com/meta` → `ssh_keys`). The RSA key is the one rotated in on
+/// (also `GET https://api.github.com/meta` -> `ssh_keys`). The RSA key is the one rotated in on
 /// 2023-03-24. Verified against `ssh-keyscan github.com` on 2026-10-14. The same keys serve
 /// `ssh.github.com:443`.
 pub const GITHUB_HOST_KEYS: [PinnedHostKey; 3] = [
@@ -93,7 +93,7 @@ pub fn pinned_host_keys(host: &str) -> &'static [PinnedHostKey] {
 pub enum HostKeyVerdict {
     /// Matches a key published by the provider.
     Trusted,
-    /// The host is pinned but this key is not one of its keys — possible MITM, refuse.
+    /// The host is pinned but this key is not one of its keys: possible MITM, refuse.
     Mismatch,
     /// No pinned keys for this host (self-hosted instance): ask the user.
     UnknownHost,

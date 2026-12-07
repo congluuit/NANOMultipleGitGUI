@@ -3,13 +3,13 @@
 //! The frontend drives the steps so each one shows its own progress and error:
 //!
 //! - **Fork & clone** (clone dialog): [`fork_create`] (returns an existing fork of the account
-//!   instead of forking again) → [`fork_wait`] (GitHub copies the data asynchronously; cancel
-//!   with `transfer_cancel(opId)`) → `clone_start` with the fork's URL and the fork account
-//!   (binding `source = clone`, as for any clone) → [`fork_add_upstream`]: `upstream` = the
+//!   instead of forking again) -> [`fork_wait`] (GitHub copies the data asynchronously; cancel
+//!   with `transfer_cancel(opId)`) -> `clone_start` with the fork's URL and the fork account
+//!   (binding `source = clone`, as for any clone) -> [`fork_add_upstream`]: `upstream` = the
 //!   source, in the same transport (HTTPS / SSH) as `origin`.
-//! - **Fork the open repository**: [`fork_create`] → [`fork_wait`] → [`fork_attach`] adds the
-//!   fork as a new remote (default `fork`) or renames `origin` → `upstream` and adds the fork as
-//!   `origin`, and binds the fork remote to the fork account (locked, PLAN §4.3 step 1) → the
+//! - **Fork the open repository**: [`fork_create`] -> [`fork_wait`] -> [`fork_attach`] adds the
+//!   fork as a new remote (default `fork`) or renames `origin` -> `upstream` and adds the fork as
+//!   `origin`, and binds the fork remote to the fork account (locked, PLAN §4.3 step 1) -> the
 //!   frontend fetches it with `remote_fetch`.
 //!
 //! Provider failures come back as [`ForkOutcome::Failed`] with the typed [`ProviderError`]
@@ -115,7 +115,7 @@ pub struct ForkRemoteChange {
 pub enum ForkAttachMode {
     /// Add the fork as a new remote (`fork` by default); `origin` stays as it is.
     AddRemote { name: String },
-    /// Rename `origin` → `upstream`, then add the fork as `origin` (branches keep tracking the
+    /// Rename `origin` -> `upstream`, then add the fork as `origin` (branches keep tracking the
     /// source through `upstream`).
     SwapOrigin,
 }
@@ -260,7 +260,7 @@ pub async fn fork_wait(
     })
 }
 
-// ----- remotes -------------------------------------------------------------------------------
+// remotes
 
 pub(crate) fn remote_names(git: &GitRunner, root: &Path) -> AppResult<Vec<String>> {
     Ok(git

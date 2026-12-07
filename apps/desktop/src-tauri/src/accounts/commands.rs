@@ -48,7 +48,7 @@ fn non_empty(s: Option<String>) -> Option<String> {
     s.map(|s| s.trim().to_owned()).filter(|s| !s.is_empty())
 }
 
-// ----- DTOs ----------------------------------------------------------------------------------
+// DTOs
 
 /// Create (no `id`) or update a provider. Omitted API URL / thresholds use the kind's defaults.
 #[derive(Debug, Clone, Deserialize, Type)]
@@ -96,7 +96,7 @@ pub struct AccountInput {
     #[serde(default)]
     #[specta(optional)]
     pub token_expires_at: Option<i64>,
-    /// `None` on create → next free palette color.
+    /// `None` on create -> next free palette color.
     #[serde(default)]
     #[specta(optional)]
     pub color: Option<String>,
@@ -211,7 +211,7 @@ pub struct RemoteAccountContext {
 #[serde(rename_all = "camelCase")]
 pub struct RepoAccountContext {
     pub repo_id: i64,
-    /// `None` → the repo is unbound: show the "choose an account" banner.
+    /// `None` -> the repo is unbound: show the "choose an account" banner.
     pub account: Option<Account>,
     pub identity: Option<Identity>,
     pub source: ContextSource,
@@ -254,7 +254,7 @@ pub struct AccountSettingsPatch {
     pub ssh_write_core_ssh_command: Option<bool>,
 }
 
-// ----- implementations -----------------------------------------------------------------------
+// implementations
 
 pub(crate) fn provider_save_impl(st: &AppState, input: ProviderInput) -> AppResult<Provider> {
     let (warn, block) = input.kind.default_large_file_limits();
@@ -642,7 +642,7 @@ pub(crate) fn account_settings_impl(st: &AppState) -> AppResult<AccountSettings>
     })
 }
 
-// ----- commands ------------------------------------------------------------------------------
+// commands
 
 #[tauri::command]
 #[specta::specta]

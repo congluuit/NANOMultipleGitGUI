@@ -7,7 +7,7 @@
 //! server without the Tauri runtime.
 //!
 //! # Flows
-//! - Device flow: `auth_device_start` → show the code (`DevicePrompt`) → `auth_device_wait`
+//! - Device flow: `auth_device_start` -> show the code (`DevicePrompt`) -> `auth_device_wait`
 //!   resolves with the new/updated [`Account`] (or `auth_cancel`).
 //! - PKCE (GitLab): `auth_pkce_start` binds `127.0.0.1:<loopback port>` and returns the URL to
 //!   open; `auth_pkce_wait` finishes the exchange. The port is configurable per provider
@@ -148,7 +148,7 @@ pub struct PkceStart {
     pub flow_id: String,
     /// Open in the system browser.
     pub authorize_url: String,
-    /// `http://127.0.0.1:<port>/callback` — must be registered in the GitLab application.
+    /// `http://127.0.0.1:<port>/callback`, must be registered in the GitLab application.
     pub redirect_uri: String,
 }
 
@@ -329,9 +329,9 @@ pub fn setup(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-// ----- commands ------------------------------------------------------------------------------
+// commands
 
-/// Starts a device flow (GitHub, GitHub Enterprise, GitLab where enabled). `scopes = None` →
+/// Starts a device flow (GitHub, GitHub Enterprise, GitLab where enabled). `scopes = None` ->
 /// the defaults (`repo workflow read:user user:email` / `read_user api read_repository
 /// write_repository`).
 #[tauri::command]

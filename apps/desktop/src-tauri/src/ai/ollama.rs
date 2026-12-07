@@ -100,7 +100,7 @@ pub struct AiPullProgress {
     pub done: bool,
 }
 
-// ----- finding ---------------------------------------------------------------------------------
+// finding
 
 /// The CLI (`PATH`, then the default install folders) and, on macOS, the app bundle.
 pub fn locate(env: &ProbeEnv, mac_apps: &[PathBuf]) -> (Option<PathBuf>, Option<PathBuf>) {
@@ -162,7 +162,7 @@ pub fn install_plan(os: TargetOs, m: &Managers) -> Option<InstallPlan> {
     }
 }
 
-// ----- server ----------------------------------------------------------------------------------
+// server
 
 /// Server version, or `None` when nothing answers.
 pub async fn version(http: &reqwest::Client, base: &str) -> Option<String> {
@@ -330,7 +330,7 @@ pub fn start_wait() -> Duration {
     START_WAIT
 }
 
-// ----- install ---------------------------------------------------------------------------------
+// install
 
 /// Live progress of `ai_ollama_install` (event `ai-install-progress`); same reading of the
 /// installer's output as the setup's "Install it for me".
@@ -383,7 +383,7 @@ pub fn run_install(
     }
 }
 
-// ----- models ----------------------------------------------------------------------------------
+// models
 
 /// `qwen2.5-coder:1.5b`, `library/llama3.2:3b`, `hf.co/user/repo:Q4_K_M`.
 pub fn valid_model_name(name: &str) -> bool {

@@ -1,6 +1,6 @@
 //! Minimal timestamp parsing for provider APIs (no date-time dependency needed).
 //!
-//! Accepted forms (all → Unix seconds, UTC):
+//! Accepted forms (all -> Unix seconds, UTC):
 //! - `2024-05-01` (GitLab token `expires_at`; midnight UTC)
 //! - `2024-05-01T10:20:30Z`, `2024-05-01T10:20:30.123+07:00` (RFC 3339 / ISO 8601)
 //! - `2024-05-01 10:20:30 UTC`, `2024-05-01 10:20:30 +0700` (GitHub

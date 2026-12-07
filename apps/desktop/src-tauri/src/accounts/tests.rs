@@ -357,7 +357,7 @@ fn locked_binding_beats_rules_and_the_wrong_account_gets_403() {
     assert_eq!(local_email, "bob@personal.dev");
     h.assert_no_secret_in_config(&dir);
 
-    // Clearing the binding returns to the rule → alice can push.
+    // Clearing the binding returns to the rule -> alice can push.
     let pill = repo_binding_clear_impl(&h.st, id, None).unwrap();
     assert_eq!(pill.source, ContextSource::Rule);
     h.push(&dir, id).unwrap();
@@ -520,7 +520,7 @@ fn ssh_remote_gets_key_command_askpass_and_optional_core_ssh_command() {
     assert_eq!(get("SSH_ASKPASS_REQUIRE").as_deref(), Some("force"));
 
     // The sidecar, run exactly as ssh would run SSH_ASKPASS, answers the passphrase prompt
-    // for this account's key — and nothing else.
+    // for this account's key: and nothing else.
     let askpass = |prompt: &str| {
         Command::new(get("SSH_ASKPASS").unwrap())
             .arg(prompt)

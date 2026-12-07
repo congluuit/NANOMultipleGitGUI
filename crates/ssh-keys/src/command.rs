@@ -12,7 +12,7 @@ use std::path::{Path, PathBuf};
 /// What ssh does with a host key it has never seen.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub enum HostKeyPolicy {
-    /// ssh's default (`ask`) — fails in non-interactive git with "Host key verification
+    /// ssh's default (`ask`): fails in non-interactive git with "Host key verification
     /// failed" unless the key is already known.
     #[default]
     SshDefault,
@@ -25,7 +25,7 @@ pub enum HostKeyPolicy {
 /// Options for [`git_ssh_command`].
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SshCommandOptions {
-    /// `ssh` executable; `None` → `ssh` from PATH (Git for Windows' bundled one under git).
+    /// `ssh` executable; `None` -> `ssh` from PATH (Git for Windows' bundled one under git).
     pub program: Option<PathBuf>,
     /// Private key (`-o IdentityFile="<key>" -o IdentitiesOnly=yes`).
     pub key_path: Option<PathBuf>,
@@ -61,13 +61,13 @@ impl SshCommandOptions {
     }
 }
 
-/// Raw argument vector (no shell quoting) — for running ssh directly with `Command`.
+/// Raw argument vector (no shell quoting): for running ssh directly with `Command`.
 pub fn ssh_args(opts: &SshCommandOptions) -> Vec<String> {
     let mut args = Vec::new();
     if let Some(key) = &opts.key_path {
         // `-o IdentityFile=` rather than `-i`: ssh stats a `-i` path *before* percent
         // expansion and silently drops it when missing, so a path containing `%` could never
-        // be expressed with `-i`; config values are only percent-expanded (`%%` → `%`).
+        // be expressed with `-i`; config values are only percent-expanded (`%%` -> `%`).
         args.push("-o".into());
         args.push(format!(
             "IdentityFile=\"{}\"",

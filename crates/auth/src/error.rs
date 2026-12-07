@@ -11,7 +11,7 @@ pub enum AuthError {
     /// The user refused the authorization (`access_denied`).
     #[error("sign-in was declined in the browser")]
     Denied,
-    /// The device code expired before the user approved it — start again.
+    /// The device code expired before the user approved it: start again.
     #[error("the sign-in code expired before it was approved")]
     Expired,
     /// The loopback login waited longer than its timeout for the browser redirect.
@@ -24,7 +24,7 @@ pub enum AuthError {
     #[error("this server or OAuth app does not support the device flow: {message}")]
     #[serde(rename_all = "camelCase")]
     DeviceFlowUnsupported { message: String },
-    /// The browser redirect carried a missing/foreign `state` (possible CSRF) — nothing was
+    /// The browser redirect carried a missing/foreign `state` (possible CSRF): nothing was
     /// exchanged.
     #[error("the sign-in response did not match this login attempt")]
     StateMismatch,

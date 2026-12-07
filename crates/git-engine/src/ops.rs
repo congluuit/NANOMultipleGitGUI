@@ -707,7 +707,7 @@ pub enum ResetMode {
     Soft,
     /// Move the branch and reset the index; changes stay in the working tree.
     Mixed,
-    /// Discard everything (index and working tree) — destructive.
+    /// Discard everything (index and working tree): destructive.
     Hard,
 }
 

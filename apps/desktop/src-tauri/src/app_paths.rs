@@ -1,14 +1,14 @@
-//! Settings → Storage (PLAN 3B.3): the single source of the log / cache / app-data folders.
+//! Settings -> Storage (PLAN 3B.3): the single source of the log / cache / app-data folders.
 //!
 //! [`AppPaths::resolve`] reads `<default local data>/locations.json` at startup (before
 //! logging and the database), so every other module asks [`data_dir`] /
 //! `AppPaths::get(StorageKind::Cache)` instead of `app.path().app_data_dir()`. Nothing is
 //! written to the cache folder yet (repository lists are kept in memory); it is the place
-//! for future disk caches — everything in it may be deleted at any time.
+//! for future disk caches: everything in it may be deleted at any time.
 //!
-//! - Log and cache move right away: copy → verify → switch → delete the old files, with
+//! - Log and cache move right away: copy -> verify -> switch -> delete the old files, with
 //!   [`StorageMoveProgress`] events. The log writer is paused (lines buffered in memory) during
-//!   the copy and reopened in the new folder — no restart needed.
+//!   the copy and reopened in the new folder: no restart needed.
 //! - The data folder (SQLite open, SSH keys, credential server) is only *scheduled*; the move
 //!   runs on the next start before the database opens ([`AppPaths::apply_pending_data`]), then
 //!   [`after_data_move`] rewrites the absolute key paths stored in the database.
@@ -301,7 +301,7 @@ pub fn data_dir(app: &AppHandle) -> AppResult<PathBuf> {
         .ok_or_else(|| AppError::Internal("storage locations are not ready".into()))
 }
 
-// ----- DTOs ----------------------------------------------------------------------------------
+// DTOs
 
 #[derive(Debug, Clone, Serialize, Type)]
 #[serde(rename_all = "camelCase")]
@@ -374,7 +374,7 @@ pub struct StorageMoveProgress {
     pub total_files: u64,
 }
 
-// ----- commands ------------------------------------------------------------------------------
+// commands
 
 async fn blocking<T: Send + 'static>(
     app: AppHandle,

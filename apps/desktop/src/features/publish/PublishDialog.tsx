@@ -86,7 +86,7 @@ function StepDot({ n, state }: { n: number; state: "done" | "current" | "todo" }
 /**
  * "Publish repository…": for a project that is not on a server yet, create an empty repository
  * on GitHub / GitLab with one of the accounts (or paste the URL of an existing one), add it as
- * `origin` bound to that account and push the current branch — in one dialog, step by step.
+ * `origin` bound to that account and push the current branch: in one dialog, step by step.
  */
 export function PublishDialog({
   repoId,

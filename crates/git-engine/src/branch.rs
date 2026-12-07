@@ -192,7 +192,7 @@ pub fn rename_branch(
 
 /// Deletes local branch `name`. Refuses the current branch ([`FailureKind::CurrentBranch`]);
 /// without `force`, a branch with unmerged commits is refused with
-/// [`FailureKind::NotFullyMerged`] (retry with `force` → `git branch -D`).
+/// [`FailureKind::NotFullyMerged`] (retry with `force` -> `git branch -D`).
 pub fn delete_branch(
     git: &GitRunner,
     repo: &Path,

@@ -2,11 +2,13 @@ import { useQuery } from "@tanstack/react-query";
 import { isTauri } from "@tauri-apps/api/core";
 import { type AiConfig, type AiSettingsView, commands } from "@/ipc";
 import { queryClient } from "@/lib/queryClient";
-import { type FullAiConfig, normalizeConfig } from "./model";
+import { type FullAiConfig, normalizeConfig, sameBaseUrl } from "./model";
 
 export const aiKeys = {
   settings: ["ai", "settings"] as const,
   ollama: ["ai", "ollama"] as const,
+  cli: ["ai", "cli"] as const,
+  local: ["ai", "local"] as const,
 };
 
 export function useAiSettings() {
@@ -55,3 +57,36 @@ export function useOllamaStatus(enabled: boolean) {
 }
 
 export const refreshOllama = () => queryClient.invalidateQueries({ queryKey: aiKeys.ollama });
+
+/** Claude Code, Codex and Gemini CLI on this computer. */
+export function useCliStatus(enabled: boolean) {
+  return useQuery({
+    queryKey: aiKeys.cli,
+    queryFn: () => commands.aiCliStatus(),
+    enabled: enabled && isTauri(),
+    staleTime: 60_000,
+    retry: false,
+  });
+}
+
+export const refreshCli = () => queryClient.invalidateQueries({ queryKey: aiKeys.cli });
+
+/** Ollama and LM Studio with their OpenAI-compatible address and models. */
+export function useLocalServices(enabled: boolean) {
+  return useQuery({
+    queryKey: aiKeys.local,
+    queryFn: () => commands.aiLocalServices(),
+    enabled: enabled && isTauri(),
+    staleTime: 0,
+    retry: false,
+  });
+}
+
+export const refreshLocal = () => queryClient.invalidateQueries({ queryKey: aiKeys.local });
+
+/** The local service whose address is filled in, if any. */
+export function useActiveLocalService(baseUrl: string) {
+  const services = useLocalServices(true);
+  const active = services.data?.find((s) => sameBaseUrl(s.baseUrl, baseUrl)) ?? null;
+  return { services, active };
+}

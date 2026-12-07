@@ -389,7 +389,7 @@ pub fn gpg_program(git: &GitRunner, cwd: &Path) -> PathBuf {
     if cfg!(windows)
         && let Ok(exec) = git.run_text(cwd, &none, ["--exec-path"])
     {
-        // <git>/mingw64/libexec/git-core → <git>/usr/bin/gpg.exe
+        // <git>/mingw64/libexec/git-core -> <git>/usr/bin/gpg.exe
         let exec = PathBuf::from(exec);
         if let Some(root) = exec.ancestors().nth(3) {
             let bundled = root.join("usr").join("bin").join("gpg.exe");

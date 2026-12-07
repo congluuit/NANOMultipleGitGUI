@@ -1,4 +1,4 @@
-//! `~/.gitconfig` scanner: global identity, `includeIf` → per-directory / per-remote rules.
+//! `~/.gitconfig` scanner: global identity, `includeIf` -> per-directory / per-remote rules.
 //!
 //! Files are parsed by a built-in parser that follows git's `config.c` (sections, quoted
 //! subsections, legacy `[a.b]`, quotes, escapes, line continuations, `#`/`;` comments, CRLF)
@@ -291,7 +291,7 @@ fn parse_value(cur: &mut Cursor) -> Result<String, String> {
     }
 }
 
-/// `git config --file <file> --list -z` → `(name, value)` pairs.
+/// `git config --file <file> --list -z` -> `(name, value)` pairs.
 fn git_list(git: &Path, file: &Path) -> Result<Vec<(String, Option<String>)>, String> {
     let mut cmd = Command::new(git);
     cmd.arg("config")
@@ -318,7 +318,6 @@ fn git_list(git: &Path, file: &Path) -> Result<Vec<(String, Option<String>)>, St
         .collect())
 }
 
-// ---------------------------------------------------------------------------------------
 // Suggestions
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -352,7 +351,7 @@ pub struct SigningSuggestion {
 pub enum IdentityScope {
     /// From the global config (applies everywhere unless a rule matches).
     Global,
-    /// From a file included by `includeIf` — see the rule pointing at it.
+    /// From a file included by `includeIf`: see the rule pointing at it.
     Conditional,
 }
 
@@ -379,9 +378,9 @@ pub struct SuggestedIdentity {
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub enum RuleKind {
-    /// `gitdir:` / `gitdir/i:` → repository path glob.
+    /// `gitdir:` / `gitdir/i:` -> repository path glob.
     PathGlob,
-    /// `hasconfig:remote.*.url:` → remote URL pattern.
+    /// `hasconfig:remote.*.url:` -> remote URL pattern.
     RemoteUrl,
 }
 
@@ -886,8 +885,8 @@ fn rule_for(cond: &CondInclude, home: &Path) -> Option<SuggestedRule> {
     Some(rule)
 }
 
-/// The pattern git really matches for `gitdir:` (git's `include_by_gitdir`): `~/` → home,
-/// `./` → directory of the including file, relative patterns get `**/`, a trailing `/` gets
+/// The pattern git really matches for `gitdir:` (git's `include_by_gitdir`): `~/` -> home,
+/// `./` -> directory of the including file, relative patterns get `**/`, a trailing `/` gets
 /// `**`. Backslashes become `/`.
 pub fn gitdir_pattern(pattern: &str, home: &Path, base_dir: &Path) -> String {
     let p = pattern.replace('\\', "/");
@@ -907,7 +906,7 @@ pub fn gitdir_pattern(pattern: &str, home: &Path, base_dir: &Path) -> String {
     p
 }
 
-/// Working-tree glob for a gitdir pattern: `…/proj/.git` → `…/proj`.
+/// Working-tree glob for a gitdir pattern: `…/proj/.git` -> `…/proj`.
 fn worktree_glob(gitdir: &str) -> String {
     gitdir
         .strip_suffix("/.git")
@@ -916,7 +915,7 @@ fn worktree_glob(gitdir: &str) -> String {
         .to_string()
 }
 
-/// wildmatch (with `WM_PATHNAME`, as used by `hasconfig:remote.*.url:`) → anchored regex.
+/// wildmatch (with `WM_PATHNAME`, as used by `hasconfig:remote.*.url:`) -> anchored regex.
 pub fn glob_to_regex(glob: &str) -> String {
     let mut re = String::from("^");
     let chars: Vec<char> = glob.chars().collect();

@@ -148,7 +148,6 @@ fn resolve(root: &Path, path: &str) -> Result<PathBuf, GitError> {
     Ok(full)
 }
 
-// ---------------------------------------------------------------------------------------------
 // Encodings and line breaks.
 
 const UTF8_BOM: &[u8] = &[0xEF, 0xBB, 0xBF];
@@ -478,7 +477,6 @@ pub fn write_file(
     })
 }
 
-// ---------------------------------------------------------------------------------------------
 // Listing and searching the repository's files.
 
 /// Files listed for quick open and the file tree are capped (huge monorepos).
@@ -744,7 +742,6 @@ pub(crate) fn search_stoppable(
     })
 }
 
-// ---------------------------------------------------------------------------------------------
 // Creating, renaming and deleting files and folders.
 
 fn exists(path: &Path) -> bool {
@@ -811,7 +808,6 @@ pub fn delete_path(root: &Path, path: &str) -> Result<(), GitError> {
     Ok(())
 }
 
-// ---------------------------------------------------------------------------------------------
 // Staging edited text.
 
 /// Puts `text` in the index as the staged version of `path` (the editor's "stage / unstage
@@ -1131,7 +1127,6 @@ mod tests {
         assert_eq!(r.run(&["show", ":n.txt"]), "new");
     }
 
-    // -----------------------------------------------------------------------------------------
     // Encodings and line breaks.
 
     fn utf16(text: &str, little_endian: bool) -> Vec<u8> {

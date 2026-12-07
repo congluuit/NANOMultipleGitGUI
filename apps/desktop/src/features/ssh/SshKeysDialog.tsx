@@ -97,7 +97,7 @@ function Notice({
   );
 }
 
-/** SSH keys of one account — opened with `useAccountDialogs().openSshKeys(accountId)`. */
+/** SSH keys of one account: opened with `useAccountDialogs().openSshKeys(accountId)`. */
 export function SshKeysDialog() {
   const target = useAccountDialogs((s) => s.sshKeys);
   const close = useAccountDialogs((s) => s.close);

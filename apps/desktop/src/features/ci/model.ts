@@ -11,7 +11,7 @@ export const RECENT_COMMITS = 20;
 /** Running pipelines are re-read this often while they are on screen. */
 export const PENDING_REFRESH_MS = 20_000;
 
-/** Glyph of a state: ✓ ✗ ● – (and nothing for "no CI"). */
+/** Glyph of a state: ✓ ✗ ● - (and nothing for "no CI"). */
 export function ciGlyph(state: CiState): string {
   switch (state) {
     case "success":

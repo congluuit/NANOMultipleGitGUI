@@ -89,7 +89,7 @@ fn split_host_port(hostport: &str) -> Option<(String, Option<u16>)> {
     Some((host.to_ascii_lowercase(), port))
 }
 
-/// `user[:password]` → `user`.
+/// `user[:password]` -> `user`.
 fn user_of(userinfo: &str) -> Option<String> {
     let user = userinfo.split(':').next().unwrap_or_default();
     (!user.is_empty()).then(|| user.to_owned())
@@ -173,7 +173,7 @@ impl RemoteUrl {
         self.scheme == UrlScheme::Ssh
     }
 
-    /// `host` plus `:port` when the port differs from the scheme default — the form git puts
+    /// `host` plus `:port` when the port differs from the scheme default, the form git puts
     /// in credential requests and providers use in their base URL.
     pub fn host_port(&self) -> String {
         let host = if self.host.contains(':') {
@@ -231,7 +231,7 @@ pub fn redact_url(raw: &str) -> String {
     }
 }
 
-/// Host name without port (`gitlab.acme.dev:8443` → `gitlab.acme.dev`), lower-cased.
+/// Host name without port (`gitlab.acme.dev:8443` -> `gitlab.acme.dev`), lower-cased.
 pub fn hostname_of(host_port: &str) -> String {
     let h = host_port.trim().to_ascii_lowercase();
     if let Some(rest) = h.strip_prefix('[') {

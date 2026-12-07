@@ -13,7 +13,7 @@ export function parentFolder(path: string): string {
   return i > 0 ? trimmed.slice(0, i) : trimmed;
 }
 
-/** Branch name made safe for a folder name (`feature/login` → `feature-login`). */
+/** Branch name made safe for a folder name (`feature/login` -> `feature-login`). */
 export function slug(branch: string): string {
   return branch
     .trim()

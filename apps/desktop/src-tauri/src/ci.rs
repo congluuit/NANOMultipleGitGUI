@@ -9,7 +9,7 @@
 //! - [`ci_status_for`]: one commit of any project with an explicit account (PR/MR pages).
 //!
 //! Results are cached in memory per (account, project, commit): final results for
-//! [`TTL_FINAL`], "no CI" for [`TTL_NONE`], running ones for [`TTL_PENDING`] — the frontend
+//! [`TTL_FINAL`], "no CI" for [`TTL_NONE`], running ones for [`TTL_PENDING`]: the frontend
 //! polls running commits every ~20 s while they are on screen.
 //! Repositories without a hosted remote, unbound remotes and accounts without a token are
 //! reported as a [`CiProblem`], never as an error.

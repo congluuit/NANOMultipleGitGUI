@@ -26,7 +26,6 @@ export function FilePreview({ kind, text, path, onOpenFile }: Props) {
   );
 }
 
-// ---------------------------------------------------------------------------------------------
 // Markdown.
 
 interface MarkdownProps {
@@ -258,7 +257,6 @@ function renderInlines(inlines: Inline[], ctx: RenderContext): ReactNode[] {
   });
 }
 
-// ---------------------------------------------------------------------------------------------
 // SVG and JSON.
 
 export function SvgPreview({ text, path }: { text: string; path: string }) {

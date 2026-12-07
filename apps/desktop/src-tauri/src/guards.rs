@@ -1,9 +1,9 @@
 //! Commit Guard & Push Guard (PLAN §4.6, §6.3).
 //!
-//! - [`commit_guard`]: before a commit — the identity git will record vs the repo's account
+//! - [`commit_guard`]: before a commit, the identity git will record vs the repo's account
 //!   (rule-engine expectation, the account's own emails, provider-verified emails), signing
 //!   config, unbound repo. Warnings only: the UI decides (switch account / commit anyway).
-//! - [`push_guard`]: before a push — unpushed commits whose author/committer differ from the
+//! - [`push_guard`]: before a push, unpushed commits whose author/committer differ from the
 //!   pushing identity, push permission from the provider API, blobs over the provider's
 //!   limits introduced by unpushed commits.
 //! - Fixes, restricted to unpushed commits and always behind a backup ref
@@ -12,7 +12,7 @@
 //!
 //! Each report is built in three steps so tests can drive them without Tauri: blocking
 //! *facts* (SQLite + git, on a blocking thread), an optional network step (provider emails /
-//! permission, short timeout, failures ignored — offline never blocks), then a pure builder.
+//! permission, short timeout, failures ignored: offline never blocks), then a pure builder.
 
 use std::collections::HashMap;
 use std::path::Path;
@@ -71,7 +71,7 @@ const PERSONAL_DOMAINS: &[&str] = &[
 type EmailCache = Mutex<HashMap<String, (Instant, Vec<ProviderEmail>)>>;
 static EMAIL_CACHE: LazyLock<EmailCache> = LazyLock::new(Mutex::default);
 
-// ----- DTOs ----------------------------------------------------------------------------------
+// DTOs
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Type)]
 #[serde(rename_all = "camelCase")]
@@ -265,7 +265,7 @@ pub struct PushGuardReport {
     pub is_current: bool,
 }
 
-// ----- shared helpers ------------------------------------------------------------------------
+// shared helpers
 
 fn label_of(a: &Account) -> String {
     a.label
@@ -549,7 +549,7 @@ pub(crate) async fn cached_emails(
     }
 }
 
-// ----- commit guard --------------------------------------------------------------------------
+// commit guard
 
 /// Everything the commit report needs, gathered on a blocking thread.
 pub(crate) struct CommitFacts {
@@ -770,7 +770,7 @@ pub(crate) async fn commit_guard_impl(
     build_commit_report(&facts, emails.as_deref())
 }
 
-// ----- push guard ----------------------------------------------------------------------------
+// push guard
 
 pub(crate) struct PushFacts {
     pub repo_id: i64,
@@ -853,7 +853,7 @@ pub(crate) fn with_server_limit(t: GuardThresholds, limit_bytes: Option<u64>) ->
     }
 }
 
-/// Push permission via the provider API; any failure → unknown (never blocks).
+/// Push permission via the provider API; any failure -> unknown (never blocks).
 pub(crate) async fn check_permission(
     http: &reqwest::Client,
     api: Option<&ApiAccess>,
@@ -976,7 +976,7 @@ pub(crate) fn build_push_report(
     }
 }
 
-// ----- commands ------------------------------------------------------------------------------
+// commands
 
 async fn blocking<T: Send + 'static>(
     app: AppHandle,

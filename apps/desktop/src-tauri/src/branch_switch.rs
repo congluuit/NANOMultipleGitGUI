@@ -1,4 +1,4 @@
-//! Phase 6.1: "safe branch switch" — double-click a branch in the sidebar (or Checkout in its
+//! Phase 6.1: "safe branch switch", double-click a branch in the sidebar (or Checkout in its
 //! menu) to switch to it without ever losing uncommitted work.
 //!
 //! - [`branch_switch_check`] is read-only: what the switch would run into (operation in
@@ -222,7 +222,6 @@ impl BranchSwitchResult {
     }
 }
 
-// ---------------------------------------------------------------------------------------------
 // Preferences.
 
 pub fn load_prefs(db: &Storage) -> AppResult<BranchSwitchPrefs> {
@@ -251,7 +250,6 @@ pub fn save_prefs(db: &Storage, patch: BranchSwitchPrefsPatch) -> AppResult<Bran
     load_prefs(db)
 }
 
-// ---------------------------------------------------------------------------------------------
 // Git helpers.
 
 fn none() -> AccountContext {
@@ -265,7 +263,7 @@ fn op_error(e: OpError) -> AppError {
     }
 }
 
-/// Branch a stash entry subject belongs to: `On main: nanomgg-autostash: main` → `main`.
+/// Branch a stash entry subject belongs to: `On main: nanomgg-autostash: main` -> `main`.
 /// Branch names cannot contain `:` nor spaces, so the prefix git adds (`On <branch>: ` or
 /// `WIP on …`) is cut at the first `": "` and the rest must be exactly our message.
 pub fn autostash_branch(subject: &str) -> Option<&str> {
@@ -468,7 +466,7 @@ fn stale_submodules(git: &GitRunner, repo: &Path) -> Vec<String> {
         .collect()
 }
 
-/// The whole switch: re-check → (stash) → checkout → (roll back) → restore autostash.
+/// The whole switch: re-check -> (stash) -> checkout -> (roll back) -> restore autostash.
 pub fn run(
     git: &GitRunner,
     repo: &Path,
@@ -604,7 +602,6 @@ pub fn restore(
     Ok(find_autostash(git, repo, branch)?.map(|index| restore_impl(git, repo, ctx, index)))
 }
 
-// ---------------------------------------------------------------------------------------------
 // Commands.
 
 async fn blocking<T: Send + 'static>(

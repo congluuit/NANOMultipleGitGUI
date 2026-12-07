@@ -4,7 +4,7 @@ import { STATE_ICONS, useCiTooltip } from "./hooks";
 import { ciTextClass } from "./model";
 
 /**
- * ✓ / ✗ / ● / – icon of a CI state in the success / danger / warning token colour, with a
+ * ✓ / ✗ / ● / - icon of a CI state in the success / danger / warning token colour, with a
  * tooltip. Renders nothing for `"none"`. `label` adds a text after the icon (e.g. `CI`).
  */
 export function CiBadge({

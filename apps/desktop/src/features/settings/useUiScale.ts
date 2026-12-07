@@ -4,7 +4,7 @@ import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { useSettings } from "@/stores/settings";
 
 /**
- * Applies Settings → "Text size". Webview zoom (like Ctrl + in a browser) scales px values,
+ * Applies Settings -> "Text size". Webview zoom (like Ctrl + in a browser) scales px values,
  * canvases and viewport units together; CSS `zoom` is only the fallback outside Tauri.
  */
 export function useUiScale() {

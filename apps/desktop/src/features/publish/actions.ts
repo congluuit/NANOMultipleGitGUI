@@ -1,6 +1,6 @@
 /**
  * Publishing a repository without a remote: create an empty repository on GitHub / GitLab (or
- * take a URL) → add it as a remote bound to the account → push the current branch with
+ * take a URL) -> add it as a remote bound to the account -> push the current branch with
  * `--set-upstream`. Each step reports its phase so the dialog can show progress.
  */
 import i18n from "i18next";

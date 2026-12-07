@@ -19,13 +19,20 @@ const ANSWER = [
 ].join(String.fromCharCode(10));
 
 let chats: AiChat[] = [];
+const KEYS = { openai: false, anthropic: false, gemini: false, compatible: false };
+let aiConfig: Record<string, unknown> = {
+  enabled: true,
+  provider: "ollama",
+  models: { ollama: "qwen2.5-coder:3b" },
+};
 
 export function aiHandlers(): Record<string, Handler> {
   return {
-    ai_settings: () => ({
-      config: { enabled: true, provider: "ollama", models: { ollama: "qwen2.5-coder:3b" } },
-      keys: { openai: false, anthropic: false, gemini: false, compatible: false },
-    }),
+    ai_settings: () => ({ config: aiConfig, keys: KEYS }),
+    ai_settings_save: (a) => {
+      aiConfig = a.config as Record<string, unknown>;
+      return { config: aiConfig, keys: KEYS };
+    },
     ai_chat_list: () => chats,
     ai_chat_send: (a) =>
       new Promise((resolve) =>
@@ -72,6 +79,35 @@ export function aiHandlers(): Record<string, Handler> {
           900,
         ),
       ),
+    ai_cli_status: () =>
+      (["claude", "codex", "gemini"] as const).map((id) => ({
+        id,
+        installed: id !== "gemini",
+        path: id === "gemini" ? null : `C:/Users/dev/AppData/Roaming/npm/${id}.cmd`,
+        version:
+          id === "claude" ? "2.1.0 (Claude Code)" : id === "codex" ? "codex-cli 0.40.0" : null,
+        canInstall: true,
+        installCommand: `npm install -g ${id}`,
+        docsUrl: "https://example.com",
+      })),
+    ai_local_services: () => [
+      {
+        id: "ollama",
+        installed: true,
+        running: true,
+        baseUrl: "http://localhost:11434/v1",
+        models: ["llama3.2:latest", "qwen2.5-coder:1.5b"],
+        cliPath: "ollama",
+      },
+      {
+        id: "lmstudio",
+        installed: true,
+        running: false,
+        baseUrl: "http://localhost:1234/v1",
+        models: ["qwen2.5-coder-7b-instruct"],
+        cliPath: "lms",
+      },
+    ],
     ai_chat_delete: (a) => (chats = chats.filter((c) => c.id !== a.id)),
     ai_chat_delete_all: () => (chats = []),
   };

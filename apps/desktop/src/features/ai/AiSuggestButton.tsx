@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { LoaderCircle, Sparkles, Undo2 } from "lucide-react";
+import { LoaderCircle, PenLine, Undo2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Button } from "@/components/ui/button";
@@ -79,7 +79,7 @@ export function AiSuggestButton({ repoId }: { repoId: number }) {
         aria-busy={busy}
         data-testid="ai-suggest"
       >
-        {busy ? <LoaderCircle className="animate-spin" /> : <Sparkles />}
+        {busy ? <LoaderCircle className="animate-spin" /> : <PenLine />}
       </Button>
       <ConfirmDialog
         open={pending !== null}

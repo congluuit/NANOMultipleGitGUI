@@ -38,7 +38,7 @@ export function ciColor(state: CiState, colors: CiColors): string {
 }
 
 /**
- * Draws a round badge centred on (`x`, `y`): a ring in the state colour with ✓ / ✗ / – inside,
+ * Draws a round badge centred on (`x`, `y`): a ring in the state colour with ✓ / ✗ / - inside,
  * or a filled dot for "running". Draws nothing for `"none"`. Returns the width used (0 or
  * `size`), so callers can shift the next item.
  */

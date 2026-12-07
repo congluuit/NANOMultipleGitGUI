@@ -10,6 +10,7 @@ import {
   LoaderCircle,
   PlugZap,
   ShieldCheck,
+  SquareTerminal,
   Trash2,
   TriangleAlert,
 } from "lucide-react";
@@ -43,8 +44,11 @@ import {
 } from "@/ipc";
 import { cn } from "@/lib/utils";
 import {
+  CLI_NAMES,
+  CLI_OF,
   CLOUD_MODELS,
   COMPATIBLE_PRESETS,
+  hasCli,
   type CloudProvider,
   type FullAiConfig,
   insecureRemote,
@@ -56,8 +60,16 @@ import {
   sendsCodeAway,
   serviceName,
 } from "./model";
+import { AccessToggle, CliPanel, LocalServicesPicker } from "./AccessPanels";
 import { OllamaPanel } from "./OllamaPanel";
-import { saveAiConfig, setAiSettings, useAiConfig, useAiSettings } from "./queries";
+import {
+  saveAiConfig,
+  setAiSettings,
+  useActiveLocalService,
+  useAiConfig,
+  useAiSettings,
+  useCliStatus,
+} from "./queries";
 import { useAiUi } from "./store";
 import { aiErrorText } from "./suggest";
 import "./palette";
@@ -145,6 +157,7 @@ function AiSettingsDialog() {
                     provider={p}
                     selected={config.provider === p}
                     hasKey={p !== "ollama" && keys ? keys[p] : false}
+                    viaCli={hasCli(p) && config.access[p] === "cli"}
                     onSelect={() => save({ provider: p })}
                   />
                 ))}
@@ -176,11 +189,13 @@ function ProviderCard({
   provider,
   selected,
   hasKey,
+  viaCli,
   onSelect,
 }: {
   provider: AiProvider;
   selected: boolean;
   hasKey: boolean;
+  viaCli: boolean;
   onSelect: () => void;
 }) {
   const { t } = useTranslation();
@@ -199,11 +214,18 @@ function ProviderCard({
       <div className="flex items-center gap-1.5 font-medium">
         {provider === "ollama" && <ShieldCheck className="size-3.5 text-success" />}
         {t(`ai.provider.${provider}.name`)}
-        {hasKey && (
+        {viaCli && hasCli(provider) ? (
           <span className="ml-auto flex items-center gap-1 text-[10px] font-normal text-success">
-            <KeyRound className="size-3" />
-            {t("ai.key.saved")}
+            <SquareTerminal className="size-3" />
+            {CLI_NAMES[CLI_OF[provider]]}
           </span>
+        ) : (
+          hasKey && (
+            <span className="ml-auto flex items-center gap-1 text-[10px] font-normal text-success">
+              <KeyRound className="size-3" />
+              {t("ai.key.saved")}
+            </span>
+          )
         )}
       </div>
       <div className="mt-0.5 text-[11px] text-muted-foreground">
@@ -272,6 +294,14 @@ function CloudPanel({
   const model = config.models[provider];
   const listId = `ai-models-${provider}`;
   const suggestions = CLOUD_MODELS[provider];
+  const viaCli = hasCli(provider) && config.access[provider] === "cli";
+  const cliStatus = useCliStatus(hasCli(provider));
+  const cliInstalled =
+    hasCli(provider) &&
+    (cliStatus.data?.some((c) => c.id === CLI_OF[provider] && c.installed) ?? false);
+  const { active: localService } = useActiveLocalService(
+    provider === "compatible" ? config.compatibleBaseUrl : "",
+  );
 
   const saveKey = async () => {
     setKeyBusy(true);
@@ -316,9 +346,13 @@ function CloudPanel({
     }
   };
 
+  const localModels = localService?.models ?? [];
   const modelChoices = [
-    ...suggestions.map((s) => s.id),
-    ...(test?.models ?? []).filter((m) => !suggestions.some((s) => s.id === m)),
+    ...new Set([
+      ...localModels,
+      ...(localService ? [] : suggestions.map((s) => s.id)),
+      ...(test?.models ?? []),
+    ]),
   ];
 
   return (
@@ -332,6 +366,28 @@ function CloudPanel({
           <span>{t("ai.cloudWarning", { service: serviceName(config) })}</span>
         </p>
       )}
+
+      {hasCli(provider) && <AccessToggle provider={provider} config={config} save={save} />}
+
+      {viaCli && hasCli(provider) && <CliPanel provider={provider} config={config} save={save} />}
+
+      {hasCli(provider) && !viaCli && !hasKey && cliInstalled && (
+        <p className="flex flex-wrap items-center gap-2 rounded-md border px-3 py-2 text-[11px]">
+          <SquareTerminal className="size-3.5 shrink-0 text-muted-foreground" />
+          <span className="flex-1">
+            {t("ai.access.cliFound", { cli: CLI_NAMES[CLI_OF[provider]] })}
+          </span>
+          <Button
+            variant="outline"
+            size="xs"
+            onClick={() => save({ access: { ...config.access, [provider]: "cli" } })}
+          >
+            {t("ai.access.useCli")}
+          </Button>
+        </p>
+      )}
+
+      {provider === "compatible" && <LocalServicesPicker config={config} save={save} />}
 
       {provider === "compatible" && (
         <div className="space-y-1.5">
@@ -364,106 +420,137 @@ function CloudPanel({
         </div>
       )}
 
-      <div className="space-y-1.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <label htmlFor="ai-key" className="text-xs font-medium">
-            {t("ai.key.label")}
-          </label>
-          <span
-            className={cn(
-              "flex items-center gap-1 text-[11px]",
-              hasKey ? "text-success" : "text-muted-foreground",
+      {!viaCli && (
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <label htmlFor="ai-key" className="text-xs font-medium">
+              {t("ai.key.label")}
+            </label>
+            <span
+              className={cn(
+                "flex items-center gap-1 text-[11px]",
+                hasKey ? "text-success" : "text-muted-foreground",
+              )}
+            >
+              {hasKey ? <CircleCheck className="size-3" /> : <CircleX className="size-3" />}
+              {hasKey
+                ? t("ai.key.saved")
+                : provider === "compatible"
+                  ? t("ai.key.optional")
+                  : t("ai.key.none")}
+            </span>
+            {provider !== "compatible" && (
+              <Button
+                variant="link"
+                size="xs"
+                className="ml-auto h-auto px-0"
+                onClick={() => void openExternal(KEY_PAGES[provider])}
+              >
+                <ExternalLink />
+                {t("ai.key.getKey")}
+              </Button>
             )}
-          >
-            {hasKey ? <CircleCheck className="size-3" /> : <CircleX className="size-3" />}
-            {hasKey ? t("ai.key.saved") : t("ai.key.none")}
-          </span>
-          {provider !== "compatible" && (
-            <Button
-              variant="link"
-              size="xs"
-              className="ml-auto h-auto px-0"
-              onClick={() => void openExternal(KEY_PAGES[provider])}
-            >
-              <ExternalLink />
-              {t("ai.key.getKey")}
-            </Button>
-          )}
-        </div>
-        <div className="flex gap-1.5">
-          <div className="relative flex-1">
-            <input
-              id="ai-key"
-              type={showKey ? "text" : "password"}
-              value={key}
-              autoComplete="off"
-              spellCheck={false}
-              placeholder={hasKey ? t("ai.key.replacePlaceholder") : t("ai.key.placeholder")}
-              onChange={(e) => setKey(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && key.trim()) void saveKey();
-              }}
-              className="h-8 w-full rounded-md border bg-background pr-8 pl-2 font-mono text-xs focus:border-primary focus:outline-none"
-            />
-            <button
-              type="button"
-              className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              onClick={() => setShowKey((v) => !v)}
-              aria-label={showKey ? t("ai.key.hide") : t("ai.key.show")}
-              title={showKey ? t("ai.key.hide") : t("ai.key.show")}
-            >
-              {showKey ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
-            </button>
           </div>
-          <Button size="sm" disabled={!key.trim() || keyBusy} onClick={() => void saveKey()}>
-            {keyBusy && <LoaderCircle className="animate-spin" />}
-            {t("ai.key.save")}
-          </Button>
-          {hasKey && (
-            <Button variant="outline" size="sm" onClick={() => setConfirmDelete(true)}>
-              <Trash2 />
-              {t("ai.key.delete")}
+          <div className="flex gap-1.5">
+            <div className="relative flex-1">
+              <input
+                id="ai-key"
+                type={showKey ? "text" : "password"}
+                value={key}
+                autoComplete="off"
+                spellCheck={false}
+                placeholder={hasKey ? t("ai.key.replacePlaceholder") : t("ai.key.placeholder")}
+                onChange={(e) => setKey(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && key.trim()) void saveKey();
+                }}
+                className="h-8 w-full rounded-md border bg-background pr-8 pl-2 font-mono text-xs focus:border-primary focus:outline-none"
+              />
+              <button
+                type="button"
+                className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                onClick={() => setShowKey((v) => !v)}
+                aria-label={showKey ? t("ai.key.hide") : t("ai.key.show")}
+                title={showKey ? t("ai.key.hide") : t("ai.key.show")}
+              >
+                {showKey ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+              </button>
+            </div>
+            <Button size="sm" disabled={!key.trim() || keyBusy} onClick={() => void saveKey()}>
+              {keyBusy && <LoaderCircle className="animate-spin" />}
+              {t("ai.key.save")}
             </Button>
+            {hasKey && (
+              <Button variant="outline" size="sm" onClick={() => setConfirmDelete(true)}>
+                <Trash2 />
+                {t("ai.key.delete")}
+              </Button>
+            )}
+          </div>
+          <p className="text-[11px] text-muted-foreground">
+            {provider === "compatible" ? t("ai.key.optionalHint") : t("ai.key.hint")}
+          </p>
+          {keyError && <p className="text-xs text-danger">{keyError}</p>}
+        </div>
+      )}
+
+      {!viaCli && (
+        <div className="space-y-1.5">
+          <label htmlFor="ai-model" className="text-xs font-medium">
+            {t("ai.model.label")}
+          </label>
+          <LazyInput
+            id="ai-model"
+            list={listId}
+            value={model}
+            placeholder={suggestions[0]?.id}
+            spellCheck={false}
+            onCommit={(v) => save({ models: { ...config.models, [provider]: v } })}
+          />
+          <datalist id={listId}>
+            {modelChoices.map((m) => (
+              <option key={`${listId}-${m}`} value={m} />
+            ))}
+          </datalist>
+          {localService ? (
+            localModels.length === 0 ? (
+              <p className="text-[11px] text-muted-foreground">
+                {t("ai.local.noModels", {
+                  service: localService.id === "ollama" ? "Ollama" : "LM Studio",
+                })}
+              </p>
+            ) : (
+              <div className="flex max-h-28 flex-wrap gap-1 overflow-y-auto">
+                {localModels.map((m) => (
+                  <Button
+                    key={`ai-local-model-${m}`}
+                    variant={m === model ? "secondary" : "outline"}
+                    size="xs"
+                    onClick={() => save({ models: { ...config.models, [provider]: m } })}
+                  >
+                    {m}
+                  </Button>
+                ))}
+              </div>
+            )
+          ) : (
+            <div className="flex flex-wrap gap-1">
+              {suggestions.map((s) => (
+                <Button
+                  key={`ai-suggest-${s.id}`}
+                  variant={s.id === model ? "secondary" : "outline"}
+                  size="xs"
+                  title={t(`ai.modelNote.${s.note}`)}
+                  onClick={() => save({ models: { ...config.models, [provider]: s.id } })}
+                >
+                  {s.id}
+                  <span className="text-muted-foreground">· {t(`ai.modelNote.${s.note}`)}</span>
+                </Button>
+              ))}
+            </div>
           )}
         </div>
-        <p className="text-[11px] text-muted-foreground">
-          {provider === "compatible" ? t("ai.key.optionalHint") : t("ai.key.hint")}
-        </p>
-        {keyError && <p className="text-xs text-danger">{keyError}</p>}
-      </div>
-
-      <div className="space-y-1.5">
-        <label htmlFor="ai-model" className="text-xs font-medium">
-          {t("ai.model.label")}
-        </label>
-        <LazyInput
-          id="ai-model"
-          list={listId}
-          value={model}
-          placeholder={suggestions[0]?.id}
-          spellCheck={false}
-          onCommit={(v) => save({ models: { ...config.models, [provider]: v } })}
-        />
-        <datalist id={listId}>
-          {modelChoices.map((m) => (
-            <option key={`${listId}-${m}`} value={m} />
-          ))}
-        </datalist>
-        <div className="flex flex-wrap gap-1">
-          {suggestions.map((s) => (
-            <Button
-              key={`ai-suggest-${s.id}`}
-              variant={s.id === model ? "secondary" : "outline"}
-              size="xs"
-              title={t(`ai.modelNote.${s.note}`)}
-              onClick={() => save({ models: { ...config.models, [provider]: s.id } })}
-            >
-              {s.id}
-              <span className="text-muted-foreground">· {t(`ai.modelNote.${s.note}`)}</span>
-            </Button>
-          ))}
-        </div>
-      </div>
+      )}
 
       <div className="space-y-1.5">
         <Button variant="outline" size="sm" onClick={() => void runTest()}>
@@ -482,11 +569,13 @@ function CloudPanel({
             ) : (
               <CircleCheck className="mt-0.5 size-3.5 shrink-0" />
             )}
-            {test.modelFound === false
-              ? t("ai.test.modelMissing", { model, n: test.models.length })
-              : test.modelFound
-                ? t("ai.test.okModel", { model })
-                : t("ai.test.ok", { n: test.models.length })}
+            {viaCli
+              ? t("ai.test.okCli", { service: serviceName(config) })
+              : test.modelFound === false
+                ? t("ai.test.modelMissing", { model, n: test.models.length })
+                : test.modelFound
+                  ? t("ai.test.okModel", { model })
+                  : t("ai.test.ok", { n: test.models.length })}
           </p>
         )}
         {testError && (

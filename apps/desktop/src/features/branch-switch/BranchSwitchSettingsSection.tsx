@@ -1,4 +1,4 @@
-/** Phase 6.1: Settings → "Chuyển nhánh". */
+/** Phase 6.1: Settings -> "Chuyển nhánh". */
 import { useTranslation } from "react-i18next";
 import {
   Select,

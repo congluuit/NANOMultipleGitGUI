@@ -2,7 +2,7 @@
 //! user sees at a glance whether they are in a "work" or "personal" context.
 //!
 //! The palette is chosen so that every color is clearly distinct from the others and from the
-//! semantic success/danger colors of both themes (`apps/desktop/src/theme/tokens.css`) — an
+//! semantic success/danger colors of both themes (`apps/desktop/src/theme/tokens.css`): an
 //! account must never look like an error or "all good" badge. Distance is CIE76 ΔE in CIELAB;
 //! a test re-reads `tokens.css` so a palette change there cannot silently break this.
 
@@ -25,7 +25,7 @@ pub fn is_hex_color(s: &str) -> bool {
     parse_hex(s).is_some()
 }
 
-/// `#rrggbb` → (r, g, b).
+/// `#rrggbb` -> (r, g, b).
 pub fn parse_hex(s: &str) -> Option<(u8, u8, u8)> {
     let hex = s.strip_prefix('#')?;
     if hex.len() != 6 || !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
@@ -55,7 +55,7 @@ fn to_lab((r, g, b): (u8, u8, u8)) -> [f64; 3] {
         }
     }
     let (r, g, b) = (lin(r), lin(g), lin(b));
-    // sRGB → XYZ (D65), normalized by the reference white.
+    // sRGB -> XYZ (D65), normalized by the reference white.
     let x = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.950_47;
     let y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
     let z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.088_83;

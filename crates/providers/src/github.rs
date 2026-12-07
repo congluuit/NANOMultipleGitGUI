@@ -51,7 +51,7 @@ impl GithubClient {
         &self.api
     }
 
-    /// `GET /user` plus the token headers (scopes, expiry) — used for PAT validation.
+    /// `GET /user` plus the token headers (scopes, expiry): used for PAT validation.
     pub async fn current_user_with_token_info(
         &self,
     ) -> Result<(ProviderUser, GithubTokenHeaders), ProviderError> {

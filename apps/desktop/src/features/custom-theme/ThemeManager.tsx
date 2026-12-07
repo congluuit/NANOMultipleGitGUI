@@ -1,4 +1,4 @@
-// Phase 6.2: theme manager — list, create / duplicate / delete, import / export, color editor
+// Phase 6.2: theme manager, list, create / duplicate / delete, import / export, color editor
 // with live preview and contrast warnings.
 import { useEffect, useState } from "react";
 import {

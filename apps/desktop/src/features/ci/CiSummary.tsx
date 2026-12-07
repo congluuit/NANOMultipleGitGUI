@@ -71,7 +71,7 @@ export function CiEntryView({
 }
 
 /**
- * CI summary of commit `sha` of project `fullName`, read with `accountId` — for PR / MR pages
+ * CI summary of commit `sha` of project `fullName`, read with `accountId`: for PR / MR pages
  * (agent 4.1 embeds it). Shows nothing when the commit has no CI.
  */
 export function CiSummary({

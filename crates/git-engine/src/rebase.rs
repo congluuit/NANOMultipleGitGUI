@@ -250,10 +250,10 @@ pub fn preview(
     })
 }
 
-/// Commits of the current branch after `base` (exclusive), oldest first — the rows of the
+/// Commits of the current branch after `base` (exclusive), oldest first: the rows of the
 /// interactive rebase dialog. When `base` is not an ancestor of HEAD (another branch), the
 /// point where the two histories diverge (`git merge-base`) is used instead, so the rows are
-/// the commits of the current branch that `base` does not have — and they stay where they are.
+/// the commits of the current branch that `base` does not have: and they stay where they are.
 pub fn todo(git: &GitRunner, repo: &Path, base: &str) -> Result<RebasePreview, OpError> {
     let mut base = resolve_commit(git, repo, base)?;
     let tip = head_oid(git, repo)
@@ -583,7 +583,7 @@ fn amend_exec(oid: &str) -> String {
     )
 }
 
-/// Normalises a message from the UI (CRLF → LF, trailing whitespace trimmed).
+/// Normalises a message from the UI (CRLF -> LF, trailing whitespace trimmed).
 fn clean_message(message: &str) -> String {
     let m = message.replace("\r\n", "\n");
     format!("{}\n", m.trim_end())
@@ -779,7 +779,7 @@ pub fn skip_rebase(
     settle(git, repo, result, None, None)
 }
 
-// ----- drag-and-drop helpers -----------------------------------------------------------------
+// drag-and-drop helpers
 
 /// How two local branches relate (for the drop menu).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -929,7 +929,7 @@ mod tests {
         }
     }
 
-    /// main: init → base; topic: base → a → b → c (one file each).
+    /// main: init -> base; topic: base -> a -> b -> c (one file each).
     fn linear() -> (TestRepo, String, [String; 3]) {
         let r = repo();
         let base = r.commit("base.txt", "base\n", "base");

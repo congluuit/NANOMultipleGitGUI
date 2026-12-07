@@ -215,7 +215,6 @@ pub async fn issue_assignable_users(
     Ok(client.issue_assignable_users(&full_name).await?)
 }
 
-// ---------------------------------------------------------------------------------------------
 // Branch from an issue.
 
 /// Longest slug kept after `feature/<n>-`.
@@ -249,7 +248,7 @@ fn unaccent(c: char) -> Option<&'static str> {
         .map(|(_, base)| *base)
 }
 
-/// `"Sửa lỗi đăng nhập (Google)"` → `"sua-loi-dang-nhap-google"`: ASCII letters / digits
+/// `"Sửa lỗi đăng nhập (Google)"` -> `"sua-loi-dang-nhap-google"`: ASCII letters / digits
 /// separated by single dashes, at most [`SLUG_MAX`] characters, cut at a word boundary.
 pub(crate) fn slugify(title: &str) -> String {
     let mut out = String::new();

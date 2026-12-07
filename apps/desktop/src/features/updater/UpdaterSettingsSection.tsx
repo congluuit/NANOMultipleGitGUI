@@ -29,7 +29,7 @@ import { useUpdaterStatus } from "./queries";
 import { useUi } from "@/stores/ui";
 import { useUpdater } from "./store";
 
-/** Settings → "Cập nhật": version, channel, manual check, last check. */
+/** Settings -> "Cập nhật": version, channel, manual check, last check. */
 export function UpdaterSettingsSection() {
   const { t, i18n } = useTranslation();
   const status = useUpdaterStatus().data;

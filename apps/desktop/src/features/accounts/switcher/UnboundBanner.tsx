@@ -13,7 +13,7 @@ import { accountLabel, missingSignIn, signInName } from "./model";
 const QUICK = 5;
 
 /**
- * "Repo này chưa gắn tài khoản — chọn tài khoản" (PLAN §4.3 step 5) with one quick button per
+ * "Repo này chưa gắn tài khoản: chọn tài khoản" (PLAN §4.3 step 5) with one quick button per
  * account. Informational only: read-only actions are never blocked.
  */
 export function UnboundBanner({ repoId }: { repoId: number }) {

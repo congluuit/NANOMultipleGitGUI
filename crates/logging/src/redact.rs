@@ -19,7 +19,7 @@ fn rule(pattern: &str, replacement: &'static str) -> Rule {
 
 static RULES: LazyLock<Vec<Rule>> = LazyLock::new(|| {
     vec![
-        // `Authorization: Bearer xyz` / `authorization=...` — drop everything after the separator.
+        // `Authorization: Bearer xyz` / `authorization=...`, drop everything after the separator.
         rule(
             r"(?im)(\bauthorization\s*[:=]\s*)[^\r\n]+",
             "${1}[REDACTED]",

@@ -204,7 +204,7 @@ impl ProviderEndpoint {
     }
 
     /// API URL made of percent-encoded path `segments` (a segment may contain `/`, which is
-    /// encoded as `%2F` — what GitLab expects for `projects/group%2Fproject`).
+    /// encoded as `%2F`: what GitLab expects for `projects/group%2Fproject`).
     pub fn api(&self, segments: &[&str]) -> Url {
         let mut url = self.api_url.clone();
         if let Ok(mut path) = url.path_segments_mut() {

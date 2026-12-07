@@ -21,10 +21,10 @@ export function topStash(stashes: Stash[] | undefined): Stash | null {
 /**
  * What the toolbar "Pop" button does:
  * - `none`: nothing to pop (disabled);
- * - `single`: one stash, made on this branch → one click pops it (green);
- * - `otherBranch`: one stash, made on another branch → opens the picker so the branch
+ * - `single`: one stash, made on this branch -> one click pops it (green);
+ * - `otherBranch`: one stash, made on another branch -> opens the picker so the branch
  *   difference is seen first (amber);
- * - `many`: several stashes → opens the picker to choose which one (blue, with the count).
+ * - `many`: several stashes -> opens the picker to choose which one (blue, with the count).
  */
 export type PopMode = "none" | "single" | "otherBranch" | "many";
 

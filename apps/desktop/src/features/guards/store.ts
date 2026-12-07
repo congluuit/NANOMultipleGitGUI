@@ -76,7 +76,7 @@ export const useGuardDialogs = create<GuardState>()((set, get) => ({
 /**
  * Commit Guard: resolves `"proceed"` right away when there is nothing to say or the check
  * fails (advisory: a broken check never blocks a commit); otherwise shows the dialog and
- * resolves with the user's choice — `"switched"` means the repo was re-bound to another
+ * resolves with the user's choice: `"switched"` means the repo was re-bound to another
  * account, so the caller should re-read the identity before committing.
  */
 export async function runCommitGuard(repoId: number): Promise<CommitGuardDecision> {
@@ -95,7 +95,7 @@ export async function runCommitGuard(repoId: number): Promise<CommitGuardDecisio
 
 /**
  * Push Guard: resolves `"proceed"` when the push looks fine or the check could not run
- * (invalid names, errors — the push itself will report them); otherwise shows the dialog,
+ * (invalid names, errors: the push itself will report them); otherwise shows the dialog,
  * where the user can fix authors / move blobs to LFS (with backup + Undo) before pushing.
  * `limitBytes`: a size limit the server reported; by default the one learned for its host.
  */

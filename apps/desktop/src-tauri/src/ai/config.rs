@@ -105,6 +105,33 @@ impl AiModels {
     }
 }
 
+/// How a cloud service is reached: its HTTP API with a key, or the vendor's own command-line
+/// tool (Claude Code, Codex, Gemini CLI) signed in with the user's subscription.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub enum AiAccess {
+    #[default]
+    Key,
+    Cli,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AiAccessModes {
+    pub openai: AiAccess,
+    pub anthropic: AiAccess,
+    pub gemini: AiAccess,
+}
+
+/// Model passed to each command-line tool; empty uses the tool's own default.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AiCliModels {
+    pub openai: String,
+    pub anthropic: String,
+    pub gemini: String,
+}
+
 /// Stored under [`KEY_AI_CONFIG`]. Off by default.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase", default)]
@@ -119,6 +146,8 @@ pub struct AiConfig {
     pub style: AiMessageStyle,
     /// Also write a body under the summary line.
     pub include_body: bool,
+    pub access: AiAccessModes,
+    pub cli_models: AiCliModels,
 }
 
 impl Default for AiConfig {
@@ -132,6 +161,8 @@ impl Default for AiConfig {
             language: AiMessageLanguage::default(),
             style: AiMessageStyle::default(),
             include_body: true,
+            access: AiAccessModes::default(),
+            cli_models: AiCliModels::default(),
         }
     }
 }
@@ -145,6 +176,9 @@ impl AiConfig {
             &mut self.models.anthropic,
             &mut self.models.gemini,
             &mut self.models.compatible,
+            &mut self.cli_models.openai,
+            &mut self.cli_models.anthropic,
+            &mut self.cli_models.gemini,
         ] {
             *m = m.trim().to_owned();
             if m.len() > 200 || m.chars().any(char::is_control) {
@@ -159,7 +193,25 @@ impl AiConfig {
         Ok(self)
     }
 
+    /// The chosen service runs through its command-line tool.
+    pub fn uses_cli(&self) -> bool {
+        let access = match self.provider {
+            AiProvider::Openai => self.access.openai,
+            AiProvider::Anthropic => self.access.anthropic,
+            AiProvider::Gemini => self.access.gemini,
+            AiProvider::Ollama | AiProvider::Compatible => AiAccess::Key,
+        };
+        access == AiAccess::Cli
+    }
+
     pub fn model(&self) -> &str {
+        if self.uses_cli() {
+            return match self.provider {
+                AiProvider::Openai => &self.cli_models.openai,
+                AiProvider::Anthropic => &self.cli_models.anthropic,
+                _ => &self.cli_models.gemini,
+            };
+        }
         self.models.get(self.provider)
     }
 }

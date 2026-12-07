@@ -138,7 +138,7 @@ describe("buildSelection", () => {
     expect(sel.sshKeys).toEqual([
       { path: "C:/Users/an/.ssh/id_acme", accountId: "acc_work", passphrase: "pw" },
     ]);
-    // gh account an-dev already added → nothing left to sign in.
+    // gh account an-dev already added -> nothing left to sign in.
     expect(sel.accounts).toEqual([]);
     expect(sel.markDone).toBe(true);
     expect(selectionSize(sel)).toBe(5);

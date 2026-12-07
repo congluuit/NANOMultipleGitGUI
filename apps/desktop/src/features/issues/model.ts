@@ -89,7 +89,7 @@ export function matchIssues(issues: readonly IssueSummary[], query: string, max 
 /** The hosted remote the issue list uses: `origin` first (the backend already sorts). */
 export const primaryRemote = (remotes: readonly HostedRemote[] | undefined) => remotes?.[0] ?? null;
 
-/** Host name without port, lower-cased (`GitLab.acme.dev:8443` → `gitlab.acme.dev`). */
+/** Host name without port, lower-cased (`GitLab.acme.dev:8443` -> `gitlab.acme.dev`). */
 export function hostName(hostOrUrl: string): string {
   let h = hostOrUrl.trim().toLowerCase();
   if (h.includes("://")) {

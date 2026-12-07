@@ -49,7 +49,7 @@ fn default_setting(account_id: &str) -> String {
     format!("{KEY_DEFAULT_PREFIX}{account_id}")
 }
 
-// ----- DTOs ----------------------------------------------------------------------------------
+// DTOs
 
 /// An SSH key as shown in the account's "SSH keys" dialog. Never contains secret material.
 #[derive(Debug, Clone, Serialize, Type)]
@@ -178,7 +178,7 @@ pub struct SshKeyPermissions {
     pub repairable: bool,
 }
 
-// ----- helpers -------------------------------------------------------------------------------
+// helpers
 
 pub(crate) fn ssh_err(e: SshKeyError) -> AppError {
     match e {
@@ -312,7 +312,7 @@ fn describe(st: &AppState, store: &KeyStore, key: SshKey) -> AppResult<SshKeyInf
     Ok(info_of(st, store, key, default_id.as_deref()))
 }
 
-/// Short algorithm name stored in `key_type` (`ssh-ed25519` → `ed25519`).
+/// Short algorithm name stored in `key_type` (`ssh-ed25519` -> `ed25519`).
 fn key_type(algorithm: &str) -> String {
     match algorithm {
         "ssh-ed25519" => "ed25519".into(),
@@ -372,7 +372,7 @@ fn adopt_as_default_if_none(st: &AppState, account_id: &str, key_id: &str) -> Ap
     Ok(())
 }
 
-// ----- implementations -----------------------------------------------------------------------
+// implementations
 
 pub(crate) fn list_impl(
     st: &AppState,
@@ -858,7 +858,7 @@ fn ssh_program(st: &AppState) -> PathBuf {
             && out.status.success()
         {
             let exec = PathBuf::from(String::from_utf8_lossy(&out.stdout).trim());
-            // <root>/mingw64/libexec/git-core → <root>/usr/bin/ssh.exe
+            // <root>/mingw64/libexec/git-core -> <root>/usr/bin/ssh.exe
             if let Some(root) = exec.ancestors().nth(3) {
                 let ssh = root.join("usr").join("bin").join("ssh.exe");
                 if ssh.is_file() {
@@ -871,12 +871,12 @@ fn ssh_program(st: &AppState) -> PathBuf {
     PathBuf::from("ssh")
 }
 
-/// Host to test: the provider's web host (port dropped — SSH uses 22).
+/// Host to test: the provider's web host (port dropped, SSH uses 22).
 fn ssh_host(provider: &Provider) -> AppResult<String> {
     let host = provider
         .host()
         .ok_or_else(|| AppError::InvalidInput("the provider has no host".into()))?;
-    // `[::1]:8443` / `gitlab.acme:8443` → host only.
+    // `[::1]:8443` / `gitlab.acme:8443` -> host only.
     let host = if let Some(rest) = host.strip_prefix('[') {
         rest.split(']').next().unwrap_or(rest).to_owned()
     } else {
@@ -1008,7 +1008,7 @@ fn build_test_result(
     }
 }
 
-// ----- commands ------------------------------------------------------------------------------
+// commands
 
 fn key_store(app: &AppHandle) -> AppResult<KeyStore> {
     Ok(KeyStore::new(&crate::app_paths::data_dir(app)?))

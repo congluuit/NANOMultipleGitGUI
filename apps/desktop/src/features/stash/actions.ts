@@ -28,7 +28,7 @@ export function buildStashOptions(form: StashForm): StashOptions {
   };
 }
 
-/** `a, b, c, …` — the first `max` paths of a list, for a one-line notice. */
+/** `a, b, c, …`: the first `max` paths of a list, for a one-line notice. */
 export function shortList(paths: string[], max = 3): string {
   const head = paths.slice(0, max).join(", ");
   return paths.length > max ? `${head}, …` : head;

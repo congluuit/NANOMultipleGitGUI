@@ -52,7 +52,7 @@ const CHECKED_FEATURES: [Feature; 4] = [
     Feature::EditWorkflows,
 ];
 
-// ----- DTOs ----------------------------------------------------------------------------------
+// DTOs
 
 /// One account found in a CLI config.
 #[derive(Debug, Clone, Serialize, Type)]
@@ -75,7 +75,7 @@ pub struct CliAccountEntry {
     /// The existing account was itself imported from the CLI: importing again copies the
     /// CLI's current token (after `gh auth refresh -s …`).
     pub can_update: bool,
-    /// Provider row whose host matches (`None` → created on import).
+    /// Provider row whose host matches (`None` -> created on import).
     pub provider_id: Option<String>,
 }
 
@@ -159,7 +159,7 @@ pub struct CliImportItem {
     pub message: Option<String>,
 }
 
-// ----- scan ----------------------------------------------------------------------------------
+// scan
 
 /// Where to look for configs and executables (tests point everything at temp folders).
 #[derive(Debug, Clone, Default)]
@@ -300,7 +300,7 @@ pub(crate) fn dismiss_impl(st: &AppState, keys: Vec<String>) -> AppResult<()> {
     Ok(())
 }
 
-// ----- import --------------------------------------------------------------------------------
+// import
 
 fn item(e: &CliAccountEntry, status: CliImportStatus) -> CliImportItem {
     CliImportItem {
@@ -375,7 +375,7 @@ fn target_provider(
     Ok((draft, Some(input)))
 }
 
-/// Scope names missing from `scopes` (`None` = unknown, e.g. fine-grained PAT → nothing).
+/// Scope names missing from `scopes` (`None` = unknown, e.g. fine-grained PAT -> nothing).
 fn missing_scopes(provider: &Provider, scopes: Option<&[String]>) -> Vec<String> {
     let health = token_health(
         service::family(provider),
@@ -578,7 +578,7 @@ pub(crate) async fn import_impl(
     Ok(items)
 }
 
-// ----- commands ------------------------------------------------------------------------------
+// commands
 
 fn real_env(app: &AppHandle) -> AppResult<CliEnv> {
     let (home, appdata) = real_locations(app)?;

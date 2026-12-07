@@ -6,7 +6,7 @@ import { pendingSteps } from "./model";
 import { useSetupStatus } from "./queries";
 import { useSetupDialog } from "./store";
 
-/** Settings → "Hướng dẫn ban đầu": re-run button, plus a gentle reminder of unfinished steps. */
+/** Settings -> "Hướng dẫn ban đầu": re-run button, plus a gentle reminder of unfinished steps. */
 export function SetupSettingsSection() {
   const { t } = useTranslation();
   const progress = useSetupStatus().data?.progress;

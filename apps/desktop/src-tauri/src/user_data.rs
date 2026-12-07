@@ -1,4 +1,4 @@
-//! Phase 6.2 / 6.5: data the user creates inside the app — custom color themes and personal notes
+//! Phase 6.2 / 6.5: data the user creates inside the app, custom color themes and personal notes
 //! ("Ghi chú của tôi"). Everything lives in the `settings` table (one JSON value per key), so the
 //! full-app backup picks it up without a migration.
 //!
@@ -101,7 +101,7 @@ fn clean_text(value: &str, max: usize, what: &str) -> AppResult<String> {
     Ok(value.to_owned())
 }
 
-/// `#rgb` / `#rrggbb` (any case) → lowercase `#rrggbb`.
+/// `#rgb` / `#rrggbb` (any case) -> lowercase `#rrggbb`.
 pub fn normalize_hex(value: &str) -> Option<String> {
     let hex = value.trim().strip_prefix('#')?;
     if !hex.chars().all(|c| c.is_ascii_hexdigit()) {
@@ -120,7 +120,7 @@ pub fn normalize_hex(value: &str) -> Option<String> {
     }
 }
 
-// ----- themes ----------------------------------------------------------------------------------
+// themes
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
@@ -136,7 +136,7 @@ pub struct CustomTheme {
     pub id: String,
     pub name: String,
     pub base: ThemeBase,
-    /// `--token` → `#rrggbb`. Tokens left out fall back to the base theme.
+    /// `--token` -> `#rrggbb`. Tokens left out fall back to the base theme.
     pub colors: BTreeMap<String, String>,
     /// Unix time in milliseconds.
     pub created_at: i64,
@@ -379,7 +379,7 @@ pub fn theme_import(db: &Storage, path: &Path) -> AppResult<ThemeImportResult> {
     })
 }
 
-// ----- notes -----------------------------------------------------------------------------------
+// notes
 
 #[derive(
     Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Type,
@@ -898,7 +898,7 @@ pub fn notes_export_text(path: &Path, content: &str) -> AppResult<()> {
     std::fs::write(path, content).map_err(|e| AppError::Internal(e.to_string()))
 }
 
-// ----- summary (Settings → Storage) ------------------------------------------------------------
+// summary (Settings -> Storage)
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
 #[serde(rename_all = "camelCase")]
@@ -933,7 +933,7 @@ pub fn summary(db: &Storage) -> AppResult<UserDataSummary> {
     })
 }
 
-// ----- files -----------------------------------------------------------------------------------
+// files
 
 fn write_json<T: Serialize>(path: &Path, value: &T) -> AppResult<()> {
     let json =
@@ -963,7 +963,7 @@ fn read_json(path: &Path, max: u64, format: &str) -> Result<serde_json::Value, U
     }
 }
 
-// ----- commands --------------------------------------------------------------------------------
+// commands
 
 async fn blocking<T: Send + 'static>(
     app: AppHandle,

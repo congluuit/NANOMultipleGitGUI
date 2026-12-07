@@ -5,7 +5,7 @@ import { COLOR_TOKENS, LANE_TOKENS } from "./tokens";
 
 export interface AppliedCustomTheme {
   base: ResolvedTheme;
-  /** `--token` → `#rrggbb`. */
+  /** `--token` -> `#rrggbb`. */
   colors: Readonly<Record<string, string>>;
 }
 

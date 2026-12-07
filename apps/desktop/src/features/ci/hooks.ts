@@ -31,7 +31,7 @@ export function jobIcon(state: CiJobState): LucideIcon {
   }
 }
 
-/** "CI: thành công · 3/4 job đạt" — tooltip text of a state. */
+/** "CI: thành công · 3/4 job đạt", tooltip text of a state. */
 export function useCiTooltip() {
   const { t } = useTranslation();
   return useCallback(

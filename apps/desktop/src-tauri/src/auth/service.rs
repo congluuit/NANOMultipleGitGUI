@@ -42,7 +42,7 @@ const CORE_FEATURES: [Feature; 3] = [
 /// Features that only some users need (shown as hints).
 const OPTIONAL_FEATURES: [Feature; 2] = [Feature::UploadSshKey, Feature::EditWorkflows];
 
-// ----- providers -----------------------------------------------------------------------------
+// providers
 
 pub fn endpoint_kind(kind: AccountProviderKind) -> ProviderKind {
     match kind {
@@ -246,7 +246,7 @@ fn clean_scopes(scopes: Option<Vec<String>>) -> Option<Vec<String>> {
         .filter(|list| !list.is_empty())
 }
 
-// ----- status --------------------------------------------------------------------------------
+// status
 
 pub fn read_status(st: &AppState, account_id: &str) -> AuthStatus {
     st.storage
@@ -294,7 +294,7 @@ fn record_failure(st: &AppState, account_id: &str, e: &AuthCommandError) {
     write_status(st, account_id, &status);
 }
 
-// ----- flows ---------------------------------------------------------------------------------
+// flows
 
 pub async fn device_start(
     st: &AppState,
@@ -630,8 +630,8 @@ async fn save_login(
     Ok(account)
 }
 
-/// Commit email for a new account: primary verified → verified commit email → any verified →
-/// public profile email → the provider's no-reply address.
+/// Commit email for a new account: primary verified -> verified commit email -> any verified ->
+/// public profile email -> the provider's no-reply address.
 pub fn pick_identity_email(
     emails: &[ProviderEmail],
     user: &ProviderUser,
@@ -705,7 +705,7 @@ async fn ensure_default_identity(
     Ok(())
 }
 
-// ----- health & refresh ----------------------------------------------------------------------
+// health & refresh
 
 /// The app refreshes this account's token itself: GitLab OAuth tokens (~2 h) and GitHub's
 /// expiring user tokens (8 h; GitHub only hands out a refresh token for those).

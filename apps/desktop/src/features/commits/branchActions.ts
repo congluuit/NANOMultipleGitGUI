@@ -13,7 +13,7 @@ import { runOutcome } from "./outcome";
 /**
  * "Pull (fast-forward if possible)". The checked-out branch pulls (merge, which fast-forwards
  * when it can); another branch is fetched and fast-forwarded to its upstream without checking
- * it out — when it has diverged the user is told to check it out and pull.
+ * it out: when it has diverged the user is told to check it out and pull.
  */
 export async function pullBranch(repoId: number, refs: RepoRefs, name: string) {
   const local = refs.local.find((b) => b.name === name);

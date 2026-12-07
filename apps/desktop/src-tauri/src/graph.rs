@@ -32,7 +32,7 @@ pub struct GraphSummary {
 }
 
 /// One rendered row. `segments` is flat: `[kind, from, to, color]` repeated, where kind 0 is
-/// the upper half (top edge → node) and kind 1 the lower half (node → bottom edge).
+/// the upper half (top edge -> node) and kind 1 the lower half (node -> bottom edge).
 #[derive(Debug, Clone, Serialize, Type)]
 #[serde(rename_all = "camelCase")]
 pub struct GraphRow {

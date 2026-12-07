@@ -1,13 +1,13 @@
 //! Push Guard plumbing (PLAN §4.6, §6.3): what a push of `<branch>` to `<remote>` would send,
-//! heavy blobs in those commits, and the two history rewrites the guard offers — "fix author"
-//! and "move to LFS" (`git lfs migrate import`) — restricted to **unpushed** commits.
+//! heavy blobs in those commits, and the two history rewrites the guard offers: "fix author"
+//! and "move to LFS" (`git lfs migrate import`): restricted to **unpushed** commits.
 //!
 //! # Safety rules shared by every rewrite
 //! - A backup ref `refs/nanomgg/backup/<unix-ts>` (suffix `-2`, `-3`… on collision) is created
 //!   first, pointing at the branch tip, with a reflog entry `nanomgg-backup op=<op>
 //!   branch=<branch>` so [`list_backups`] / [`restore_backup`] know what it belongs to.
 //! - The rewrite is refused ([`FailureKind::InvalidInput`] with a clear message) when any
-//!   commit it would touch is reachable from a remote-tracking ref — shared history is never
+//!   commit it would touch is reachable from a remote-tracking ref: shared history is never
 //!   rewritten.
 //! - The branch must be checked out, with no operation in progress and no staged/unstaged
 //!   changes to tracked files.
@@ -44,7 +44,7 @@ fn rejected(message: impl Into<String>) -> OpError {
     OpError::rejected(FailureKind::InvalidInput, message)
 }
 
-// ----- push range ----------------------------------------------------------------------------
+// push range
 
 /// The commits a push of `branch` to `remote` would send.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -252,7 +252,7 @@ pub fn author_mismatches<'a>(
     commits.iter().filter(|c| c.mismatches(email)).collect()
 }
 
-// ----- heavy blobs ---------------------------------------------------------------------------
+// heavy blobs
 
 /// A blob over the threshold, introduced by unpushed commits.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -285,7 +285,7 @@ pub fn parse_heavy_batch(raw: &str, threshold: u64) -> Vec<(String, u64, String)
         .collect()
 }
 
-/// Parses `git log --raw --no-abbrev --format=%x1e%H`: blob oid → commits that wrote it.
+/// Parses `git log --raw --no-abbrev --format=%x1e%H`: blob oid -> commits that wrote it.
 pub fn parse_raw_introductions(raw: &str, wanted: &HashSet<&str>) -> HashMap<String, Vec<String>> {
     let mut out: HashMap<String, Vec<String>> = HashMap::new();
     let mut commit = "";
@@ -387,7 +387,7 @@ pub fn heavy_blobs(
     Ok(blobs)
 }
 
-// ----- backups -------------------------------------------------------------------------------
+// backups
 
 /// A backup ref made before a rewrite.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -509,7 +509,7 @@ pub fn list_backups(git: &GitRunner, repo: &Path) -> Result<Vec<BackupRef>, OpEr
     Ok(out)
 }
 
-/// `nanomgg-backup op=<op> branch=<branch>` → `(op, branch)`.
+/// `nanomgg-backup op=<op> branch=<branch>` -> `(op, branch)`.
 pub fn parse_backup_note(note: &str) -> (Option<String>, Option<String>) {
     let Some(rest) = note.trim().strip_prefix(REFLOG_TAG) else {
         return (None, None);
@@ -608,7 +608,7 @@ pub fn restore_backup(
     })
 }
 
-// ----- rewrites ------------------------------------------------------------------------------
+// rewrites
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, serde::Deserialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
@@ -679,7 +679,7 @@ fn shared_in(
     Ok((commits, shared))
 }
 
-/// Base for rewriting every unpushed commit: `None` → `--root`.
+/// Base for rewriting every unpushed commit: `None` -> `--root`.
 fn rewrite_base(
     git: &GitRunner,
     repo: &Path,
@@ -818,7 +818,7 @@ fn validate_migrate_path(path: &str) -> Result<String, OpError> {
     Ok(p)
 }
 
-/// Local refs (not remote-tracking, not `except`) → object id.
+/// Local refs (not remote-tracking, not `except`) -> object id.
 fn local_refs(
     git: &GitRunner,
     repo: &Path,
@@ -874,7 +874,7 @@ pub fn lfs_available(git: &GitRunner, repo: &Path) -> bool {
 }
 
 /// "Chuyển sang LFS" (PLAN §6.3): `git lfs migrate import --include=<paths>
-/// --include-ref=refs/heads/<branch> --exclude-ref=<remote-tracking refs>` — rewrites only
+/// --include-ref=refs/heads/<branch> --exclude-ref=<remote-tracking refs>`: rewrites only
 /// the unpushed commits of the checked-out `branch`, after a backup.
 pub fn lfs_migrate_import(
     git: &GitRunner,
@@ -973,7 +973,7 @@ pub fn lfs_migrate_import(
     })
 }
 
-// ----- drop files from unpushed commits ------------------------------------------------------
+// drop files from unpushed commits
 
 /// Paths accepted by [`drop_paths_unpushed`]: repository-relative, no option syntax.
 fn validate_drop_path(path: &str) -> Result<String, OpError> {
@@ -1080,9 +1080,9 @@ fn restore_paths_input(
     Ok(input)
 }
 
-/// "Bỏ khỏi commit": takes `paths` out of every unpushed commit of the checked-out `branch` —
+/// "Bỏ khỏi commit": takes `paths` out of every unpushed commit of the checked-out `branch` ,
 /// a file added there disappears from those commits, a file that was already on the server goes
-/// back to the server's version — keeping author, committer, dates and messages. The files stay
+/// back to the server's version: keeping author, committer, dates and messages. The files stay
 /// on disk (untracked afterwards, see [`ignore_paths`]). For files too big even for LFS, or when
 /// the server has no LFS. Same safety rules as the other rewrites (backup ref first, unpushed
 /// commits only, clean working tree).
@@ -1816,7 +1816,7 @@ mod tests {
         assert!(err.to_string().contains("already on a remote branch"));
         assert_eq!(w.head(), before);
         assert!(list_backups(&w.git, &w.path).unwrap().is_empty());
-        // The last commit alone is still local → amend is allowed.
+        // The last commit alone is still local -> amend is allowed.
         fix_authors(
             &w.git,
             &w.path,

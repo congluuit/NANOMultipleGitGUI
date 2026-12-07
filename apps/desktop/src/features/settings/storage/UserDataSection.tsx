@@ -1,4 +1,4 @@
-// Phase 6.2 / 6.5: Settings → Storage → "Your data in the app" (custom themes, notes).
+// Phase 6.2 / 6.5: Settings -> Storage -> "Your data in the app" (custom themes, notes).
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { isTauri } from "@tauri-apps/api/core";

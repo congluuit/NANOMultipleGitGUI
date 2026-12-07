@@ -1,4 +1,4 @@
-//! Issues and "My work" against a wiremock server (no real network) — Phase 4.2.
+//! Issues and "My work" against a wiremock server (no real network): Phase 4.2.
 
 use nanomgg_providers::issues::*;
 use nanomgg_providers::mywork::*;

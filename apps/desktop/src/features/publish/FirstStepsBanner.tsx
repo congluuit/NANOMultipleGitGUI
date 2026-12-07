@@ -21,7 +21,7 @@ function isDismissed(repoId: number): boolean {
 
 /**
  * Checklist under the toolbar for a project that is not on a server yet (a fresh `git init`):
- * ① first commit → ② publish to GitHub / GitLab → ③ push, with a button for the next step.
+ * ① first commit -> ② publish to GitHub / GitLab -> ③ push, with a button for the next step.
  * Hidden once everything is done, or for good with ✕ (per repository).
  */
 export function FirstStepsBanner({ repoId }: { repoId: number }) {

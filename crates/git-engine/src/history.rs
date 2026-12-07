@@ -171,7 +171,7 @@ impl RepoGraph {
     }
 
     /// Commits reachable now but not from the previously loaded tips, if prepending them is
-    /// enough — i.e. no previously loaded commit became unreachable.
+    /// enough: i.e. no previously loaded commit became unreachable.
     fn new_commits(
         &self,
         git: &GitRunner,
@@ -393,7 +393,7 @@ mod tests {
                 .contains(&"tag: refs/tags/v1".to_owned())
         );
 
-        // Deleting a branch with unique commits makes them unreachable → full reload.
+        // Deleting a branch with unique commits makes them unreachable -> full reload.
         r.run(&["checkout", "-q", "main"]);
         r.run(&["branch", "-D", "topic"]);
         assert_eq!(

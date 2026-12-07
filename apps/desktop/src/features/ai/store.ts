@@ -16,7 +16,7 @@ export interface AiPull {
 }
 
 interface AiUiState {
-  /** Settings → "Gợi ý commit bằng AI" dialog. */
+  /** Settings -> "Gợi ý commit bằng AI" dialog. */
   open: boolean;
   /** Suggestion being generated, per repository (its request id). */
   generating: Record<number, string>;

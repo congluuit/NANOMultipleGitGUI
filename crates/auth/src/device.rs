@@ -44,7 +44,7 @@ pub struct DeviceFlowConfig {
 
 impl DeviceFlowConfig {
     /// GitHub.com / GitHub Enterprise: `<base>/login/device/code` and
-    /// `<base>/login/oauth/access_token`. `scopes = None` → [`default_scopes`] for GitHub.
+    /// `<base>/login/oauth/access_token`. `scopes = None` -> [`default_scopes`] for GitHub.
     pub fn github(
         endpoint: &ProviderEndpoint,
         client_id: &str,
@@ -132,7 +132,7 @@ impl DeviceFlowConfig {
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct DevicePrompt {
-    /// e.g. `WDJB-MJHT` — show large, offer "copy".
+    /// e.g. `WDJB-MJHT`: show large, offer "copy".
     pub user_code: String,
     pub verification_uri: String,
     /// URL with the code pre-filled (GitLab); open this one when present.

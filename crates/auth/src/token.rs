@@ -160,7 +160,7 @@ impl RawToken {
 
 /// Exchanges a refresh token (`grant_type=refresh_token`, public client: no secret).
 /// GitLab rotates refresh tokens: always persist the returned `refresh_token`.
-/// `invalid_grant` → [`AuthError::RefreshRejected`] (sign in again).
+/// `invalid_grant` -> [`AuthError::RefreshRejected`] (sign in again).
 pub async fn refresh_access_token(
     http: &reqwest::Client,
     token_url: &Url,

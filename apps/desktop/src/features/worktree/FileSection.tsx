@@ -293,6 +293,14 @@ function FileRow({
         </span>
       )}
       <LfsLockBadge path={entry.path} />
+      {entry.nestedRepo && (
+        <span
+          className="shrink-0 rounded bg-muted px-1 text-[10px] font-semibold text-muted-foreground"
+          title={t("wip.nested.badgeTitle")}
+        >
+          {t("wip.nested.badge")}
+        </span>
+      )}
       {large && (
         <span
           className="shrink-0 rounded bg-warning/15 px-1 text-[10px] font-semibold text-warning"

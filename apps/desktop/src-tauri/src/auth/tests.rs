@@ -439,7 +439,7 @@ async fn background_refresh_rotates_tokens_and_flags_rejection() {
 }
 
 /// GitHub's expiring user tokens (8 h + refresh token) are refreshed in the background like
-/// GitLab's, instead of showing "expires today — sign in again" right after signing in.
+/// GitLab's, instead of showing "expires today: sign in again" right after signing in.
 #[tokio::test]
 async fn github_expiring_user_tokens_refresh_in_background() {
     let server = MockServer::start().await;
@@ -619,7 +619,7 @@ fn health_reports_expiry_and_missing_scopes() {
     let h = compute_health(&acc, &gh, &AuthStatus::default(), now);
     assert!(h.expired && h.needs_sign_in);
 
-    // Fine-grained PAT: scopes unknown → no "missing scope" noise.
+    // Fine-grained PAT: scopes unknown -> no "missing scope" noise.
     let status = AuthStatus {
         scopes_known: Some(false),
         ..AuthStatus::default()

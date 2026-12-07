@@ -2,7 +2,7 @@
 //! user's shell in a repository, with that repository's account context exported so `git push`
 //! typed in the terminal uses the same account as the app (PLAN.md §4.4 "Terminal tích hợp").
 //!
-//! Each session owns three threads: a reader (blocking PTY reads → chunks), a pump (batches the
+//! Each session owns three threads: a reader (blocking PTY reads -> chunks), a pump (batches the
 //! chunks for ~16 ms, decodes UTF-8 across read boundaries and sends them to the UI) and a writer
 //! (keystrokes, in order, never blocking the IPC thread). A waiter thread reaps the child and
 //! reports its exit code. Dropping a [`Session`] kills the child and closes the PTY.
@@ -55,9 +55,7 @@ pub struct TerminalInfo {
     pub shell: String,
 }
 
-// ---------------------------------------------------------------------------------------------
 // Shell detection
-// ---------------------------------------------------------------------------------------------
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Shell {
@@ -177,9 +175,7 @@ fn shell(git: &GitRunner) -> &'static Shell {
     SHELL.get_or_init(|| detect_shell(git))
 }
 
-// ---------------------------------------------------------------------------------------------
 // Environment
-// ---------------------------------------------------------------------------------------------
 
 /// Variables added on top of the parent environment: the repository's account context (identity,
 /// credential helper, `NANOMGG_*`, `GIT_SSH_COMMAND`), `NANOMGG_REPO` and the terminal type.
@@ -205,9 +201,7 @@ fn context(st: &AppState, repo_id: i64) -> AppResult<AccountContext> {
     crate::accounts::context_for(st, repo_id, None)
 }
 
-// ---------------------------------------------------------------------------------------------
 // UTF-8 stream decoding and output batching
-// ---------------------------------------------------------------------------------------------
 
 /// Decodes a byte stream whose chunks may split multi-byte UTF-8 sequences.
 #[derive(Debug, Default)]
@@ -290,9 +284,7 @@ fn pump(rx: &Receiver<Vec<u8>>, window: Duration, mut emit: impl FnMut(String) -
     tail.is_empty() || emit(tail)
 }
 
-// ---------------------------------------------------------------------------------------------
 // Sessions
-// ---------------------------------------------------------------------------------------------
 
 /// What to run, where and with which extra environment.
 #[derive(Debug, Clone)]
@@ -333,7 +325,7 @@ impl Drop for Session {
         let _ = self.killer.kill();
         // ConPTY starts conhost with `--inheritcursor`: it first asks the terminal for the
         // cursor position (`ESC[6n`) and waits for the reply. On Windows 10 that conhost never
-        // exits while the question is unanswered, and ClosePseudoConsole waits for it — so a
+        // exits while the question is unanswered, and ClosePseudoConsole waits for it: so a
         // session closed before the UI answered (closed at once, webview reloaded, close-all)
         // blocked the closing thread forever. Answer it here; the writer thread delivers the
         // reply while `master` is being closed. Once answered, it is discarded with the console.
@@ -531,9 +523,7 @@ fn write_loop(mut writer: Box<dyn Write + Send>, input: &Receiver<Vec<u8>>) {
     }
 }
 
-// ---------------------------------------------------------------------------------------------
 // Commands
-// ---------------------------------------------------------------------------------------------
 
 fn terminals(app: &AppHandle) -> Terminals {
     app.state::<Terminals>().inner().clone()

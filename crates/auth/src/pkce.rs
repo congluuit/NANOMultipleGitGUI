@@ -51,7 +51,7 @@ pub struct PkceConfig {
 
 impl PkceConfig {
     /// GitLab.com / self-hosted: `<base>/oauth/authorize` and `<base>/oauth/token`.
-    /// `scopes = None` → [`default_scopes`] for GitLab.
+    /// `scopes = None` -> [`default_scopes`] for GitLab.
     pub fn gitlab(
         endpoint: &ProviderEndpoint,
         client_id: &str,
@@ -111,7 +111,7 @@ impl LoopbackLogin {
             })?
             .port();
         let redirect_uri = format!("http://127.0.0.1:{port}{CALLBACK_PATH}");
-        // 32 bytes → 43 base64url chars: the RFC 7636 minimum verifier length, 256 bits.
+        // 32 bytes -> 43 base64url chars: the RFC 7636 minimum verifier length, 256 bits.
         let verifier = SecretToken::new(random_urlsafe(32)?);
         let state = SecretToken::new(random_urlsafe(24)?);
         let mut authorize_url = config.authorize_url.clone();
@@ -135,7 +135,7 @@ impl LoopbackLogin {
     }
 
     /// Open this in the system browser. Contains `state` and the code challenge (not secret
-    /// enough to matter without the verifier) — do not log it anyway.
+    /// enough to matter without the verifier): do not log it anyway.
     pub fn authorize_url(&self) -> &Url {
         &self.authorize_url
     }
@@ -179,7 +179,7 @@ impl LoopbackLogin {
         }
     }
 
-    /// `None`: not our callback (favicon, stray request) — keep waiting.
+    /// `None`: not our callback (favicon, stray request), keep waiting.
     async fn handle(
         &self,
         mut stream: TcpStream,

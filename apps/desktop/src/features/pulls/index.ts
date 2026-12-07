@@ -1,5 +1,5 @@
 /**
- * Pull requests (GitHub) / merge requests (GitLab) — Phase 4.1.
+ * Pull requests (GitHub) / merge requests (GitLab): Phase 4.1.
  *
  * - `PullSidebarList` + `usePullSidebarCount`: the sidebar "PR / MR" section (and rail popover).
  * - `PullDetailView`: center view shown while `useHostingNav().pullRequest` is set.

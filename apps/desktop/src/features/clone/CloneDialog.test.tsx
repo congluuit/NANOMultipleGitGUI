@@ -280,7 +280,7 @@ describe("CloneDialog", () => {
     // The account filter starts on the preset account.
     await waitFor(() => expect(rows()).toHaveLength(1));
     await user.type(screen.getByLabelText("Hoặc dán URL"), guess.httpsUrl!);
-    expect(await screen.findByText("→ tài khoản: Công ty (GitLab acme)")).toBeInTheDocument();
+    expect(await screen.findByText("Tài khoản: Công ty (GitLab acme)")).toBeInTheDocument();
     await waitFor(() => expect(screen.getByLabelText("Thư mục")).toHaveValue("D:\\Me\\acme\\tool"));
     await user.click(screen.getByRole("button", { name: "Clone" }));
     await waitFor(() => expect(ipc.cloneStart).toHaveBeenCalled());

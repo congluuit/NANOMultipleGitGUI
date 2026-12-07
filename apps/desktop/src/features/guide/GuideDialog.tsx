@@ -1,4 +1,4 @@
-/** Phase 6.7: "Hướng dẫn đầy đủ" — topics on the left (with search), content on the right. */
+/** Phase 6.7: "Hướng dẫn đầy đủ", topics on the left (with search), content on the right. */
 import { Fragment, useState } from "react";
 import {
   BookOpen,
@@ -161,7 +161,7 @@ function GuideBody({ initial, onClose }: { initial: string | null; onClose: () =
   );
 }
 
-/** `**bold**` → <strong>. */
+/** `**bold**` -> <strong>. */
 function Rich({ text }: { text: string }) {
   const parts = text.split("**");
   return (

@@ -2,7 +2,7 @@ import { errorMessage } from "@/ipc";
 import { failureNotice } from "@/features/commits/outcome";
 import type { Notice } from "@/stores/ui";
 
-/** Same phrases as the backend's `failure_kind` → `signingFailed` (gpg / ssh-keygen output). */
+/** Same phrases as the backend's `failure_kind` -> `signingFailed` (gpg / ssh-keygen output). */
 const SIGNING_PATTERNS = [
   "failed to sign the data",
   "signing failed",

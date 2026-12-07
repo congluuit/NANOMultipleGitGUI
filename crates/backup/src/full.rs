@@ -155,7 +155,7 @@ pub fn create(
     Ok(payload)
 }
 
-// ----- preview -------------------------------------------------------------------------------
+// preview
 
 #[derive(Debug, Clone, Serialize)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
@@ -229,7 +229,7 @@ pub fn inspect(payload: &FullPayload) -> Result<FullPreview> {
     Ok(preview)
 }
 
-// ----- stage ---------------------------------------------------------------------------------
+// stage
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -442,7 +442,7 @@ pub fn cancel_pending_restore(data_dir: &Path) {
     let _ = std::fs::remove_file(data_dir.join(PENDING_META));
 }
 
-// ----- apply at startup ----------------------------------------------------------------------
+// apply at startup
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RestoreApplied {

@@ -217,7 +217,7 @@ impl SecretStore for OsKeychain {
 /// Non-secret account facts the credential server needs (from the app database).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AccountRef {
-    /// Provider host (`github.com`, `gitlab.acme.dev:8443`) — tokens go to this host only.
+    /// Provider host (`github.com`, `gitlab.acme.dev:8443`), tokens go to this host only.
     pub host: String,
     pub username: String,
 }
@@ -248,7 +248,7 @@ impl KeychainSource {
 }
 
 /// Canonical form of a key path for comparison: `/` separators, MSYS `/c/...` and `C:/...`
-/// both → `c:/...`, and lower case where file systems ignore case.
+/// both -> `c:/...`, and lower case where file systems ignore case.
 pub fn normalize_key_path(path: &str) -> String {
     let mut p = path.trim().replace('\\', "/");
     let b = p.as_bytes();

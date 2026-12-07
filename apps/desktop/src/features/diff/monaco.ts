@@ -39,7 +39,7 @@ export function token(name: string): string {
   return expandHex(getComputedStyle(document.documentElement).getPropertyValue(name).trim());
 }
 
-/** `#rrggbb` + alpha (0–1) → `#rrggbbaa`, the format Monaco theme colors accept. */
+/** `#rrggbb` + alpha (0 to 1) -> `#rrggbbaa`, the format Monaco theme colors accept. */
 export function withAlpha(hex: string, alpha: number): string {
   const a = Math.round(Math.min(1, Math.max(0, alpha)) * 255)
     .toString(16)

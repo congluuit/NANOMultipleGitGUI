@@ -1,7 +1,7 @@
 /**
  * Plain-language text + a fix button for provider API failures (CI and forks, Phase 4.3):
- * missing scope → sign in again, SAML → authorise the token, 404 on a private repository →
- * use another account, rate limit → when to retry.
+ * missing scope -> sign in again, SAML -> authorise the token, 404 on a private repository ->
+ * use another account, rate limit -> when to retry.
  */
 import type { TFunction } from "i18next";
 import { useAccountDialogs } from "@/features/accounts/dialogs";

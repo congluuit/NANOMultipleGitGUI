@@ -2,7 +2,7 @@ import { create } from "zustand";
 import type { StorageMoveProgress } from "@/ipc";
 
 interface StorageUiState {
-  /** Settings → Storage dialog. */
+  /** Settings -> Storage dialog. */
   open: boolean;
   /** Last progress of the running log/cache move (`null` when idle). */
   progress: StorageMoveProgress | null;

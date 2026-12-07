@@ -72,7 +72,7 @@ export function ShortcutsHost() {
   );
 }
 
-/** Settings → "Keyboard shortcuts". */
+/** Settings -> "Keyboard shortcuts". */
 export function ShortcutsSettingsButton() {
   const { t } = useTranslation();
   return (

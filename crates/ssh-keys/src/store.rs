@@ -1,7 +1,7 @@
 //! Private keys stored by the app under `<app data>/ssh/<key_id>` (+ `<key_id>.pub`).
 //!
-//! Writes are atomic (temp file in the same directory → restrict permissions → write →
-//! `fsync` → no-clobber rename), so a crash never leaves a half-written or world-readable key,
+//! Writes are atomic (temp file in the same directory -> restrict permissions -> write ->
+//! `fsync` -> no-clobber rename), so a crash never leaves a half-written or world-readable key,
 //! and an existing different key is never overwritten.
 
 use std::io::Write;
@@ -226,7 +226,7 @@ fn remove_if_exists(path: &Path) -> Result<bool> {
     }
 }
 
-/// Key ids become file names: `[A-Za-z0-9._-]`, 1–64 chars, not starting with `.`, no `.pub`
+/// Key ids become file names: `[A-Za-z0-9._-]`, 1 to 64 chars, not starting with `.`, no `.pub`
 /// suffix, and not a reserved Windows device name.
 pub fn validate_key_id(key_id: &str) -> Result<()> {
     let valid_chars = key_id

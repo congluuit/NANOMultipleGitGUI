@@ -39,7 +39,7 @@ export function useAuthConfig(providerId: string | null) {
   });
 }
 
-/** Provider emails of an account (identity suggestions). Missing scope → empty list. */
+/** Provider emails of an account (identity suggestions). Missing scope -> empty list. */
 export function useAccountEmails(accountId: string | null) {
   return useQuery({
     queryKey: managerKeys.emails(accountId ?? ""),

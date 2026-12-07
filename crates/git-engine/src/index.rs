@@ -47,15 +47,68 @@ fn run_with_paths(
     Ok(())
 }
 
-/// Stages the given paths (new, modified and deleted files alike).
-pub fn stage(git: &GitRunner, root: &Path, paths: &[String]) -> Result<(), GitError> {
-    run_with_paths(git, root, &["add", "-A"], paths)
+/// The folder of `path` (or `path` itself) that holds a repository of its own and is not a
+/// declared submodule. `git add` would record it as an "embedded repository" gitlink, and files
+/// below it cannot be staged from the outer repository at all.
+pub fn nested_repo_of(root: &Path, path: &str, declared: &[String]) -> Option<String> {
+    let clean = path.trim_end_matches('/');
+    let mut prefix = String::new();
+    for part in clean.split('/').filter(|p| !p.is_empty() && *p != ".") {
+        if !prefix.is_empty() {
+            prefix.push('/');
+        }
+        prefix.push_str(part);
+        if root.join(&prefix).join(".git").exists() {
+            return (!declared.iter().any(|d| d == &prefix)).then_some(prefix);
+        }
+    }
+    None
 }
 
-/// Stages every change in the working tree.
-pub fn stage_all(git: &GitRunner, root: &Path) -> Result<(), GitError> {
-    git.run(root, &AccountContext::default(), ["add", "-A"])?;
-    Ok(())
+/// Splits `paths` into the ones to stage and the nested repositories they belong to.
+fn without_nested(git: &GitRunner, root: &Path, paths: &[String]) -> (Vec<String>, Vec<String>) {
+    let declared = crate::status::declared_submodules(git, root);
+    let mut keep = Vec::with_capacity(paths.len());
+    let mut nested: Vec<String> = Vec::new();
+    for p in paths {
+        match nested_repo_of(root, p, &declared) {
+            Some(repo) => {
+                if !nested.contains(&repo) {
+                    nested.push(repo);
+                }
+            }
+            None => keep.push(p.clone()),
+        }
+    }
+    (keep, nested)
+}
+
+/// Stages the given paths (new, modified and deleted files alike). Paths in a nested
+/// repository are left out and returned, so the outer repository never records it by mistake.
+pub fn stage(git: &GitRunner, root: &Path, paths: &[String]) -> Result<Vec<String>, GitError> {
+    check(paths)?;
+    let (keep, nested) = without_nested(git, root, paths);
+    run_with_paths(git, root, &["add", "-A"], &keep)?;
+    Ok(nested)
+}
+
+/// Stages every change in the working tree except nested repositories, which are returned.
+pub fn stage_all(git: &GitRunner, root: &Path) -> Result<Vec<String>, GitError> {
+    let status = crate::status::read_status(git, root)?;
+    let nested: Vec<String> = status
+        .unstaged
+        .iter()
+        .filter(|e| e.nested_repo)
+        .map(|e| e.path.clone())
+        .collect();
+    let excludes: Vec<String> = nested
+        .iter()
+        .map(|p| format!(":(exclude,literal){p}"))
+        .collect();
+    let mut args = vec!["add", "-A", "--", "."];
+    args.extend(excludes.iter().map(String::as_str));
+    git.run(root, &AccountContext::default(), &args)?;
+    Ok(nested)
 }
 
 /// Removes the given paths from the index, keeping the working tree. Works before the first
@@ -92,6 +145,60 @@ mod tests {
     use super::*;
     use crate::Identity;
     use crate::status::{ChangeKind, read_status};
+
+    #[test]
+    fn nested_repository_is_never_staged_into_the_outer_one() {
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path();
+        let git = GitRunner::default();
+        let ctx = AccountContext {
+            identity: Some(Identity {
+                name: "T".into(),
+                email: "t@x.dev".into(),
+            }),
+            ..Default::default()
+        };
+        let run = |cwd: &Path, args: &[&str]| git.run_text(cwd, &ctx, args).unwrap();
+        run(p, &["init", "-q", "-b", "main"]);
+        run(p, &["config", "core.autocrlf", "false"]);
+        let inner = p.join("inner");
+        std::fs::create_dir(&inner).unwrap();
+        run(&inner, &["init", "-q", "-b", "main"]);
+        run(&inner, &["config", "core.autocrlf", "false"]);
+        std::fs::write(inner.join("a.txt"), "a\n").unwrap();
+        run(&inner, &["add", "-A"]);
+        run(&inner, &["commit", "-q", "-m", "inner"]);
+        std::fs::write(p.join("root.txt"), "r\n").unwrap();
+
+        let st = read_status(&git, p).unwrap();
+        let nested: Vec<_> = st.unstaged.iter().filter(|e| e.nested_repo).collect();
+        assert_eq!(nested.len(), 1);
+        assert_eq!(nested[0].path, "inner", "trailing slash removed");
+
+        // Staging the folder or a file inside it skips it and says why.
+        let skipped = stage(
+            &git,
+            p,
+            &["inner".into(), "inner/a.txt".into(), "root.txt".into()],
+        )
+        .unwrap();
+        assert_eq!(skipped, vec!["inner".to_owned()]);
+        let st = read_status(&git, p).unwrap();
+        assert_eq!(st.staged.len(), 1);
+        assert_eq!(st.staged[0].path, "root.txt");
+
+        // Stage all leaves it out too.
+        unstage_all(&git, p).unwrap();
+        assert_eq!(stage_all(&git, p).unwrap(), vec!["inner".to_owned()]);
+        let st = read_status(&git, p).unwrap();
+        assert!(st.staged.iter().all(|e| e.path == "root.txt"));
+
+        // An embedded gitlink added earlier by plain `git add` is recognised as nested.
+        run(p, &["add", "inner"]);
+        let st = read_status(&git, p).unwrap();
+        let e = st.staged.iter().find(|e| e.path == "inner").unwrap();
+        assert!(e.submodule && e.nested_repo);
+    }
 
     #[test]
     fn stage_unstage_discard_files() {

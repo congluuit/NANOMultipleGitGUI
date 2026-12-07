@@ -64,7 +64,7 @@ interface Props {
 
 const METHOD_ICONS = { device: MonitorSmartphone, pkce: Globe, pat: KeyRound } as const;
 
-/** Add-account wizard: provider → method → device code / browser / PAT → done. */
+/** Add-account wizard: provider -> method -> device code / browser / PAT -> done. */
 export function AddAccountWizard({
   providers,
   reauth,

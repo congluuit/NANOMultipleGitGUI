@@ -4,7 +4,7 @@
 //! elsewhere). Every git/git-lfs process it spawns gets `credential.helper` pointed at the
 //! `nanomgg-credential` sidecar plus three environment variables (socket, per-launch session
 //! token, account id). The sidecar forwards git's request here and gets back the token of
-//! exactly that account — never anything for a host that does not belong to the account.
+//! exactly that account: never anything for a host that does not belong to the account.
 //! The same sidecar doubles as `SSH_ASKPASS`, answering SSH key passphrase prompts for keys
 //! of that account only.
 //!

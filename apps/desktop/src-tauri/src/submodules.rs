@@ -9,7 +9,7 @@
 //! 2. the rule engine / the parent's own bindings when they fit the URL's host
 //!    (`nanomgg_accounts::resolve` with the submodule URL as `origin`);
 //! 3. the account on the URL's host (as the clone dialog guesses: username = owner first);
-//! 4. otherwise the parent's default account — the credential server only answers for that
+//! 4. otherwise the parent's default account: the credential server only answers for that
 //!    account's host, so a submodule on another host then uses no app credential (limitation,
 //!    shown in the UI as `source = parent` with `hostMismatch`).
 //!

@@ -1,4 +1,4 @@
-// Phase 6.5: "My work" → "My notes": personal notes with tags, priority, due date, repo link.
+// Phase 6.5: "My work" -> "My notes": personal notes with tags, priority, due date, repo link.
 import { useState } from "react";
 import { isTauri } from "@tauri-apps/api/core";
 import {

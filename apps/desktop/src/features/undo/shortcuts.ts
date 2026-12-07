@@ -3,7 +3,7 @@ import { runUndo } from "./actions";
 
 export type UndoShortcut = "undo" | "redo" | null;
 
-/** `Ctrl/Cmd+Z` → undo; `Ctrl/Cmd+Shift+Z` (and `Ctrl+Y` outside macOS) → redo. */
+/** `Ctrl/Cmd+Z` -> undo; `Ctrl/Cmd+Shift+Z` (and `Ctrl+Y` outside macOS) -> redo. */
 export function undoShortcut(e: KeyboardEvent, isMac: boolean): UndoShortcut {
   const mod = isMac ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey;
   if (!mod || e.altKey) return null;

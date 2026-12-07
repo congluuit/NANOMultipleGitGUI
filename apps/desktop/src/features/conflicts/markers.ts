@@ -41,7 +41,7 @@ export function splitLines(text: string): { lines: string[]; eol: "\n" | "\r\n" 
   };
 }
 
-/** Label after a marker (`<<<<<<< HEAD` → `HEAD`), or `null` when the line is not that marker. */
+/** Label after a marker (`<<<<<<< HEAD` -> `HEAD`), or `null` when the line is not that marker. */
 function marker(line: string, c: string): string | null {
   if (line.length < 7) return null;
   for (let i = 0; i < 7; i++) if (line[i] !== c) return null;

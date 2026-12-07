@@ -129,7 +129,7 @@ async fn paginates_with_x_next_page_and_maps_fields() {
     assert_eq!(assets.full_name, "acme/games/assets");
     assert_eq!(assets.owner, "acme/games");
     assert_eq!(assets.name, "assets");
-    // max(project 30, group 40) → Maintainer
+    // max(project 30, group 40) -> Maintainer
     assert_eq!(assets.permissions.level, AccessLevel::Maintain);
     assert!(assets.permissions.can_push && assets.permissions.can_admin);
     assert_eq!(assets.lfs_enabled, Some(true));

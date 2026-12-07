@@ -7,7 +7,7 @@
 //! 4. a remembered `auto_rule` binding (remote, then repo level);
 //! 5. the **only account** whose provider host is the remote's host (adding one GitLab account
 //!    is enough for every gitlab.com remote; with two accounts on that host the user picks);
-//! 6. nothing: the repo is "unbound" — the UI shows a banner and git uses its own config.
+//! 6. nothing: the repo is "unbound", the UI shows a banner and git uses its own config.
 //!
 //! Repo-level bindings and rules *without* a host condition are generic: they are skipped for a
 //! remote whose host differs from the account's provider host (an `upstream` on github.com must
@@ -15,8 +15,8 @@
 //! that exact remote and rules naming a host always apply.
 //!
 //! The repo **default** (commit identity, commands not tied to a remote) is: repo-level locked
-//! binding → repo-level manual/clone binding → the primary remote's resolution (`origin`, else
-//! the first remote) → rules that only need the folder → repo-level `auto_rule` binding.
+//! binding -> repo-level manual/clone binding -> the primary remote's resolution (`origin`, else
+//! the first remote) -> rules that only need the folder -> repo-level `auto_rule` binding.
 
 use serde::Serialize;
 
@@ -78,7 +78,7 @@ pub struct Resolution {
 }
 
 impl Resolution {
-    /// The account for a command on `remote` (`None` or an unknown remote → repo default).
+    /// The account for a command on `remote` (`None` or an unknown remote -> repo default).
     pub fn for_remote(&self, remote: Option<&str>) -> Option<&Resolved> {
         match remote.and_then(|name| self.remotes.iter().find(|r| r.remote == name)) {
             Some(r) => r.resolved.as_ref(),

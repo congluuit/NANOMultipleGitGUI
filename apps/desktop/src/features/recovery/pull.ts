@@ -22,8 +22,8 @@ async function pushCurrent(repoId: number) {
 }
 
 /**
- * Pull so that a rejected push can go through: from the upstream, or — for a branch that has
- * none yet (a remote added by URL) — from the same-named branch of `origin`. When it worked,
+ * Pull so that a rejected push can go through: from the upstream, or, for a branch that has
+ * none yet (a remote added by URL): from the same-named branch of `origin`. When it worked,
  * the notice offers the Push.
  */
 export async function pullBeforePush(repoId: number, mode: PullMode): Promise<void> {

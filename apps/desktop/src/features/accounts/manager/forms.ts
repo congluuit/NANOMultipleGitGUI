@@ -1,6 +1,6 @@
 import type { Identity, Rule, RuleInput, SigningMethod } from "@/ipc";
 
-// ----- identities --------------------------------------------------------------------------
+// identities
 
 export interface IdentityForm {
   name: string;
@@ -56,14 +56,14 @@ export function validateIdentity(form: IdentityForm, others: readonly Identity[]
   return errors;
 }
 
-// ----- rules -------------------------------------------------------------------------------
+// rules
 
 /** Evaluation order: priority, then creation time (what the backend does). */
 export function sortRules(rules: readonly Rule[]): Rule[] {
   return [...rules].sort((a, b) => a.priority - b.priority || a.createdAt - b.createdAt);
 }
 
-/** Ids after moving the rule at `index` by `delta` (clamped); unchanged order → same ids. */
+/** Ids after moving the rule at `index` by `delta` (clamped); unchanged order -> same ids. */
 export function moveRule(ids: readonly string[], index: number, delta: number): string[] {
   const target = Math.max(0, Math.min(ids.length - 1, index + delta));
   const next = [...ids];
@@ -135,7 +135,7 @@ export function ruleInput(form: RuleForm, id: string | null): RuleInput {
   };
 }
 
-// ----- colors ------------------------------------------------------------------------------
+// colors
 
 function luminance(hex: string): number {
   const m = /^#([0-9a-f]{6})$/i.exec(hex.trim());
@@ -148,7 +148,7 @@ function luminance(hex: string): number {
   return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
 }
 
-/** WCAG contrast ratio of two `#rrggbb` colors (1–21). */
+/** WCAG contrast ratio of two `#rrggbb` colors (1 to 21). */
 export function contrastRatio(a: string, b: string): number {
   const la = luminance(a);
   const lb = luminance(b);

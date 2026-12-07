@@ -11,8 +11,8 @@
 //!   cherry-pick, revert, pull. That covers operations made from a terminal or another tool too.
 //!   A cursor (byte offset + last line) remembers what was read; if the reflog is rewritten
 //!   (`git reflog expire`) the cursor is reset and nothing old is guessed.
-//! - Operations the reflog of HEAD does not show — creating, deleting and renaming branches,
-//!   fast-forwarding a branch that is not checked out — are recorded by the app through
+//! - Operations the reflog of HEAD does not show: creating, deleting and renaming branches,
+//!   fast-forwarding a branch that is not checked out: are recorded by the app through
 //!   [`record`], which also keeps the SHA (and upstream) of a deleted branch so it can be
 //!   brought back.
 //!
@@ -174,7 +174,7 @@ pub struct UndoState {
     pub redo: Option<UndoStep>,
 }
 
-// ----- journal file --------------------------------------------------------------------------
+// journal file
 
 fn journal_path(dir: &Path) -> PathBuf {
     dir.join(JOURNAL_DIR).join(JOURNAL_FILE)
@@ -209,7 +209,7 @@ fn push_entry(j: &mut Journal, mut e: Entry) {
     }
 }
 
-// ----- reflog --------------------------------------------------------------------------------
+// reflog
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct Line {
@@ -295,7 +295,7 @@ fn last_lines_start(data: &[u8], n: usize) -> usize {
     0
 }
 
-/// `X (start): …` / `X (finish): …` / `X (abort): …` → `(X, marker)`.
+/// `X (start): …` / `X (finish): …` / `X (abort): …` -> `(X, marker)`.
 fn group_marker(msg: &str) -> Option<(&str, &str)> {
     for marker in ["start", "finish", "abort"] {
         let token = format!(" ({marker}):");
@@ -309,7 +309,7 @@ fn group_marker(msg: &str) -> Option<(&str, &str)> {
     None
 }
 
-/// `checkout: moving from A to B` (also `switch:`) → `(A, B)`.
+/// `checkout: moving from A to B` (also `switch:`) -> `(A, B)`.
 fn checkout_move(msg: &str) -> Option<(&str, &str)> {
     let rest = msg
         .strip_prefix("checkout: moving from ")
@@ -317,7 +317,7 @@ fn checkout_move(msg: &str) -> Option<(&str, &str)> {
     rest.split_once(" to ")
 }
 
-/// `Branch: renamed refs/heads/a to refs/heads/b` → `(a, b)`.
+/// `Branch: renamed refs/heads/a to refs/heads/b` -> `(a, b)`.
 fn rename_move(msg: &str) -> Option<(&str, &str)> {
     let rest = msg.strip_prefix("Branch: renamed ")?;
     let (a, b) = rest.split_once(" to ")?;
@@ -645,7 +645,7 @@ fn absorb(dir: &Path, j: &mut Journal) {
     j.cursor = Some(cursor_at(&data, end));
 }
 
-// ----- checks & apply ------------------------------------------------------------------------
+// checks & apply
 
 fn ref_value(git: &GitRunner, repo: &Path, name: &str) -> Option<String> {
     let full = format!("refs/heads/{name}");
@@ -883,7 +883,7 @@ fn entry_title(kind: &UndoKind) -> String {
     }
 }
 
-// ----- public API ----------------------------------------------------------------------------
+// public API
 
 fn top_done(j: &Journal) -> Option<usize> {
     j.entries.iter().rposition(|e| !e.undone)
@@ -1470,7 +1470,7 @@ mod tests {
         r.git(&["reflog", "expire", "--expire=now", "--all"]);
         r.commit("b.txt", "b\n", "add b");
         let s = state(&r.git, &r.path).unwrap();
-        // The previous entry no longer matches HEAD → blocked.
+        // The previous entry no longer matches HEAD -> blocked.
         assert_eq!(s.undo.unwrap().blocked, Some(UndoBlock::StateChanged));
         r.commit("c.txt", "c\n", "add c");
         assert_eq!(

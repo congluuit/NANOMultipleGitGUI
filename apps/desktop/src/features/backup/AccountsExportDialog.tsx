@@ -20,7 +20,7 @@ import { passwordProblem, toggleKey } from "./model";
 import { CheckRow, NewPasswordFields, SecretsWarning } from "./parts";
 import { useBackupUi } from "./store";
 
-/** Phase 6.3: Account manager → Accounts → "Export configuration…". */
+/** Phase 6.3: Account manager -> Accounts -> "Export configuration…". */
 export function AccountsExportDialog() {
   const open = useBackupUi((s) => s.dialog === "accountsExport");
   const close = useBackupUi((s) => s.close);

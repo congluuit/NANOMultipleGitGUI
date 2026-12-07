@@ -283,7 +283,7 @@ mod tests {
             ssh_public_key(&st, &pub_file.to_string_lossy()).as_deref(),
             Some("ssh-ed25519 AAAAkey me@x")
         );
-        // Private path → `.pub` next to it.
+        // Private path -> `.pub` next to it.
         let private = dir.path().join("k");
         assert_eq!(
             ssh_public_key(&st, &private.to_string_lossy()).as_deref(),

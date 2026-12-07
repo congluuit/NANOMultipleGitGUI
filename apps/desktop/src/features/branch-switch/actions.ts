@@ -2,8 +2,8 @@
  * Phase 6.1: the "safe branch switch" every entry point goes through (double-click in the
  * sidebar, Enter on a focused branch, Checkout in the branch menus and the palette).
  *
- * check (read-only) → explain what blocks it / ask about uncommitted changes → run (stash →
- * checkout → roll back on failure → restore the autostash of the branch we arrive on).
+ * check (read-only) -> explain what blocks it / ask about uncommitted changes -> run (stash ->
+ * checkout -> roll back on failure -> restore the autostash of the branch we arrive on).
  */
 import i18n from "i18next";
 import { failureNotice, runOutcome } from "@/features/commits/outcome";
@@ -143,7 +143,6 @@ export function createBranchHere(repoId: number, check: BranchSwitchCheck) {
   useRefDialog.getState().open({ kind: "createBranch", repoId, start, label: start });
 }
 
-// ---------------------------------------------------------------------------------------------
 // Notices.
 
 function operationNotice(

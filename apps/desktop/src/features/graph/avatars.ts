@@ -4,8 +4,8 @@ import { contrastRatio } from "@/theme/contrast";
 /**
  * Author avatars on the commit graph (PLAN 5.2).
  *
- * Sources, in order: GitHub noreply addresses → the GitHub avatar of that user; an email of a
- * configured account → the account's avatar; anything else → Gravatar (`d=404`, so a missing
+ * Sources, in order: GitHub noreply addresses -> the GitHub avatar of that user; an email of a
+ * configured account -> the account's avatar; anything else -> Gravatar (`d=404`, so a missing
  * Gravatar falls through to the initials). While an image loads, or when every source failed,
  * the graph draws an initials badge instead.
  */
@@ -26,7 +26,7 @@ export function gravatarUrl(email: string): string {
   return `https://www.gravatar.com/avatar/${md5(email.trim().toLowerCase())}?s=${AVATAR_SIZE}&d=404`;
 }
 
-/** Lowercased email → avatar URL of the account it belongs to (from the account identities). */
+/** Lowercased email -> avatar URL of the account it belongs to (from the account identities). */
 export function accountAvatarMap(
   accounts: readonly Pick<Account, "id" | "avatarUrl">[] | undefined,
   identities: readonly Pick<Identity, "accountId" | "email">[] | undefined,
@@ -128,7 +128,6 @@ export function initialsBadge(
   return badge;
 }
 
-// ---------------------------------------------------------------------------------------------
 // MD5 (Gravatar hashes). Small, synchronous; `crypto.subtle` has no MD5.
 
 const SHIFTS = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
@@ -191,7 +190,6 @@ export function md5(input: string): string {
   return hex;
 }
 
-// ---------------------------------------------------------------------------------------------
 // Image cache.
 
 type EntryState = "idle" | "queued" | "loading" | "ready" | "failed";

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { LoaderCircle, Sparkles, Undo2 } from "lucide-react";
+import { LoaderCircle, PenLine, Undo2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { isAiError, newRequestId, sendsCodeAway, serviceName } from "@/features/ai/model";
@@ -130,7 +130,7 @@ export function DescriptionField({
           aria-busy={Boolean(running)}
           onClick={() => void run()}
         >
-          {running ? <LoaderCircle className="animate-spin" /> : <Sparkles />}
+          {running ? <LoaderCircle className="animate-spin" /> : <PenLine />}
         </Button>
       </div>
       {running && (

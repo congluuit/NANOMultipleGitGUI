@@ -9,6 +9,7 @@ import { openFileView, useFileView } from "@/stores/fileView";
 import { useOpenDiff, useWorktreeStore } from "@/stores/worktree";
 import { CommitBox } from "./CommitBox";
 import { FileSection } from "./FileSection";
+import { showNestedNotice, splitNested } from "./nested";
 import {
   discardPaths,
   invalidateWorktree,
@@ -84,19 +85,33 @@ export function WorkingTreePanel({ repoId }: { repoId: number }) {
       : null;
 
   // Many files (or huge ones): staged in chunks with a progress bar instead of one silent wait.
-  const stage = (entries: StatusEntry[]) =>
-    needsProgress(entries)
-      ? void stageWithProgress(repoId, entries)
-      : void runOp(repoId, () =>
-          commands.stageFiles(
-            repoId,
-            entries.map((e) => e.path),
-          ),
-        );
-  const stageAll = (entries: StatusEntry[]) =>
-    needsProgress(entries)
-      ? void stageWithProgress(repoId, entries)
-      : void runOp(repoId, () => commands.stageAll(repoId));
+  // A subfolder with its own `.git` is never staged into this repository: say why instead.
+  const stage = (entries: StatusEntry[]) => {
+    const { files, nested } = splitNested(entries);
+    showNestedNotice(repoId, nested);
+    if (files.length === 0) return;
+    if (needsProgress(files)) {
+      void stageWithProgress(repoId, files);
+      return;
+    }
+    void runOp(repoId, () =>
+      commands.stageFiles(
+        repoId,
+        files.map((e) => e.path),
+      ),
+    ).then((skipped) => showNestedNotice(repoId, skipped ?? []));
+  };
+  const stageAll = (entries: StatusEntry[]) => {
+    const { files, nested } = splitNested(entries);
+    if (needsProgress(files)) {
+      showNestedNotice(repoId, nested);
+      void stageWithProgress(repoId, files);
+      return;
+    }
+    void runOp(repoId, () => commands.stageAll(repoId)).then((skipped) =>
+      showNestedNotice(repoId, skipped ?? []),
+    );
+  };
   const unstage = (entries: StatusEntry[]) =>
     void runOp(repoId, () => commands.unstageFiles(repoId, unstagePaths(entries)));
 
@@ -174,10 +189,17 @@ export function WorkingTreePanel({ repoId }: { repoId: number }) {
             kind="unstaged"
             entries={st.unstaged}
             activePath={activeIn("unstaged")}
-            onOpen={(e) => openDiff(repoId, requestFor(e, false))}
+            onOpen={(e) =>
+              e.nestedRepo
+                ? showNestedNotice(repoId, [e.path])
+                : openDiff(repoId, requestFor(e, false))
+            }
             onPrimary={stage}
             onPrimaryAll={() => stageAll(st.unstaged)}
-            onDiscard={setDiscarding}
+            onDiscard={(entries) => {
+              const { files } = splitNested(entries);
+              if (files.length > 0) setDiscarding(files);
+            }}
             menuExtra={(target) => (
               <FileViewMenuItems
                 repoId={repoId}

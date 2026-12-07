@@ -1,4 +1,4 @@
-import { MessageSquareText, Sparkles } from "lucide-react";
+import { MessageSquareText, Settings2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -8,7 +8,7 @@ import { saveAiConfig, useAiConfig } from "./queries";
 import { openAiSettings } from "./store";
 import { openAiHelp } from "./help/store";
 
-/** Settings → "Gợi ý commit bằng AI": on/off, current service, entry to the AI settings. */
+/** Settings -> "Gợi ý commit bằng AI": on/off, current service, entry to the AI settings. */
 export function AiSettingsSection() {
   const { t } = useTranslation();
   const config = useAiConfig();
@@ -22,7 +22,10 @@ export function AiSettingsSection() {
           <span className="font-medium">{t("ai.settings.enable")}</span>
           <span className="text-[11px] text-muted-foreground">
             {config && enabled
-              ? t("ai.settings.using", { service: serviceName(config), model: modelOf(config) })
+              ? t("ai.settings.using", {
+                  service: serviceName(config),
+                  model: modelOf(config, t("ai.cli.defaultModel")),
+                })
               : t("ai.settings.hint")}
           </span>
         </label>
@@ -51,7 +54,7 @@ export function AiSettingsSection() {
           openAiSettings();
         }}
       >
-        <Sparkles />
+        <Settings2 />
         {t("ai.settings.open")}
       </Button>
       {enabled && (

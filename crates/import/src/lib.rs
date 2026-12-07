@@ -149,7 +149,7 @@ pub struct ScanEnv {
     /// `GLAB_CONFIG_DIR`.
     pub glab_config_dir: Option<PathBuf>,
     /// git executable used to cross-check config parsing (`git config --file … --list -z`).
-    /// `None` → built-in parser only.
+    /// `None` -> built-in parser only.
     pub git: Option<PathBuf>,
 }
 

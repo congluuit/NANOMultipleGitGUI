@@ -50,7 +50,7 @@ interface Message {
   detail?: string;
 }
 
-/** Settings → "Lưu trữ": log / cache / app-data folders (PLAN 3B.3). */
+/** Settings -> "Lưu trữ": log / cache / app-data folders (PLAN 3B.3). */
 export function StorageDialog() {
   const { t } = useTranslation();
   const qc = useQueryClient();

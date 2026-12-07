@@ -4,7 +4,7 @@
 //! of the real environment with `nanomgg_import::scan` (read-only, tokens never returned).
 //! [`import_apply`] turns the suggestions the user ticked into identities, rules and SSH key
 //! imports (keys are **copied** into the app key store). gh/glab accounts are never created
-//! here — they need a fresh sign-in, so they are handed back for the add-account flow.
+//! here: they need a fresh sign-in, so they are handed back for the add-account flow.
 //!
 //! The wizard opens by itself only on first run: no account yet and the setting
 //! `onboarding.importDone` not set ("Bỏ qua" / finishing sets it).
@@ -30,7 +30,7 @@ use crate::state::AppState;
 /// Setting: the import wizard was completed or skipped.
 pub const KEY_IMPORT_DONE: &str = "onboarding.importDone";
 
-// ----- DTOs ----------------------------------------------------------------------------------
+// DTOs
 
 /// `nanomgg_import::ProviderKind` under a TypeScript name that does not clash with the accounts
 /// model's `ProviderKind` (specta exports types by their Rust name).
@@ -288,7 +288,7 @@ pub struct OnboardingStatus {
     pub should_open_wizard: bool,
 }
 
-// ----- implementations -----------------------------------------------------------------------
+// implementations
 
 pub(crate) fn onboarding_status_impl(st: &AppState) -> AppResult<OnboardingStatus> {
     let import_done = st
@@ -552,7 +552,7 @@ pub(crate) fn apply_impl(
     })
 }
 
-// ----- commands ------------------------------------------------------------------------------
+// commands
 
 async fn blocking<T: Send + 'static>(
     app: AppHandle,

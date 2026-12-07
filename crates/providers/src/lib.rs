@@ -6,7 +6,7 @@
 //!
 //! Security rules this crate keeps:
 //! - tokens are [`SecretToken`]s (zeroized on drop, redacted in `Debug`) and only ever travel in
-//!   the `Authorization` header (marked sensitive) — never in URLs, query strings or errors;
+//!   the `Authorization` header (marked sensitive): never in URLs, query strings or errors;
 //! - requests only go to URLs under the configured API base; pagination links are reduced to a
 //!   page number instead of being followed blindly;
 //! - error messages copy the provider's own `message` text (truncated), never request bodies.

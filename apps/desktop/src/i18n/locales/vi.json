@@ -193,7 +193,7 @@
     "initNewBody": "Khởi tạo repo git trong {{path}} (thư mục sẽ được tạo nếu chưa có).",
     "initialBranch": "Tên nhánh khởi tạo",
     "create": "Tạo repo",
-    "initNextSteps": "Tiếp theo app sẽ hướng dẫn từng bước: commit đầu tiên → Publish lên GitHub / GitLab (tự tạo repo bằng tài khoản của bạn) → Push."
+    "initNextSteps": "Tiếp theo app sẽ hướng dẫn từng bước: commit đầu tiên, rồi Publish lên GitHub / GitLab (tự tạo repo bằng tài khoản của bạn), rồi Push."
   },
   "tools": {
     "gitMissing": "Không tìm thấy Git. Hãy cài Git {{min}} trở lên (https://git-scm.com/downloads) rồi bấm Kiểm tra lại.",
@@ -274,7 +274,16 @@
     "staging": "Đang stage {{done}}/{{total}} file",
     "stageStopping": "Đang dừng…",
     "stageStopped": "Đã dừng: {{done}}/{{total}} file đã được stage",
-    "stagePartly": "Đã stage {{done}}/{{total}} file trước khi lỗi; những file đó vẫn ở trạng thái đã stage."
+    "stagePartly": "Đã stage {{done}}/{{total}} file trước khi lỗi; những file đó vẫn ở trạng thái đã stage.",
+    "nested": {
+      "badge": "Repo riêng",
+      "badgeTitle": "Thư mục này có .git riêng. Nó là một repository khác, file bên trong được commit ở đó chứ không phải ở đây.",
+      "messageOne": "{{path}} là một repository Git riêng nằm trong thư mục này, nên không được stage ở đây.",
+      "messageMany": "{{count}} thư mục, ví dụ {{path}}, là repository Git riêng nằm trong thư mục này, nên không được stage ở đây.",
+      "hint": "Mở nó như một repository riêng để commit file bên trong, hoặc bỏ qua nó ở đây để không hiện nữa.",
+      "open": "Mở như repository riêng",
+      "ignore": "Bỏ qua ở đây (.gitignore)"
+    }
   },
   "diff": {
     "title": "Diff",
@@ -295,7 +304,7 @@
     "newFile": "File mới",
     "deletedFile": "File bị xóa",
     "renamed": "Đổi tên từ {{path}}",
-    "modeChange": "Đổi quyền file {{from}} → {{to}}",
+    "modeChange": "Đổi quyền file từ {{from}} sang {{to}}",
     "stageFile": "Stage file",
     "unstageFile": "Bỏ stage file",
     "discardFile": "Hủy thay đổi",
@@ -882,7 +891,7 @@
     },
     "lfsDisabled": {
       "title": "Git LFS đang tắt trên project này.",
-      "hint": "Bật Git LFS trong Settings → General → Visibility, project features, permissions của project:"
+      "hint": "Bật Git LFS trong Settings > General > Visibility, project features, permissions của project:"
     },
     "notFound": {
       "title": "Không tìm thấy repo hoặc LFS endpoint (hoặc tài khoản {{account}} không thấy repo này).",
@@ -981,7 +990,7 @@
     "graph": {
       "goto": "Đi tới commit theo SHA…",
       "gotoPlaceholder": "Nhập SHA (ít nhất 4 ký tự)…",
-      "gotoInvalid": "SHA chỉ gồm 4–40 ký tự hex (0-9, a-f).",
+      "gotoInvalid": "SHA chỉ gồm 4 đến 40 ký tự hex (0-9, a-f).",
       "search": "Tìm commit"
     },
     "app": {
@@ -1211,7 +1220,7 @@
     "rules": {
       "hint": "Quy tắc được xét từ trên xuống; quy tắc khớp đầu tiên quyết định tài khoản của repo.",
       "add": "Thêm quy tắc",
-      "empty": "Chưa có quy tắc. Ví dụ: github.com/acme-corp → tài khoản Công ty.",
+      "empty": "Chưa có quy tắc. Ví dụ: mọi repo từ github.com/acme-corp dùng tài khoản Công ty.",
       "title": "Quy tắc",
       "disabled": "Đang tắt",
       "moveUp": "Ưu tiên cao hơn",
@@ -1238,7 +1247,8 @@
       "testPath": "Thư mục repo",
       "testRun": "Thử",
       "testMatch": "Dùng {{account}} · {{identity}} ({{matches}} quy tắc khớp)",
-      "testNone": "Không quy tắc nào khớp. Repo sẽ chưa gắn tài khoản."
+      "testNone": "Không quy tắc nào khớp. Repo sẽ chưa gắn tài khoản.",
+      "uses": "dùng"
     },
     "settings": {
       "writeIdentity": "Ghi danh tính vào .git/config của repo",
@@ -1480,7 +1490,7 @@
     "makeDefault": "Đặt làm mặc định",
     "ruleIdentity": "dùng {{email}}",
     "ruleRemote": "URL remote {{glob}}",
-    "aliasUnnecessary": "Alias {{alias}} → {{host}} không còn cần thiết: app tự chọn khóa theo tài khoản, remote có thể dùng lại host thật.",
+    "aliasUnnecessary": "Alias {{alias}} cho {{host}} không còn cần thiết: app tự chọn khóa theo tài khoản, remote có thể dùng lại host thật.",
     "keyMissing": "Không tìm thấy file khóa",
     "keyKnown": "Đã có trong app",
     "passphrase": "Passphrase (nếu khóa có)",
@@ -1557,8 +1567,8 @@
     "updated": "cập nhật {{when}}",
     "url": "Hoặc dán URL",
     "urlPlaceholder": "https://… hoặc git@host:owner/repo.git",
-    "guessOne": "→ tài khoản: {{account}}",
-    "guessMany": "→ {{count}} tài khoản có thể clone: hãy chọn",
+    "guessOne": "Tài khoản: {{account}}",
+    "guessMany": "{{count}} tài khoản có thể clone: hãy chọn",
     "guessNone": "Chưa có tài khoản cho host này. Sẽ dùng thông tin đăng nhập của git.",
     "account": "Tài khoản",
     "noAccount": "Không dùng tài khoản (mặc định của git)",
@@ -1690,7 +1700,7 @@
     "permissionDenied": "{{account}} đã đăng nhập nhưng không có quyền ghi vào repo này. Đổi sang tài khoản có quyền (account pill trên thanh trên cùng), hoặc nhờ chủ repo mời bạn làm collaborator.",
     "workflowScope": "Bạn đang push file trong .github/workflows/ (GitHub Actions). GitHub yêu cầu token có quyền 'workflow' cho việc này, nhưng token hiện tại của {{account}} chưa có. Bấm nút bên dưới để đăng nhập lại. Trang GitHub sẽ hỏi cấp thêm quyền, bấm Authorize rồi Push lại. Nếu dùng token cá nhân (PAT), hãy tạo token mới có tick 'workflow'.",
     "protectedBranch": "Chủ repo đã bật bảo vệ cho nhánh này (cấm push thẳng, cấm force push hoặc bắt buộc review). Tạo nhánh mới, push nhánh đó rồi mở Pull Request / Merge Request.",
-    "emailPrivacy": "Bạn đã bật 'Block command line pushes that expose my email' trên GitHub. Đổi email của identity sang địa chỉ dạng …@users.noreply.github.com (xem ở GitHub Settings → Emails), sửa tác giả các commit chưa push rồi Push lại.",
+    "emailPrivacy": "Bạn đã bật 'Block command line pushes that expose my email' trên GitHub. Đổi email của identity sang địa chỉ dạng …@users.noreply.github.com (xem ở GitHub Settings > Emails), sửa tác giả các commit chưa push rồi Push lại.",
     "secretDetected": "Một commit chưa push có chứa mật khẩu, API key hoặc token. Xóa bí mật đó khỏi file, sửa lại commit (Amend, hoặc reset về trước commit đó rồi commit lại), thu hồi/đổi bí mật đã lộ, sau đó Push lại.",
     "fileTooLarge": "Server không nhận file vượt giới hạn dung lượng (GitHub: 100 MB). Thử lại nguyên trạng sẽ chỉ chờ upload lâu rồi lỗi tiếp. Bấm 'Chuyển file nặng sang LFS rồi push lại': app tìm file nặng trong các commit chưa push, đưa chúng vào Git LFS và push lại. Nếu file quá lớn cả với LFS, chọn 'Bỏ file nặng khỏi commit': file vẫn nằm trên máy.",
     "action": {
@@ -1700,10 +1710,10 @@
       "emailSettings": "Mở cài đặt email của GitHub"
     },
     "pushedCommits": "Viết lại commit đã push chỉ đổi lịch sử ở máy bạn, sau đó muốn cập nhật remote phải force push. Người khác đang dùng các commit đó có thể gặp rắc rối. Nếu chắc chắn (ví dụ nhánh chỉ mình bạn dùng), mở lại hộp thoại và đánh dấu “Tôi hiểu, vẫn viết lại”. Nếu không, chỉ chọn các commit chưa push.",
-    "checkedOutElsewhere": "Git chỉ cho mỗi nhánh nằm ở một worktree tại một thời điểm. Mở worktree đó (sidebar → Worktrees) để làm việc ở đó, đổi nó sang nhánh khác, hoặc xóa worktree đó.",
+    "checkedOutElsewhere": "Git chỉ cho mỗi nhánh nằm ở một worktree tại một thời điểm. Mở worktree đó (sidebar > Worktrees) để làm việc ở đó, đổi nó sang nhánh khác, hoặc xóa worktree đó.",
     "dirtyWorktree": "Trong đó có file đã sửa hoặc file mới. Mở ra, commit hoặc stash chúng rồi thử lại. Hoặc chọn tùy chọn cưỡng bức để bỏ các thay đổi đó.",
-    "worktreeLocked": "Mở khóa trước (sidebar → Worktrees → chuột phải → Mở khóa) rồi thử lại.",
-    "signingFailed": "Identity của {{account}} được cấu hình ký commit nhưng khóa ký không chạy được. Mở Quản lý tài khoản → identity → Thử ký: kiểm tra khóa còn tồn tại (GPG: gpg --list-secret-keys; SSH: file .pub), hoặc tắt ký cho identity đó."
+    "worktreeLocked": "Mở khóa trước (sidebar > Worktrees > chuột phải > Mở khóa) rồi thử lại.",
+    "signingFailed": "Identity của {{account}} được cấu hình ký commit nhưng khóa ký không chạy được. Mở Quản lý tài khoản > identity > Thử ký: kiểm tra khóa còn tồn tại (GPG: gpg --list-secret-keys; SSH: file .pub), hoặc tắt ký cho identity đó."
   },
   "recovery": {
     "hostMismatch": {
@@ -1954,7 +1964,7 @@
     }
   },
   "dnd": {
-    "ghost": "{{source}} → {{target}}",
+    "ghost": "{{source}} vào {{target}}",
     "menuTitle": "Thả {{source}} lên {{target}}",
     "merge": "Merge {{source}} vào {{target}}",
     "rebase": "Rebase {{source}} lên {{target}}",
@@ -2538,8 +2548,8 @@
     "expandSidebar": "Hiện thanh bên",
     "collapseRight": "Thu gọn bảng bên phải",
     "expandRight": "Hiện bảng bên phải",
-    "resizeSidebar": "Đổi độ rộng thanh bên (kéo, hoặc dùng ←/→; bấm đúp để về mặc định)",
-    "resizeRight": "Đổi độ rộng bảng bên phải (kéo, hoặc dùng ←/→; bấm đúp để về mặc định)",
+    "resizeSidebar": "Đổi độ rộng thanh bên (kéo, hoặc dùng phím mũi tên trái phải; bấm đúp để về mặc định)",
+    "resizeRight": "Đổi độ rộng bảng bên phải (kéo, hoặc dùng phím mũi tên trái phải; bấm đúp để về mặc định)",
     "cmd": {
       "toggleSidebar": "Hiện / ẩn thanh bên",
       "toggleRight": "Hiện / ẩn bảng bên phải",
@@ -2582,7 +2592,8 @@
         "winget": "Máy chưa có winget (trình cài đặt của Windows) nên nút \"Cài giúp tôi\" không dùng được. Hãy cài \"App Installer\" từ Microsoft Store, hoặc dùng nút \"Mở trang tải chính thức\".",
         "brew": "Máy chưa có Homebrew nên chỉ cài giúp được Git và Git LFS. Công cụ khác hãy dùng nút \"Mở trang tải chính thức\" hoặc cài Homebrew từ brew.sh.",
         "xcodeSelect": "Không tìm thấy xcode-select. Hãy dùng nút \"Mở trang tải chính thức\".",
-        "githubRelease": "Không kết nối được GitHub. Hãy dùng nút \"Mở trang tải chính thức\"."
+        "githubRelease": "Không kết nối được GitHub. Hãy dùng nút \"Mở trang tải chính thức\".",
+        "npm": "Máy chưa có npm (đi kèm Node.js). Hãy cài Node.js từ nodejs.org trước."
       }
     },
     "tool": {
@@ -2636,7 +2647,8 @@
       "winget": "winget",
       "brew": "Homebrew",
       "xcodeSelect": "Xcode Command Line Tools",
-      "githubRelease": "bản phát hành chính thức trên GitHub"
+      "githubRelease": "bản phát hành chính thức trên GitHub",
+      "npm": "npm"
     },
     "install": {
       "cancel": "Hủy cài đặt",
@@ -2682,7 +2694,7 @@
       "accounts": "Tài khoản: {{count}}",
       "openRepo": "Mở repo trên máy",
       "clone": "Clone repo",
-      "rerunHint": "Có thể chạy lại hướng dẫn này trong Cài đặt → Hướng dẫn ban đầu."
+      "rerunHint": "Có thể chạy lại hướng dẫn này trong Cài đặt > Hướng dẫn ban đầu."
     },
     "settings": {
       "title": "Hướng dẫn ban đầu",
@@ -2776,7 +2788,7 @@
     "description": "Nơi app giữ log, cache và dữ liệu của riêng nó. Bạn có thể chuyển sang ổ khác nếu ổ hiện tại sắp đầy. Code (các repo) của bạn không nằm ở đây.",
     "sectionHint": "Xem dung lượng, chuyển hoặc dọn thư mục log, cache và dữ liệu app.",
     "manage": "Quản lý lưu trữ…",
-    "openSettings": "Mở Cài đặt → Lưu trữ",
+    "openSettings": "Mở Cài đặt > Lưu trữ",
     "kind": {
       "log": "Log",
       "cache": "Cache",
@@ -2845,7 +2857,7 @@
     "cloneHint": "Đó là code của bạn. App không bao giờ xóa. Đổi trong Quản lý tài khoản.",
     "openAccounts": "Quản lý tài khoản",
     "lowSpace": "Ổ chứa dữ liệu app chỉ còn {{free}} trống",
-    "lowSpaceHint": "Khi ổ đầy, app có thể không lưu được tài khoản, cài đặt hay log. Hãy dọn bớt ổ đĩa, hoặc chuyển dữ liệu app sang ổ khác trong Cài đặt → Lưu trữ. (Đang dùng: {{path}})",
+    "lowSpaceHint": "Khi ổ đầy, app có thể không lưu được tài khoản, cài đặt hay log. Hãy dọn bớt ổ đĩa, hoặc chuyển dữ liệu app sang ổ khác trong Cài đặt > Lưu trữ. (Đang dùng: {{path}})",
     "problem": {
       "invalidPath": "Đường dẫn không hợp lệ. Hãy chọn thư mục bằng nút Đổi….",
       "notAFolder": "Đây là một file, không phải thư mục. Hãy chọn một thư mục.",
@@ -2858,12 +2870,12 @@
     },
     "warning": {
       "pointerUnreadable": "Không đọc được file cấu hình vị trí lưu trữ. App tạm dùng thư mục mặc định",
-      "pointerUnreadableHint": "Mở Cài đặt → Lưu trữ để chọn lại thư mục; file cấu hình sẽ được ghi lại khi bạn đổi.",
+      "pointerUnreadableHint": "Mở Cài đặt > Lưu trữ để chọn lại thư mục; file cấu hình sẽ được ghi lại khi bạn đổi.",
       "missingFolder": "Không tìm thấy thư mục {{kind}}: {{path}}",
-      "missingFolderHint": "Có thể ổ đĩa rời chưa được cắm. App tạm dùng {{fallback}}. Cắm lại ổ rồi khởi động lại app, hoặc chọn thư mục khác trong Cài đặt → Lưu trữ.",
+      "missingFolderHint": "Có thể ổ đĩa rời chưa được cắm. App tạm dùng {{fallback}}. Cắm lại ổ rồi khởi động lại app, hoặc chọn thư mục khác trong Cài đặt > Lưu trữ.",
       "dataMoved": "Đã chuyển dữ liệu app sang {{to}}.",
       "dataMoveFailed": "Không chuyển được dữ liệu app sang {{to}}",
-      "dataMoveFailedHint": "Không có gì bị mất: app vẫn dùng dữ liệu ở {{from}}. Bạn có thể thử lại trong Cài đặt → Lưu trữ.",
+      "dataMoveFailedHint": "Không có gì bị mất: app vẫn dùng dữ liệu ở {{from}}. Bạn có thể thử lại trong Cài đặt > Lưu trữ.",
       "oldFilesLeft_one": "Còn {{count}} file cũ trong {{path}} không xóa được. Bạn có thể xóa tay.",
       "oldFilesLeft_other": "Còn {{count}} file cũ trong {{path}} không xóa được. Bạn có thể xóa tay."
     }
@@ -3006,7 +3018,7 @@
     "remoteName": "Tên remote cho fork",
     "mode": {
       "add": "Thêm fork thành remote",
-      "swap": "Đổi origin → upstream, fork thành origin",
+      "swap": "Đổi origin thành upstream, fork thành origin",
       "addHelp": "origin giữ nguyên; push lên fork bằng remote mới.",
       "swapHelp": "Remote gốc đổi tên thành upstream (nhánh vẫn theo dõi repo gốc); git push mặc định sẽ đi tới fork."
     },
@@ -3530,8 +3542,8 @@
       "wrongPassword": "Mật khẩu không đúng hoặc file đã bị sửa.",
       "wrongPasswordHint": "Kiểm tra lại mật khẩu (có phân biệt chữ hoa, chữ thường). Nếu chắc chắn mật khẩu đúng, có thể file đã hỏng khi sao chép. Hãy lấy lại file gốc.",
       "notABackup": "File này không phải file sao lưu của NANOMultipleGitGUI. Hãy chọn đúng file đã tạo bằng app.",
-      "wrongKindAccounts": "Đây là bản sao lưu toàn bộ app, không phải file cấu hình tài khoản. Hãy mở nó ở Cài đặt → Sao lưu & khôi phục.",
-      "wrongKindFull": "Đây là file cấu hình tài khoản, không phải bản sao lưu toàn bộ app. Hãy mở nó ở Quản lý tài khoản → Nhập cấu hình…",
+      "wrongKindAccounts": "Đây là bản sao lưu toàn bộ app, không phải file cấu hình tài khoản. Hãy mở nó ở Cài đặt > Sao lưu & khôi phục.",
+      "wrongKindFull": "Đây là file cấu hình tài khoản, không phải bản sao lưu toàn bộ app. Hãy mở nó ở Quản lý tài khoản > Nhập cấu hình…",
       "newerVersion": "File được tạo bởi phiên bản app mới hơn. Hãy cập nhật app rồi thử lại.",
       "tooLarge": "File quá lớn (tối đa 50 MB). Có lẽ bạn chọn nhầm file.",
       "corrupt": "File bị hỏng, không đọc được nội dung. Hãy thử file khác hoặc tạo lại file ở máy cũ.",
@@ -3901,7 +3913,7 @@
       "stashHint": "Thay đổi được cất an toàn và tự trả lại khi bạn quay về nhánh {{branch}}.",
       "carry": "Mang thay đổi sang nhánh mới",
       "carryHint": "Thay đổi đi theo bạn sang {{target}}. Nếu chúng đụng file ở đó, app không làm gì cả và sẽ báo cho bạn.",
-      "remember": "Ghi nhớ lựa chọn (đổi lại ở Cài đặt → Chuyển nhánh)"
+      "remember": "Ghi nhớ lựa chọn (đổi lại ở Cài đặt > Chuyển nhánh)"
     },
     "carry": {
       "refused": "Không mang thay đổi sang {{branch}} được.",
@@ -3934,7 +3946,7 @@
       "pending": "Nhánh {{branch}} có {{count}} thay đổi được cất tạm từ lần trước.",
       "pending_one": "Nhánh {{branch}} có {{count}} thay đổi được cất tạm từ lần trước.",
       "pendingDirty": "Chưa tự khôi phục vì bạn đang mang theo thay đổi khác. Bấm Khôi phục ngay khi sẵn sàng.",
-      "pendingOff": "Tự khôi phục đang tắt (Cài đặt → Chuyển nhánh). Bấm Khôi phục ngay để lấy lại.",
+      "pendingOff": "Tự khôi phục đang tắt (Cài đặt > Chuyển nhánh). Bấm Khôi phục ngay để lấy lại.",
       "now": "Khôi phục ngay",
       "failed": "Không khôi phục được thay đổi đã cất tạm của nhánh {{branch}}.",
       "failedHint": "Chúng vẫn an toàn trong stash “nanomgg-autostash: {{branch}}”. Commit hoặc cất tạm thay đổi hiện tại, rồi Pop stash đó ở mục Stashes ở panel trái.",
@@ -3989,7 +4001,7 @@
     "useUnstaged": "Dùng thay đổi chưa stage",
     "retry": "Thử lại",
     "loading": "Đang tải cài đặt…",
-    "cloudWarning": "Phần thay đổi đã stage (code) sẽ được gửi tới {{service}} mỗi khi bạn bấm ✨. Đừng dùng với code bí mật nếu chưa được phép. Muốn code không rời khỏi máy, hãy chọn Ollama.",
+    "cloudWarning": "Phần thay đổi đã stage (code) sẽ được gửi tới {{service}} mỗi khi bạn nhờ AI viết commit message. Đừng dùng với code bí mật nếu chưa được phép. Muốn code không rời khỏi máy, hãy chọn Ollama.",
     "copy": "Chép",
     "copied": "Đã chép",
     "cmd": {
@@ -3997,7 +4009,7 @@
       "suggest": "Gợi ý commit message bằng AI"
     },
     "error": {
-      "notEnabled": "Gợi ý bằng AI đang tắt. Bật trong Cài đặt → Gợi ý commit bằng AI.",
+      "notEnabled": "Gợi ý bằng AI đang tắt. Bật trong Cài đặt > Gợi ý commit bằng AI.",
       "missingKey": "Chưa có API key cho dịch vụ này. Nhập key trong Cài đặt AI.",
       "missingModel": "Chưa chọn model. Chọn hoặc nhập tên model trong Cài đặt AI.",
       "missingBaseUrl": "Chưa nhập địa chỉ (base URL) của dịch vụ. Nhập trong Cài đặt AI.",
@@ -4017,14 +4029,16 @@
       "busy": "Đang có một việc cài đặt chạy. Đợi nó xong rồi thử lại.",
       "invalidInput": "Cài đặt chưa đúng: {{message}}",
       "git": "Không đọc được thay đổi từ git. Xem chi tiết bên dưới.",
-      "internal": "Có lỗi khi tạo gợi ý. Xem chi tiết bên dưới."
+      "internal": "Có lỗi khi tạo gợi ý. Xem chi tiết bên dưới.",
+      "cliMissing": "Chưa cài công cụ dòng lệnh. Mở Cài đặt AI và bấm Cài.",
+      "cliSignedOut": "Công cụ dòng lệnh chưa đăng nhập. Mở Cài đặt AI và bấm Đăng nhập."
     },
     "settings": {
       "title": "Gợi ý commit bằng AI",
-      "description": "Bấm ✨ cạnh ô tóm tắt commit: AI đọc các thay đổi đã stage và viết sẵn tiêu đề (và phần mô tả). Bạn luôn xem và sửa được trước khi commit.",
+      "description": "Bấm nút AI cạnh ô tóm tắt commit: AI đọc các thay đổi đã stage và viết sẵn tiêu đề (và phần mô tả). Bạn luôn xem và sửa được trước khi commit.",
       "enable": "Bật gợi ý commit bằng AI",
-      "enableHint": "Tắt thì nút ✨ không hiện và app không gửi gì đi đâu.",
-      "hint": "Đang tắt. Bật lên để có nút ✨ viết commit message giúp bạn.",
+      "enableHint": "Tắt thì nút AI không hiện và app không gửi gì đi đâu.",
+      "hint": "Đang tắt. Bật lên để có nút viết commit message giúp bạn.",
       "using": "Đang dùng: {{service}} · {{model}}",
       "open": "Cài đặt AI…"
     },
@@ -4036,19 +4050,19 @@
       },
       "openai": {
         "name": "OpenAI",
-        "hint": "Nhanh, chính xác. Cần API key (tính phí theo lượt dùng)."
+        "hint": "Nhanh và chính xác. Dùng API key, hoặc Codex CLI với gói ChatGPT."
       },
       "anthropic": {
         "name": "Anthropic (Claude)",
-        "hint": "Viết tự nhiên. Cần API key (tính phí theo lượt dùng)."
+        "hint": "Viết tự nhiên. Dùng API key, hoặc Claude Code với gói Claude."
       },
       "gemini": {
         "name": "Google Gemini",
-        "hint": "Có gói miễn phí giới hạn. Cần API key từ Google AI Studio."
+        "hint": "Dùng API key từ Google AI Studio, hoặc Gemini CLI với tài khoản Google."
       },
       "compatible": {
         "name": "Dịch vụ tương thích OpenAI",
-        "hint": "OpenRouter, Groq, LM Studio, vLLM… Nhập địa chỉ (base URL) của dịch vụ."
+        "hint": "Ollama, LM Studio, OpenRouter, Groq, vLLM. Tự tìm dịch vụ chạy trên máy."
       }
     },
     "key": {
@@ -4063,9 +4077,10 @@
       "save": "Lưu key",
       "delete": "Xóa key",
       "hint": "Key được cất trong kho mật khẩu của hệ điều hành, không hiện lại và không ghi vào log.",
-      "optionalHint": "Không bắt buộc với LM Studio / vLLM chạy trên máy bạn. Key được cất trong kho mật khẩu của hệ điều hành.",
+      "optionalHint": "Chỉ cần khi dịch vụ yêu cầu. Dịch vụ chạy trên máy như Ollama, LM Studio không cần key.",
       "deleteTitle": "Xóa API key?",
-      "deleteBody": "Key của {{service}} sẽ bị xóa khỏi máy. Muốn dùng lại thì phải dán key lần nữa."
+      "deleteBody": "Key của {{service}} sẽ bị xóa khỏi máy. Muốn dùng lại thì phải dán key lần nữa.",
+      "optional": "Không bắt buộc"
     },
     "baseUrl": {
       "label": "Địa chỉ dịch vụ (base URL)",
@@ -4088,7 +4103,8 @@
       "cancel": "Đang kiểm tra… bấm để hủy",
       "ok": "Kết nối được ({{n}} model có sẵn).",
       "okModel": "Kết nối được. Model \"{{model}}\" dùng được.",
-      "modelMissing": "Kết nối được, nhưng không thấy model \"{{model}}\" trong {{n}} model của dịch vụ. Kiểm tra lại tên model."
+      "modelMissing": "Kết nối được, nhưng không thấy model \"{{model}}\" trong {{n}} model của dịch vụ. Kiểm tra lại tên model.",
+      "okCli": "{{service}} đã trả lời. Sẵn sàng viết commit message."
     },
     "options": {
       "title": "Kiểu commit message",
@@ -4123,7 +4139,7 @@
       "notRunning": "Ollama đã cài nhưng chưa chạy.",
       "start": "Khởi động Ollama",
       "starting": "Đang khởi động…",
-      "startingHint": "Việc này thường mất 5–30 giây. Ollama sẽ chạy nền, kể cả khi đóng app.",
+      "startingHint": "Việc này thường mất 5 đến 30 giây. Ollama sẽ chạy nền, kể cả khi đóng app.",
       "running": "Ollama đang chạy (phiên bản {{version}}).",
       "chosenMissing": "Model đang chọn \"{{model}}\" chưa được tải về máy. Bấm \"Tải model\" bên dưới.",
       "suggested": "Model gợi ý (nhẹ, đủ dùng để viết commit message)",
@@ -4150,6 +4166,44 @@
       "advanced": "Nâng cao",
       "url": "Địa chỉ Ollama",
       "urlHint": "Mặc định http://127.0.0.1:11434. Chỉ đổi khi bạn chạy Ollama ở cổng hoặc máy khác."
+    },
+    "access": {
+      "title": "Cách kết nối",
+      "key": "API key",
+      "keyHint": "Trả tiền theo lượt dùng trên tài khoản API của nhà cung cấp.",
+      "cli": "{{cli}} (gói đăng ký của bạn)",
+      "cliHint": "Dùng công cụ dòng lệnh bạn đã đăng nhập. Không cần API key, không tốn phí API.",
+      "cliFound": "Máy đã cài {{cli}}. Bạn có thể dùng gói đăng ký thay cho API key.",
+      "useCli": "Dùng luôn"
+    },
+    "cli": {
+      "found": "Đã cài",
+      "foundVersion": "Đã cài ({{version}})",
+      "recheck": "Kiểm tra lại",
+      "checking": "Đang tìm công cụ...",
+      "missing": "Máy chưa cài {{cli}}.",
+      "install": "Cài {{cli}}",
+      "docs": "Hướng dẫn cài",
+      "npmMissing": "Cần Node.js (npm) để cài. Hãy cài Node.js trước, hoặc làm theo hướng dẫn cài.",
+      "loginHint": "Đăng nhập một lần trong cửa sổ terminal bằng tài khoản có gói đăng ký. Sau đó bấm Kiểm tra kết nối.",
+      "login": "Đăng nhập",
+      "loginOpened": "Đã mở cửa sổ terminal. Hoàn tất đăng nhập ở đó.",
+      "defaultModel": "Mặc định của công cụ",
+      "modelHint": "Để trống thì dùng model mặc định của công cụ. Model nhỏ viết commit message nhanh hơn."
+    },
+    "local": {
+      "title": "Tìm thấy trên máy này",
+      "rescan": "Quét lại",
+      "scanning": "Đang tìm Ollama và LM Studio...",
+      "none": "Không thấy Ollama hay LM Studio. Cài một trong hai, hoặc nhập địa chỉ dịch vụ khác bên dưới.",
+      "running": "Đang chạy",
+      "stopped": "Chưa chạy",
+      "models_one": "{{count}} model đã tải",
+      "models_other": "{{count}} model đã tải",
+      "use": "Dùng",
+      "inUse": "Đang dùng",
+      "start": "Bật server",
+      "noModels": "{{service}} chưa có model nào. Tải một model trong {{service}} rồi bấm Quét lại."
     }
   },
   "shortcuts": {

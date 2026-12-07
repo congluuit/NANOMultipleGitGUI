@@ -1,11 +1,11 @@
 //! OAuth device flow / PKCE, personal access tokens and token lifecycle (PLAN 4.2).
 //!
-//! - [`device`]: RFC 8628 Device Authorization Grant — GitHub.com / GitHub Enterprise and GitLab
+//! - [`device`]: RFC 8628 Device Authorization Grant, GitHub.com / GitHub Enterprise and GitLab
 //!   instances that enable it.
 //! - [`pkce`]: GitLab Authorization Code + PKCE (S256) with a loopback redirect
 //!   `http://127.0.0.1:<random port>/callback`.
 //! - [`token`]: the [`TokenSet`] returned by every flow and GitLab token refresh.
-//! - [`validate`]: PAT/OAuth token validation → user, scopes, expiry, token kind.
+//! - [`validate`]: PAT/OAuth token validation -> user, scopes, expiry, token kind.
 //! - [`scopes`]: default scopes, per-feature scope requirements and token health.
 //!
 //! OAuth apps are public clients: only a client id (a configuration input, never hardcoded
@@ -13,9 +13,9 @@
 //! `Debug`). HTTP goes through the shared client from [`nanomgg_providers::build_http_client`].
 //!
 //! # Driving a login from the app
-//! Device flow: `request_device_code` → show [`DevicePrompt`] (code + URL) → `poll_device_token`
-//! with a [`CancellationToken`] the UI can trigger → [`validate_token`] → store secrets in the
-//! keychain. PKCE: `LoopbackLogin::start` → open `authorize_url()` in the browser →
+//! Device flow: `request_device_code` -> show [`DevicePrompt`] (code + URL) -> `poll_device_token`
+//! with a [`CancellationToken`] the UI can trigger -> [`validate_token`] -> store secrets in the
+//! keychain. PKCE: `LoopbackLogin::start` -> open `authorize_url()` in the browser ->
 //! `finish(&http, &cancel)`.
 
 pub mod device;

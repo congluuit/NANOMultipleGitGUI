@@ -122,9 +122,15 @@ pub async fn worktree_index_text(
     .await
 }
 
+/// Stages `paths`. Returns the nested repositories (a subfolder with its own `.git` that is
+/// not a submodule) whose paths were left out.
 #[tauri::command]
 #[specta::specta]
-pub async fn stage_files(app: AppHandle, repo_id: i64, paths: Vec<String>) -> AppResult<()> {
+pub async fn stage_files(
+    app: AppHandle,
+    repo_id: i64,
+    paths: Vec<String>,
+) -> AppResult<Vec<String>> {
     with_repo(app, repo_id, move |git, root| {
         Ok(index::stage(git, root, &paths)?)
     })
@@ -140,10 +146,47 @@ pub async fn unstage_files(app: AppHandle, repo_id: i64, paths: Vec<String>) -> 
     .await
 }
 
+/// Stages everything except nested repositories, which are returned.
 #[tauri::command]
 #[specta::specta]
-pub async fn stage_all(app: AppHandle, repo_id: i64) -> AppResult<()> {
+pub async fn stage_all(app: AppHandle, repo_id: i64) -> AppResult<Vec<String>> {
     with_repo(app, repo_id, |git, root| Ok(index::stage_all(git, root)?)).await
+}
+
+/// Adds a nested repository folder to the outer repository's `.gitignore` (`/path/`), so it
+/// stops showing up as a change.
+#[tauri::command]
+#[specta::specta]
+pub async fn worktree_ignore_nested(app: AppHandle, repo_id: i64, path: String) -> AppResult<()> {
+    with_repo(app, repo_id, move |_git, root| {
+        let clean = path.trim().trim_matches('/');
+        if clean.is_empty()
+            || clean.contains("..")
+            || clean.contains(['\n', '\r', '\0'])
+            || std::path::Path::new(clean).is_absolute()
+        {
+            return Err(AppError::InvalidInput("invalid folder".into()));
+        }
+        let file = root.join(".gitignore");
+        let current = std::fs::read_to_string(&file).unwrap_or_default();
+        let line = format!("/{clean}/");
+        if current
+            .lines()
+            .any(|l| l.trim() == line || l.trim() == format!("{clean}/"))
+        {
+            return Ok(());
+        }
+        let mut next = current;
+        if !next.is_empty() && !next.ends_with('\n') {
+            next.push('\n');
+        }
+        next.push_str(&line);
+        next.push('\n');
+        std::fs::write(&file, next).map_err(|e| AppError::Internal(e.to_string()))?;
+        tracing::info!(repo = repo_id, "nested repository added to .gitignore");
+        Ok(())
+    })
+    .await
 }
 
 #[tauri::command]

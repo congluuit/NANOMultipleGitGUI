@@ -46,6 +46,11 @@ pub struct StatusEntry {
     /// Two-letter porcelain code of a conflict (`UU`, `AA`, `DU`...).
     pub conflict: Option<String>,
     pub submodule: bool,
+    /// A separate Git repository inside this one that is not a declared submodule (its own
+    /// `.git` in a subfolder). Git cannot stage files inside it from here.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    #[cfg_attr(feature = "specta", specta(optional))]
+    pub nested_repo: bool,
     /// Size of the file in the working tree, if it exists there.
     pub size: Option<u64>,
 }
@@ -81,8 +86,33 @@ fn entry(path: &str, old_path: Option<&str>, kind: ChangeKind, submodule: bool) 
         kind,
         conflict: None,
         submodule,
+        nested_repo: false,
         size: None,
     }
+}
+
+/// Paths of the submodules declared in `.gitmodules` (empty when there is none).
+pub fn declared_submodules(git: &GitRunner, root: &Path) -> Vec<String> {
+    if !root.join(".gitmodules").is_file() {
+        return Vec::new();
+    }
+    git.run_text(
+        root,
+        &AccountContext::default(),
+        [
+            "config",
+            "-f",
+            ".gitmodules",
+            "--get-regexp",
+            r"^submodule\..*\.path$",
+        ],
+    )
+    .map(|out| {
+        out.lines()
+            .filter_map(|l| l.split_once(' ').map(|(_, p)| p.trim().to_owned()))
+            .collect()
+    })
+    .unwrap_or_default()
 }
 
 /// Parses `git status --porcelain=v2 -z --branch` output. Sizes are left unset.
@@ -151,9 +181,18 @@ pub fn parse_status(raw: &str) -> WorkingTreeStatus {
                 e.conflict = Some(f[0].to_owned());
                 st.conflicted.push(e);
             }
-            "?" => st
-                .unstaged
-                .push(entry(rest, None, ChangeKind::Untracked, false)),
+            // With `--untracked-files=all` a folder only shows up (`inner/`) when it holds a
+            // repository of its own.
+            "?" => {
+                let mut e = entry(
+                    rest.trim_end_matches('/'),
+                    None,
+                    ChangeKind::Untracked,
+                    false,
+                );
+                e.nested_repo = rest.ends_with('/');
+                st.unstaged.push(e);
+            }
             _ => {}
         }
     }
@@ -180,6 +219,20 @@ pub fn read_status(git: &GitRunner, root: &Path) -> Result<WorkingTreeStatus, Gi
         ],
     )?;
     let mut st = parse_status(&String::from_utf8_lossy(&out.stdout));
+    // A gitlink that `.gitmodules` does not declare is an embedded repository added by mistake.
+    if st
+        .staged
+        .iter()
+        .chain(&st.unstaged)
+        .any(|e| e.submodule && !e.nested_repo)
+    {
+        let declared = declared_submodules(git, root);
+        for e in st.staged.iter_mut().chain(st.unstaged.iter_mut()) {
+            if e.submodule && !declared.iter().any(|d| d == &e.path) {
+                e.nested_repo = true;
+            }
+        }
+    }
     for e in st
         .staged
         .iter_mut()

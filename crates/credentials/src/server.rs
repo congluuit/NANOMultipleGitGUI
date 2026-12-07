@@ -51,7 +51,7 @@ pub trait CredentialSource: Send + Sync + 'static {
 #[derive(Default)]
 pub struct InMemorySource {
     accounts: RwLock<HashMap<String, AccountCredential>>,
-    /// (account id, key path as given to `ssh -i`) → passphrase.
+    /// (account id, key path as given to `ssh -i`) -> passphrase.
     passphrases: RwLock<HashMap<(String, String), Zeroizing<String>>>,
 }
 
@@ -138,8 +138,8 @@ pub fn answer(
 }
 
 /// Extracts the key path from OpenSSH's passphrase prompt
-/// (`Enter passphrase for key '<path>': `). Every other prompt — host key confirmation,
-/// passwords, FIDO PINs, git's `Username for …` — yields `None` and is refused.
+/// (`Enter passphrase for key '<path>': `). Every other prompt, host key confirmation,
+/// passwords, FIDO PINs, git's `Username for …`: yields `None` and is refused.
 pub fn passphrase_prompt_key(prompt: &str) -> Option<&str> {
     let rest = prompt.trim().strip_prefix("Enter passphrase for key '")?;
     let path = rest

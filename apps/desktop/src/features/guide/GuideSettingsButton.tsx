@@ -1,4 +1,4 @@
-/** Phase 6.7: Settings → "Hướng dẫn đầy đủ" (right under "Hướng dẫn ban đầu"). */
+/** Phase 6.7: Settings -> "Hướng dẫn đầy đủ" (right under "Hướng dẫn ban đầu"). */
 import { BookOpen } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";

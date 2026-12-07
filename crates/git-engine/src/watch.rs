@@ -135,7 +135,7 @@ impl RepoWatcher {
         let mut watcher = notify::recommended_watcher(move |res: notify::Result<Event>| {
             let Ok(event) = res else { return };
             // inotify (Linux) also reports files being opened or read: every git command the
-            // app runs — including `check-ignore` below — would otherwise trigger a refresh.
+            // app runs, including `check-ignore` below, would otherwise trigger a refresh.
             if let EventKind::Access(kind) = event.kind
                 && kind != AccessKind::Close(AccessMode::Write)
             {

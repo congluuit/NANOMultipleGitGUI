@@ -1,6 +1,6 @@
 /**
  * Fork flows (PLAN §4.7, Phase 4.3). Each step reports its phase so the dialogs can show
- * "forking → waiting until ready → cloning / fetching".
+ * "forking -> waiting until ready -> cloning / fetching".
  */
 import i18n from "i18next";
 import { cancelClone, runClone, type CloneRun } from "@/features/clone/actions";
@@ -68,8 +68,8 @@ export async function forkAndWait(
 export type ForkCloneRun = CloneRun | Exclude<ForkStep, { status: "done" | "cancelled" }>;
 
 /**
- * Fork & clone: fork (or reuse) → wait → clone the fork as the fork account (`request.url`
- * is replaced by the fork's URL in the same transport) → `upstream` = the source → fetch it in
+ * Fork & clone: fork (or reuse) -> wait -> clone the fork as the fork account (`request.url`
+ * is replaced by the fork's URL in the same transport) -> `upstream` = the source -> fetch it in
  * the background.
  */
 export async function forkThenClone(
@@ -144,8 +144,8 @@ export type AttachStep =
   | Exclude<ForkStep, { status: "done" }>;
 
 /**
- * Fork the open repository: fork (or reuse) → wait → add the fork as a remote (or swap it
- * with `origin`) bound to the fork account → fetch it.
+ * Fork the open repository: fork (or reuse) -> wait -> add the fork as a remote (or swap it
+ * with `origin`) bound to the fork account -> fetch it.
  */
 export async function forkOpenRepo(
   args: {

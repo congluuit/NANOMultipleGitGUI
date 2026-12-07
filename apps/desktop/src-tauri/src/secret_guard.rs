@@ -128,7 +128,7 @@ pub(crate) fn check(st: &AppState, root: &Path) -> AppResult<SecretGuardCheck> {
     })
 }
 
-// ----- commands ------------------------------------------------------------------------------
+// commands
 
 /// Scans the staged changes of `repo_id` for secrets (nothing when the guard is off).
 #[tauri::command]

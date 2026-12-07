@@ -15,7 +15,7 @@ export function validRepoName(name: string): boolean {
   );
 }
 
-/** Repository name suggested from a folder path: `D:\Code\Dự án mới` → `Du-an-moi`. */
+/** Repository name suggested from a folder path: `D:\Code\Dự án mới` -> `Du-an-moi`. */
 export function suggestRepoName(path: string): string {
   const folder =
     path
@@ -72,7 +72,7 @@ export interface FirstStepsState {
 }
 
 /**
- * Checklist of a new project: make the first commit → publish it (a remote exists) → the
+ * Checklist of a new project: make the first commit -> publish it (a remote exists) -> the
  * current branch is pushed (has an upstream).
  */
 export function firstSteps(refs: RepoRefs): FirstStepsState {

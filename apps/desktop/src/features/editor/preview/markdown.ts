@@ -321,7 +321,6 @@ export function parseMarkdown(text: string): Block[] {
   return new BlockParser().parse(text.replace(/\r\n?/g, "\n").split("\n"));
 }
 
-// ---------------------------------------------------------------------------------------------
 // Inline elements.
 
 const PUNCT = /[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]/;

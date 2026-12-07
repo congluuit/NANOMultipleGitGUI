@@ -89,9 +89,9 @@ pub struct RowLayout {
     /// Lane of this row's commit node.
     pub lane: u16,
     pub color: u8,
-    /// Top edge (`from` lane) → row center (`to` lane).
+    /// Top edge (`from` lane) -> row center (`to` lane).
     pub top: Vec<Segment>,
-    /// Row center (`from` lane) → bottom edge (`to` lane).
+    /// Row center (`from` lane) -> bottom edge (`to` lane).
     pub bottom: Vec<Segment>,
 }
 

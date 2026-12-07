@@ -44,6 +44,8 @@ impl Default for Endpoints {
 /// One resolved service: where, which model, with which key.
 pub struct Target {
     pub provider: AiProvider,
+    /// Answer through the service's command-line tool instead of its HTTP API.
+    pub cli: bool,
     pub base_url: String,
     pub model: String,
     pub key: Option<Zeroizing<String>>,
@@ -59,6 +61,16 @@ impl Target {
         need_model: bool,
     ) -> Result<Self, AiError> {
         let provider = cfg.provider;
+        if cfg.uses_cli() {
+            return Ok(Self {
+                provider,
+                cli: true,
+                base_url: String::new(),
+                model: cfg.model().trim().to_owned(),
+                key: None,
+                timeout: super::cli::RUN_TIMEOUT,
+            });
+        }
         let base_url = match provider {
             AiProvider::Ollama => cfg.ollama_url.clone(),
             AiProvider::Openai => endpoints.openai.clone(),
@@ -101,6 +113,7 @@ impl Target {
         };
         Ok(Self {
             provider,
+            cli: false,
             base_url,
             model,
             key,
@@ -381,7 +394,7 @@ pub fn messages_request(
                 "model": target.model,
                 "stream": false,
                 "messages": chat(true),
-                // The default context (2–4k tokens) would cut the diff.
+                // The default context (2 to 4k tokens) would cut the diff.
                 "options": { "temperature": 0.2, "num_ctx": 8192 },
             });
             if json {
@@ -439,6 +452,16 @@ pub async fn complete(
     prompt: &Prompt,
     cancel: &CancellationToken,
 ) -> Result<String, AiError> {
+    if target.cli {
+        return super::cli::ask(
+            target.provider,
+            &target.model,
+            &prompt.system,
+            &prompt.user,
+            cancel,
+        )
+        .await;
+    }
     let (url, body) = completion_request(target, prompt);
     send_completion(http, target, &url, &body, cancel).await
 }
@@ -452,8 +475,42 @@ pub async fn converse(
     max_tokens: u32,
     cancel: &CancellationToken,
 ) -> Result<String, AiError> {
+    if target.cli {
+        let user = cli_transcript(turns);
+        return super::cli::ask(target.provider, &target.model, system, &user, cancel).await;
+    }
     let (url, body) = messages_request(target, system, turns, false, max_tokens);
     send_completion(http, target, &url, &body, cancel).await
+}
+
+/// A conversation as one text for a command-line tool: earlier turns labelled, the last one as
+/// is.
+fn cli_transcript(turns: &[(Speaker, &str)]) -> String {
+    match turns {
+        [] => String::new(),
+        [(_, only)] => (*only).to_owned(),
+        [earlier @ .., (_, last)] => {
+            let mut out = String::from(
+                "Conversation so far:
+
+",
+            );
+            for (who, text) in earlier {
+                let label = if *who == Speaker::User {
+                    "User"
+                } else {
+                    "Assistant"
+                };
+                out.push_str(&format!(
+                    "{label}: {text}
+
+"
+                ));
+            }
+            out.push_str(&format!("User: {last}"));
+            out
+        }
+    }
 }
 
 async fn send_completion(

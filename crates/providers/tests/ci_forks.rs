@@ -327,7 +327,7 @@ async fn gitlab_no_pipeline_is_none() {
     assert_eq!(ci.state, CiState::None);
 }
 
-// ----- forks ---------------------------------------------------------------------------------
+// forks
 
 #[tokio::test]
 async fn github_namespaces_include_user_and_paged_orgs() {

@@ -94,7 +94,7 @@ describe("useRepoAccount", () => {
     expect(repoAccountSummary(1)).toEqual(active);
     expect(repoAccountSummary(3)).toBeNull();
 
-    // The active tab's folder is missing → no account.
+    // The active tab's folder is missing -> no account.
     act(() => useWorkspace.setState({ activeId: 2 }));
     expect(renderHook(() => useActiveAccount(), { wrapper }).result.current).toBeNull();
   });

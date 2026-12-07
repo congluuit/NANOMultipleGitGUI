@@ -1,4 +1,4 @@
-//! Pull requests (GitHub) / merge requests (GitLab) — Phase 4.1, PLAN §5.8.
+//! Pull requests (GitHub) / merge requests (GitLab): Phase 4.1, PLAN §5.8.
 //!
 //! API commands take the account and the project (`fullName`) explicitly, so a pull request can
 //! be opened from anywhere (sidebar of a repo, "My work" across accounts). The frontend gets
@@ -73,7 +73,6 @@ fn internal(e: impl std::fmt::Display) -> PullCommandError {
     AppError::Internal(e.to_string()).into()
 }
 
-// ---------------------------------------------------------------------------------------------
 // Provider API.
 
 #[tauri::command]
@@ -252,7 +251,6 @@ pub async fn pull_set_open(
         .map_err(provider_err(&account_id))
 }
 
-// ---------------------------------------------------------------------------------------------
 // Local git: remotes of the project, create context, checkout, local diff.
 
 /// Runner for write commands: English messages (so failures can be classified) and no editor.
@@ -385,7 +383,7 @@ fn push_state(git: &GitRunner, repo: &Path, branch: &str) -> PullPushState {
     }
 }
 
-/// "feature/add-login_page" → "Add login page".
+/// "feature/add-login_page" -> "Add login page".
 fn humanize_branch(branch: &str) -> String {
     let last = branch.rsplit('/').next().unwrap_or(branch);
     let words: Vec<&str> = last

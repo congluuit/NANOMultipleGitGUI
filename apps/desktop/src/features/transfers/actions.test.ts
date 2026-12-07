@@ -110,7 +110,7 @@ describe("LFS queue actions", () => {
       accountId: "acc-personal",
       identityId: null,
     });
-    // Cancelled → the override is pending again for the next push.
+    // Cancelled -> the override is pending again for the next push.
     expect(peekOneShot(1, "push")).toEqual(shot);
 
     // Retry re-runs as the same account and consumes it on success.

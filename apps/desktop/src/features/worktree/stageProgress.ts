@@ -11,6 +11,7 @@ import { commands, errorMessage, type StatusEntry } from "@/ipc";
 import { setQuiet } from "@/stores/quietRepos";
 import { useUi } from "@/stores/ui";
 import { invalidateWorktree } from "./queries";
+import { showNestedNotice } from "./nested";
 
 /** Below these, one plain `git add` is fast enough. */
 export const PROGRESS_MIN_FILES = 150;
@@ -72,7 +73,7 @@ export function planChunks<T extends Pick<StatusEntry, "size">>(
 export interface StageProgress {
   files: number;
   doneFiles: number;
-  /** 0–100, weighted by size. */
+  /** 0 to 100, weighted by size. */
   percent: number;
   /** Biggest file of the chunk being staged (what takes the time). */
   current: string | null;
@@ -150,10 +151,11 @@ export async function stageWithProgress(
         return false;
       }
       report(biggest(chunk));
-      await commands.stageFiles(
+      const skipped = await commands.stageFiles(
         repoId,
         chunk.map((e) => e.path),
       );
+      if (skipped.length > 0) showNestedNotice(repoId, skipped);
       doneFiles += chunk.length;
       for (const e of chunk) doneWeight += weightOf(e);
     }

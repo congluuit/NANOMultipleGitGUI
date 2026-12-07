@@ -1,4 +1,4 @@
-/** Phase 6.7: Hướng dẫn đầy đủ — tiếng Việt. Giữ cùng cấu trúc với `en.ts`. `**x**` = in đậm. */
+/** Phase 6.7: Hướng dẫn đầy đủ, tiếng Việt. Giữ cùng cấu trúc với `en.ts`. `**x**` = in đậm. */
 import type { GuideTopic } from "./types";
 
 export const guideVi: GuideTopic[] = [
@@ -27,7 +27,7 @@ export const guideVi: GuideTopic[] = [
           },
           {
             kind: "tip",
-            text: "Lần đầu mở app, trình **Hướng dẫn ban đầu** ngắn sẽ kiểm tra Git đã cài chưa và giúp bạn thêm tài khoản. Chạy lại được ở **Cài đặt → Hướng dẫn ban đầu**.",
+            text: "Lần đầu mở app, trình **Hướng dẫn ban đầu** ngắn sẽ kiểm tra Git đã cài chưa và giúp bạn thêm tài khoản. Chạy lại được ở **Cài đặt > Hướng dẫn ban đầu**.",
           },
         ],
       },
@@ -103,7 +103,7 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Bấm **+** → **Tạo repo mới…**, chọn (hoặc tạo) một thư mục trống.",
+              "Bấm **+** > **Tạo repo mới…**, chọn (hoặc tạo) một thư mục trống.",
               "Giữ tên nhánh đầu tiên (thường là main) rồi bấm tạo.",
               "Dải **Project mới** dưới thanh công cụ dẫn bạn đi tiếp: chọn file ở khung Thay đổi, nhập mô tả rồi bấm **Commit**.",
               "Bấm **Publish** (nút Push đổi thành Publish khi repo chưa có remote): chọn tài khoản, nơi tạo (tài khoản hoặc tổ chức / nhóm), tên repo, Riêng tư / Công khai rồi bấm **Tạo repo và push**. App tự tạo repo trống trên GitHub / GitLab, thêm remote origin gắn với tài khoản đó và push nhánh của bạn.",
@@ -124,7 +124,7 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Bấm **+** → **Clone repository…**.",
+              "Bấm **+** > **Clone repository…**.",
               "Tìm trong danh sách (gồm repo của mọi tài khoản đã đăng nhập) hoặc dán URL vào ô **Hoặc dán URL**. App tự đoán tài khoản phù hợp; đổi ở mục **Tài khoản** nếu cần.",
               "Chọn **Thư mục**. Trong **Tùy chọn** có thể tải luôn submodule, chỉ lấy bản nông (shallow) hoặc chọn file LFS nào cần tải.",
               "Bấm **Clone**. Tiến độ hiện ngay trong hộp thoại; hủy lúc nào cũng được (thư mục tải dở sẽ được xóa).",
@@ -142,7 +142,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Khi mở nhiều hơn một repo, nút **Tất cả repo** trên thanh công cụ (hoặc bảng lệnh → **Tất cả repo…**) liệt kê mọi repo đang mở cùng nhánh, số commit cần pull hoặc push, thay đổi chưa commit và stash. Bấm vào một dòng để chuyển tới repo đó.",
+            text: "Khi mở nhiều hơn một repo, nút **Tất cả repo** trên thanh công cụ (hoặc bảng lệnh > **Tất cả repo…**) liệt kê mọi repo đang mở cùng nhánh, số commit cần pull hoặc push, thay đổi chưa commit và stash. Bấm vào một dòng để chuyển tới repo đó.",
           },
           {
             kind: "list",
@@ -167,7 +167,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Với repo rất lớn, bạn có thể chỉ giữ những thư mục mình làm việc: bảng lệnh → **Sparse checkout (chỉ giữ một số thư mục)…**, tích các thư mục rồi bấm **Giữ**. Các thư mục khác rời khỏi ổ đĩa nhưng vẫn còn trong repo, bấm **Tắt** để lấy lại mọi file.",
+            text: "Với repo rất lớn, bạn có thể chỉ giữ những thư mục mình làm việc: bảng lệnh > **Sparse checkout (chỉ giữ một số thư mục)…**, tích các thư mục rồi bấm **Giữ**. Các thư mục khác rời khỏi ổ đĩa nhưng vẫn còn trong repo, bấm **Tắt** để lấy lại mọi file.",
           },
         ],
       },
@@ -205,7 +205,7 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Mở **Cài đặt** (bánh răng trên thanh công cụ) → **Quản lý tài khoản…** → tab **Tài khoản** → **Thêm tài khoản**.",
+              "Mở **Cài đặt** (bánh răng trên thanh công cụ) > **Quản lý tài khoản…** > tab **Tài khoản** > **Thêm tài khoản**.",
               "Chọn tài khoản nằm ở đâu: GitHub.com, GitHub Enterprise, GitLab.com hoặc GitLab tự host. Gitea / Forgejo, Bitbucket và Azure DevOps đăng nhập bằng access token; với Bitbucket và Azure DevOps, app dùng tài khoản cho push, pull và clone, chưa hiển thị pull request hay issue.",
               "Chọn cách đăng nhập: gõ mã thiết bị ngắn trên trang web, đăng nhập qua trình duyệt, hoặc dán token cá nhân (PAT).",
             ],
@@ -232,7 +232,7 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "list",
             items: [
-              "**Quy tắc** (trình quản lý tài khoản → tab **Quy tắc**) tự chọn tài khoản, ví dụ “mọi repo ở github.com/cong-ty-toi dùng tài khoản Công ty”. Quy tắc được xét từ trên xuống.",
+              "**Quy tắc** (trình quản lý tài khoản > tab **Quy tắc**) tự chọn tài khoản, ví dụ “mọi repo ở github.com/cong-ty-toi dùng tài khoản Công ty”. Quy tắc được xét từ trên xuống.",
               "Mỗi tài khoản có thể có nhiều **danh tính commit** (tên + email ghi vào commit). Ví dụ email công ty và email cá nhân.",
               "Một repo có thể dùng tài khoản khác nhau cho từng remote (xem mục **Theo từng remote** trong nút tài khoản).",
             ],
@@ -269,7 +269,7 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Trình quản lý tài khoản → tab **Tài khoản** → **SSH key…** ở tài khoản cần dùng.",
+              "Trình quản lý tài khoản > tab **Tài khoản** > **SSH key…** ở tài khoản cần dùng.",
               "**Tạo khóa mới** (hoặc nhập từ file), rồi **Tải lên provider** và **Kiểm tra kết nối**.",
             ],
           },
@@ -295,7 +295,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Chuyển sang máy khác? Trình quản lý tài khoản → tab **Tài khoản** → **Xuất cấu hình…** lưu tài khoản, danh tính và quy tắc vào một file được khóa bằng mật khẩu bạn tự đặt. Ở máy mới dùng **Nhập cấu hình…** với đúng mật khẩu đó. Xem thêm mục “Sao lưu & chuyển máy”.",
+            text: "Chuyển sang máy khác? Trình quản lý tài khoản > tab **Tài khoản** > **Xuất cấu hình…** lưu tài khoản, danh tính và quy tắc vào một file được khóa bằng mật khẩu bạn tự đặt. Ở máy mới dùng **Nhập cấu hình…** với đúng mật khẩu đó. Xem thêm mục “Sao lưu & chuyển máy”.",
           },
         ],
       },
@@ -323,7 +323,7 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "list",
             items: [
-              "Panel phải → **Chưa stage**: bấm **Stage** ở từng file (hoặc **Stage tất cả**).",
+              "Panel phải > **Chưa stage**: bấm **Stage** ở từng file (hoặc **Stage tất cả**).",
               "Lỡ stage nhầm? Ở mục **Đã stage** bấm **Bỏ stage** (hoặc **Bỏ stage tất cả**).",
               "Bấm vào tên file để mở diff (thay đổi từng dòng). Trong diff có thể chỉ stage một khối (hunk) hoặc vài dòng: bấm chọn dòng, rồi **Stage N dòng**.",
               "**Hoàn tác** ở file chưa stage sẽ bỏ đi phần bạn đã sửa trong file đó (có hỏi lại; không lấy lại được).",
@@ -434,13 +434,13 @@ export const guideVi: GuideTopic[] = [
       },
       {
         id: "ai",
-        title: "Gợi ý commit message bằng AI ✨",
+        title: "Gợi ý commit message bằng AI",
         blocks: [
           {
             kind: "steps",
             items: [
-              "Bật một lần: **Cài đặt → Gợi ý commit bằng AI → Cài đặt AI…**, bật **Bật gợi ý commit bằng AI** rồi chọn nguồn AI (máy tính của bạn với Ollama, miễn phí, code không rời máy, hoặc dịch vụ như OpenAI dùng API key của bạn).",
-              "Stage các file, rồi bấm **✨** cạnh ô tóm tắt. Gợi ý được điền vào ô message. Đọc và sửa lại trước khi commit.",
+              "Bật một lần: **Cài đặt > Gợi ý commit bằng AI > Cài đặt AI…**, bật **Bật gợi ý commit bằng AI** rồi chọn nguồn AI (máy tính của bạn với Ollama, miễn phí, code không rời máy, hoặc dịch vụ như OpenAI dùng API key của bạn).",
+              "Stage các file, rồi bấm nút **AI** (biểu tượng cây bút) cạnh ô tóm tắt. Gợi ý được điền vào ô message. Đọc và sửa lại trước khi commit.",
             ],
           },
           {
@@ -455,7 +455,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Khi đã bật AI, nút kính lúp cạnh ô tóm tắt (hoặc bảng lệnh → **AI xem lại thay đổi của tôi…**) nhờ AI tìm lỗi trong phần bạn sắp commit: bug, code debug còn sót, mật khẩu, file commit nhầm.",
+            text: "Khi đã bật AI, nút kính lúp cạnh ô tóm tắt (hoặc bảng lệnh > **AI xem lại thay đổi của tôi…**) nhờ AI tìm lỗi trong phần bạn sắp commit: bug, code debug còn sót, mật khẩu, file commit nhầm.",
           },
           {
             kind: "warn",
@@ -470,9 +470,9 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "list",
             items: [
-              "Chuột phải vào commit → **Lưu thành patch…** để ghi commit ra một file gửi cho người khác.",
-              "Bảng lệnh → **Lưu thay đổi chưa commit thành patch…** làm tương tự cho phần bạn chưa commit.",
-              "Bảng lệnh → **Áp file patch…** cho xem nội dung file trước, rồi áp thành thay đổi (bạn tự commit) hoặc thành các commit gốc.",
+              "Chuột phải vào commit > **Lưu thành patch…** để ghi commit ra một file gửi cho người khác.",
+              "Bảng lệnh > **Lưu thay đổi chưa commit thành patch…** làm tương tự cho phần bạn chưa commit.",
+              "Bảng lệnh > **Áp file patch…** cho xem nội dung file trước, rồi áp thành thay đổi (bạn tự commit) hoặc thành các commit gốc.",
             ],
           },
         ],
@@ -507,7 +507,7 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Bấm **Branch** trên thanh công cụ (hoặc chuột phải một commit → **Tạo nhánh tại đây…**).",
+              "Bấm **Branch** trên thanh công cụ (hoặc chuột phải một commit > **Tạo nhánh tại đây…**).",
               "Gõ tên không có dấu cách, ví dụ feature/dang-nhap, giữ dấu tích **Checkout nhánh mới sau khi tạo** rồi bấm **Tạo**.",
             ],
           },
@@ -533,7 +533,7 @@ export const guideVi: GuideTopic[] = [
             items: [
               "**Cất tạm thay đổi rồi chuyển** (khuyến nghị): thay đổi được cất an toàn (vào một stash tên “nanomgg-autostash: <nhánh>”), rồi mới chuyển nhánh; khi bạn quay lại nhánh cũ, chúng được **tự trả lại**.",
               "**Mang thay đổi sang nhánh mới**: thay đổi đi theo bạn sang nhánh kia. Nếu Git từ chối vì sẽ ghi đè file ở nhánh đó, app báo và gợi ý chọn cách thứ nhất.",
-              "Đánh dấu **Ghi nhớ lựa chọn** để không phải hỏi lại. Đổi lại sau ở **Cài đặt → Chuyển nhánh** (Luôn hỏi / Luôn cất tạm / Luôn mang theo, và bật / tắt tự khôi phục).",
+              "Đánh dấu **Ghi nhớ lựa chọn** để không phải hỏi lại. Đổi lại sau ở **Cài đặt > Chuyển nhánh** (Luôn hỏi / Luôn cất tạm / Luôn mang theo, và bật / tắt tự khôi phục).",
             ],
           },
           {
@@ -563,11 +563,11 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "list",
             items: [
-              "Chuột phải một nhánh → **Merge vào <nhánh hiện tại>…**, chọn cách merge, rồi bấm **Merge**.",
+              "Chuột phải một nhánh > **Merge vào <nhánh hiện tại>…**, chọn cách merge, rồi bấm **Merge**.",
               "**Dự báo xung đột**: trong lúc bạn chọn cách merge, hộp thoại tự kiểm tra ngầm xem merge có bị xung đột không và liệt kê các file sẽ xung đột. Thư mục làm việc không bị thay đổi gì. Hộp thoại rebase cũng hiện kết quả này nhưng chỉ là ước tính, vì rebase áp dụng lại từng commit một. Muốn kiểm tra mà không mở hộp thoại, chuột phải một nhánh và chọn **Kiểm tra xung đột với <nhánh hiện tại>**. Cần Git 2.38 trở lên.",
-              "Chuột phải → **Rebase <nhánh hiện tại> lên <nhánh>**. App tạo bản sao lưu trước, nên luôn hoàn tác được.",
+              "Chuột phải > **Rebase <nhánh hiện tại> lên <nhánh>**. App tạo bản sao lưu trước, nên luôn hoàn tác được.",
               "**Kéo-thả**: kéo một nhánh ở panel trái (hoặc nhãn nhánh trên graph) thả lên nhánh khác, rồi chọn Fast-forward, Merge hoặc Rebase.",
-              "**Interactive rebase** (chuột phải commit → **Interactive rebase từ đây…**): kéo để đổi thứ tự commit (hoặc Alt+↑ / Alt+↓), chọn pick / reword / squash / fixup / drop / edit cho từng commit.",
+              "**Interactive rebase** (chuột phải commit > **Interactive rebase từ đây…**): kéo để đổi thứ tự commit (hoặc Alt+↑ / Alt+↓), chọn pick / reword / squash / fixup / drop / edit cho từng commit.",
             ],
           },
           {
@@ -582,7 +582,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Chuột phải nhánh → **Đổi tên…** hoặc **Xóa…**. Không xóa được nhánh đang đứng. Chuyển sang nhánh khác trước. Xóa nhánh có commit chưa gộp vào đâu sẽ được hỏi lại (**Vẫn xóa**). Menu nhánh cũng có mục xóa bản trên server, hoặc xóa cả hai.",
+            text: "Chuột phải nhánh > **Đổi tên…** hoặc **Xóa…**. Không xóa được nhánh đang đứng. Chuyển sang nhánh khác trước. Xóa nhánh có commit chưa gộp vào đâu sẽ được hỏi lại (**Vẫn xóa**). Menu nhánh cũng có mục xóa bản trên server, hoặc xóa cả hai.",
           },
         ],
       },
@@ -669,7 +669,7 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Bấm vào một file ở mục **Xung đột** → **Giải quyết xung đột**.",
+              "Bấm vào một file ở mục **Xung đột** > **Giải quyết xung đột**.",
               "Phía trên là “của tôi” và “của họ” đặt cạnh nhau (chỉ đọc); phía dưới là **Kết quả** sẽ được lưu. Ở từng khối bấm **Lấy** của tôi, **Lấy** của họ hoặc **Lấy cả hai**, hoặc gõ thẳng vào kết quả. ‹ › để nhảy giữa các khối.",
               "Bấm **Lưu & đánh dấu đã giải quyết**. File xung đột tiếp theo tự mở ra.",
               "Khi hết xung đột, bấm **Tiếp tục** ở thanh vàng (hoặc **Hủy** để quay về như trước khi bắt đầu).",
@@ -718,7 +718,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Nhấn Ctrl+F (hoặc bấm ô tìm phía trên graph) rồi gõ chữ trong message, tên tác giả hoặc SHA. Enter / Shift+Enter nhảy tới kết quả sau / trước. Bảng lệnh → **Đi tới commit theo SHA…** để nhảy thẳng.",
+            text: "Nhấn Ctrl+F (hoặc bấm ô tìm phía trên graph) rồi gõ chữ trong message, tên tác giả hoặc SHA. Enter / Shift+Enter nhảy tới kết quả sau / trước. Bảng lệnh > **Đi tới commit theo SHA…** để nhảy thẳng.",
           },
         ],
       },
@@ -729,8 +729,8 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "list",
             items: [
-              "Chuột phải một file (ở **Thay đổi** hoặc **Chi tiết commit**) → **Lịch sử file**: mọi commit đã sửa file đó.",
-              "→ **Blame (ai sửa dòng nào)**: từng dòng kèm commit và người sửa nó lần cuối; bấm vào dòng để xem commit đó trên graph.",
+              "Chuột phải một file (ở **Thay đổi** hoặc **Chi tiết commit**) > **Lịch sử file**: mọi commit đã sửa file đó.",
+              " >  **Blame (ai sửa dòng nào)**: từng dòng kèm commit và người sửa nó lần cuối; bấm vào dòng để xem commit đó trên graph.",
               "Trong lịch sử file, **Xem file tại commit này** cho thấy toàn bộ file như lúc đó.",
             ],
           },
@@ -742,7 +742,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Lỡ xóa nhánh hoặc reset quá tay? Bảng lệnh → **Tìm lại commit đã mất (reflog)…** liệt kê mọi nơi HEAD từng đi qua. Tìm commit đó rồi bấm **Tạo nhánh** để tạo nhánh tại đó, công việc của bạn quay lại.",
+            text: "Lỡ xóa nhánh hoặc reset quá tay? Bảng lệnh > **Tìm lại commit đã mất (reflog)…** liệt kê mọi nơi HEAD từng đi qua. Tìm commit đó rồi bấm **Tạo nhánh** để tạo nhánh tại đó, công việc của bạn quay lại.",
           },
         ],
       },
@@ -753,7 +753,7 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Chuột phải vào một commit cũ còn chạy tốt → **Tìm commit gây lỗi → Ở đây vẫn chạy tốt**.",
+              "Chuột phải vào một commit cũ còn chạy tốt > **Tìm commit gây lỗi > Ở đây vẫn chạy tốt**.",
               "App checkout một commit ở giữa. Chạy thử project rồi bấm **Chạy tốt** hoặc **Bị lỗi** trên thanh màu xanh (**Không thử được** khi commit đó không build được).",
               "Sau vài lượt, thanh này cho biết commit đầu tiên gây lỗi. Bấm **Kết thúc** để quay về vị trí ban đầu.",
             ],
@@ -766,7 +766,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Bảng lệnh → **Thống kê repo…** cho biết số commit và tác giả, số commit mỗi tuần trong một năm gần đây, tác giả hoạt động nhiều nhất và các file thay đổi nhiều nhất.",
+            text: "Bảng lệnh > **Thống kê repo…** cho biết số commit và tác giả, số commit mỗi tuần trong một năm gần đây, tác giả hoạt động nhiều nhất và các file thay đổi nhiều nhất.",
           },
         ],
       },
@@ -791,7 +791,7 @@ export const guideVi: GuideTopic[] = [
             items: [
               "Nút **Stash** trên thanh công cụ: cất thay đổi (có thể kèm ghi chú và gồm cả file mới).",
               "Nút **Pop** trên thanh công cụ: lấy lại stash mới nhất và xóa nó khỏi danh sách.",
-              "Panel trái → **Stashes**: nhấp đúp để xem file trong stash; chuột phải để **Áp dụng** (vẫn giữ trong danh sách), **Pop** hoặc **Xóa stash**.",
+              "Panel trái > **Stashes**: nhấp đúp để xem file trong stash; chuột phải để **Áp dụng** (vẫn giữ trong danh sách), **Pop** hoặc **Xóa stash**.",
             ],
           },
           {
@@ -843,7 +843,7 @@ export const guideVi: GuideTopic[] = [
           },
           {
             kind: "p",
-            text: "Panel trái → **LFS** cho biết repo có dùng LFS không và đang theo dõi những mẫu file nào. **Quản lý LFS…** mở cửa sổ Git LFS: **Tổng quan** (file lưu ở đâu, quota, dung lượng), **File** (tải các file mới chỉ là con trỏ), **Khóa** (khóa file để người khác không sửa cùng lúc), **Pattern**, **Bảo trì** (giải phóng ổ đĩa, kiểm tra toàn vẹn).",
+            text: "Panel trái > **LFS** cho biết repo có dùng LFS không và đang theo dõi những mẫu file nào. **Quản lý LFS…** mở cửa sổ Git LFS: **Tổng quan** (file lưu ở đâu, quota, dung lượng), **File** (tải các file mới chỉ là con trỏ), **Khóa** (khóa file để người khác không sửa cùng lúc), **Pattern**, **Bảo trì** (giải phóng ổ đĩa, kiểm tra toàn vẹn).",
           },
         ],
       },
@@ -862,7 +862,7 @@ export const guideVi: GuideTopic[] = [
           },
           {
             kind: "p",
-            text: "**Quản lý LFS… → Tổng quan** giải thích điều này cho repo đang mở: server và bảng quota, mức đã dùng mà server báo khi API cho phép (thống kê project của GitLab, billing của GitHub), tổng dung lượng file LFS, các file lớn nhất và cách dọn dẹp.",
+            text: "**Quản lý LFS… > Tổng quan** giải thích điều này cho repo đang mở: server và bảng quota, mức đã dùng mà server báo khi API cho phép (thống kê project của GitLab, billing của GitHub), tổng dung lượng file LFS, các file lớn nhất và cách dọn dẹp.",
           },
           {
             kind: "warn",
@@ -876,7 +876,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Khi commit file lớn, app dừng lại và đề nghị **Track bằng LFS (khuyến nghị)**, **Thêm vào .gitignore** (không lưu file đó vào Git) hoặc **Vẫn commit** (không được nếu vượt giới hạn cứng của server). Ngưỡng có thể chỉnh theo từng server ở trình quản lý tài khoản → tab **Máy chủ**.",
+            text: "Khi commit file lớn, app dừng lại và đề nghị **Track bằng LFS (khuyến nghị)**, **Thêm vào .gitignore** (không lưu file đó vào Git) hoặc **Vẫn commit** (không được nếu vượt giới hạn cứng của server). Ngưỡng có thể chỉnh theo từng server ở trình quản lý tài khoản > tab **Máy chủ**.",
           },
           {
             kind: "tip",
@@ -903,9 +903,9 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "list",
             items: [
-              "Panel trái → **PR / MR**: danh sách của repo này; bấm để mở (Tổng quan, Commit, File thay đổi).",
+              "Panel trái > **PR / MR**: danh sách của repo này; bấm để mở (Tổng quan, Commit, File thay đổi).",
               "Trong PR: bình luận, bình luận theo dòng (rê chuột lên dòng ở File thay đổi), **Review** (duyệt / yêu cầu sửa), **Checkout** (lấy nhánh của PR về máy), **Merge**.",
-              "Tạo mới: chuột phải nhánh của bạn → **Tạo pull request từ <nhánh>…** (app gợi ý push trước), hoặc ngay sau khi push nhánh mới.",
+              "Tạo mới: chuột phải nhánh của bạn > **Tạo pull request từ <nhánh>…** (app gợi ý push trước), hoặc ngay sau khi push nhánh mới.",
             ],
           },
         ],
@@ -916,7 +916,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Panel trái → **Issues**: lọc, mở, bình luận, đóng / mở lại, **Tạo issue**. Trong một issue, **Tạo nhánh từ issue này** tạo nhánh tên kiểu feature/123-tieu-de.",
+            text: "Panel trái > **Issues**: lọc, mở, bình luận, đóng / mở lại, **Tạo issue**. Trong một issue, **Tạo nhánh từ issue này** tạo nhánh tên kiểu feature/123-tieu-de.",
           },
           {
             kind: "tip",
@@ -947,7 +947,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Cũng trong cửa sổ đó, tab **Ghi chú của tôi** là cuốn sổ nhỏ cho riêng bạn (việc cần làm, lời nhắc, lệnh hay quên), có tag để phân loại. Ghi chú nằm trên máy này; xóa được ở **Cài đặt → Lưu trữ → Quản lý lưu trữ… → Dữ liệu của bạn trong app**.",
+            text: "Cũng trong cửa sổ đó, tab **Ghi chú của tôi** là cuốn sổ nhỏ cho riêng bạn (việc cần làm, lời nhắc, lệnh hay quên), có tag để phân loại. Ghi chú nằm trên máy này; xóa được ở **Cài đặt > Lưu trữ > Quản lý lưu trữ… > Dữ liệu của bạn trong app**.",
           },
         ],
       },
@@ -986,7 +986,7 @@ export const guideVi: GuideTopic[] = [
           },
           {
             kind: "p",
-            text: "Panel trái → **Submodules** liệt kê từng cái kèm trạng thái (chưa tải, đúng commit, lệch commit, có thay đổi). **Cập nhật tất cả** tải về và đưa từng submodule về đúng commit repo của bạn ghi nhận. Chuột phải để mở thành tab, đồng bộ URL, deinit hoặc xóa. Mỗi submodule dùng tài khoản khớp với URL của chính nó.",
+            text: "Panel trái > **Submodules** liệt kê từng cái kèm trạng thái (chưa tải, đúng commit, lệch commit, có thay đổi). **Cập nhật tất cả** tải về và đưa từng submodule về đúng commit repo của bạn ghi nhận. Chuột phải để mở thành tab, đồng bộ URL, deinit hoặc xóa. Mỗi submodule dùng tài khoản khớp với URL của chính nó.",
           },
         ],
       },
@@ -1001,7 +1001,7 @@ export const guideVi: GuideTopic[] = [
           },
           {
             kind: "p",
-            text: "Panel trái → **Worktrees** → **Thêm worktree…** (hoặc chuột phải nhánh → **Tạo worktree từ <nhánh>…**). Mở thành tab, khóa hoặc xóa được. Mỗi nhánh chỉ được mở ở một worktree tại một thời điểm.",
+            text: "Panel trái > **Worktrees** > **Thêm worktree…** (hoặc chuột phải nhánh > **Tạo worktree từ <nhánh>…**). Mở thành tab, khóa hoặc xóa được. Mỗi nhánh chỉ được mở ở một worktree tại một thời điểm.",
           },
         ],
       },
@@ -1019,7 +1019,7 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "Trình quản lý tài khoản → tab **Tài khoản** → **Danh tính commit** của tài khoản → **Sửa**.",
+              "Trình quản lý tài khoản > tab **Tài khoản** > **Danh tính commit** của tài khoản > **Sửa**.",
               "Ở **Ký commit** chọn GPG hoặc SSH, chọn khóa, rồi bấm **Thử ký**.",
             ],
           },
@@ -1043,7 +1043,7 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "**Cài đặt** → **Giao diện**: Sáng / Tối / Theo hệ thống / **Tùy chỉnh**.",
+              "**Cài đặt** > **Giao diện**: Sáng / Tối / Theo hệ thống / **Tùy chỉnh**.",
               "**Quản lý theme…** mở trình tạo theme: bắt đầu từ **Tương phản cao (Tối)** hoặc **Tương phản cao (Sáng)**, hoặc tự chọn màu.",
               "**Ngôn ngữ**: English hoặc Tiếng Việt (đổi ngay).",
             ],
@@ -1068,8 +1068,8 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "steps",
             items: [
-              "**Cài đặt → Sao lưu & khôi phục → Tạo bản sao lưu…**, đặt mật khẩu và chọn nơi lưu file.",
-              "Ở máy mới: cài app, rồi **Cài đặt → Sao lưu & khôi phục → Khôi phục từ bản sao lưu…** và nhập đúng mật khẩu đó.",
+              "**Cài đặt > Sao lưu & khôi phục > Tạo bản sao lưu…**, đặt mật khẩu và chọn nơi lưu file.",
+              "Ở máy mới: cài app, rồi **Cài đặt > Sao lưu & khôi phục > Khôi phục từ bản sao lưu…** và nhập đúng mật khẩu đó.",
             ],
           },
           {
@@ -1084,7 +1084,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Trình quản lý tài khoản → tab **Tài khoản** → **Xuất cấu hình…** / **Nhập cấu hình…** chỉ chuyển tài khoản, danh tính và quy tắc.",
+            text: "Trình quản lý tài khoản > tab **Tài khoản** > **Xuất cấu hình…** / **Nhập cấu hình…** chỉ chuyển tài khoản, danh tính và quy tắc.",
           },
         ],
       },
@@ -1101,7 +1101,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "**Cài đặt → Lưu trữ → Quản lý lưu trữ…** cho thấy dung lượng và vị trí của **Log**, **Cache** và **Dữ liệu app**. Bạn có thể chuyển từng loại sang ổ khác (**Đổi…**), **Về mặc định**, **Xóa toàn bộ cache** (không mất gì) hoặc **Xóa log cũ**. Repo của bạn không bao giờ được cất hay bị xóa ở đây.",
+            text: "**Cài đặt > Lưu trữ > Quản lý lưu trữ…** cho thấy dung lượng và vị trí của **Log**, **Cache** và **Dữ liệu app**. Bạn có thể chuyển từng loại sang ổ khác (**Đổi…**), **Về mặc định**, **Xóa toàn bộ cache** (không mất gì) hoặc **Xóa log cũ**. Repo của bạn không bao giờ được cất hay bị xóa ở đây.",
           },
           {
             kind: "p",
@@ -1126,7 +1126,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "App tự kiểm tra tối đa mỗi ngày một lần sau khi mở. Bạn cũng có thể vào **Cài đặt → Cập nhật** và bấm nút kiểm tra, hoặc dùng bảng lệnh → **Kiểm tra cập nhật**. Khi có bản mới: **Cập nhật & khởi động lại**, **Để sau** hoặc **Bỏ qua bản này**. Chọn **Ổn định (khuyến nghị)** hoặc **Beta** ở Kênh cập nhật.",
+            text: "App tự kiểm tra tối đa mỗi ngày một lần sau khi mở. Bạn cũng có thể vào **Cài đặt > Cập nhật** và bấm nút kiểm tra, hoặc dùng bảng lệnh > **Kiểm tra cập nhật**. Khi có bản mới: **Cập nhật & khởi động lại**, **Để sau** hoặc **Bỏ qua bản này**. Chọn **Ổn định (khuyến nghị)** hoặc **Beta** ở Kênh cập nhật.",
           },
           {
             kind: "p",
@@ -1238,7 +1238,7 @@ export const guideVi: GuideTopic[] = [
           },
           {
             kind: "p",
-            text: "Tạo nhánh ngay tại đó (chuột phải commit → **Tạo nhánh tại đây…**) hoặc nhấp đúp một nhánh có sẵn để quay về.",
+            text: "Tạo nhánh ngay tại đó (chuột phải commit > **Tạo nhánh tại đây…**) hoặc nhấp đúp một nhánh có sẵn để quay về.",
           },
         ],
       },
@@ -1248,7 +1248,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Máy chưa có Git LFS hoặc file chưa được tải. Cài git-lfs (**Cài đặt → Hướng dẫn ban đầu** kiểm tra giúp), rồi **Quản lý LFS… → File** và tải về.",
+            text: "Máy chưa có Git LFS hoặc file chưa được tải. Cài git-lfs (**Cài đặt > Hướng dẫn ban đầu** kiểm tra giúp), rồi **Quản lý LFS… > File** và tải về.",
           },
         ],
       },
@@ -1258,7 +1258,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "Mở **Chi tiết kỹ thuật** trong thông báo để xem nguyên văn lời của Git. Log nằm ở **Cài đặt → Lưu trữ → Quản lý lưu trữ… → Log → Mở thư mục**. Gửi kèm file hôm nay khi báo lỗi.",
+            text: "Mở **Chi tiết kỹ thuật** trong thông báo để xem nguyên văn lời của Git. Log nằm ở **Cài đặt > Lưu trữ > Quản lý lưu trữ… > Log > Mở thư mục**. Gửi kèm file hôm nay khi báo lỗi.",
           },
         ],
       },

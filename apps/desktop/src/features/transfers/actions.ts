@@ -17,7 +17,7 @@ import { cancellerOf, setRetry, useTransferQueue, type QueueKind } from "./store
 
 /**
  * Account a repository's transfers run as (from the account-context query cache, so `null`
- * until the account pill has loaded it — and for unbound repos).
+ * until the account pill has loaded it: and for unbound repos).
  */
 export const repoAccount = (repoId: number): AccountSummary | null => repoAccountSummary(repoId);
 

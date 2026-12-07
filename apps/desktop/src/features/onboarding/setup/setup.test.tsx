@@ -125,7 +125,7 @@ describe("first-run setup", () => {
     const dialog = await screen.findByRole("dialog");
     expect(within(dialog).getByText("Chào mừng đến với NANOMultipleGitGUI")).toBeInTheDocument();
     expect(within(dialog).getByText(/NANO Pret/)).toBeInTheDocument();
-    // No repository configured in this build → no link.
+    // No repository configured in this build -> no link.
     expect(within(dialog).queryByText("Mã nguồn trên GitHub")).toBeNull();
   });
 

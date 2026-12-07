@@ -87,7 +87,7 @@ describe("AccountPill", () => {
     expect(follows(work, personal) && follows(personal, oss)).toBe(true);
     expect(work).toHaveTextContent("Ctrl+Alt+1");
     expect(oss).toHaveTextContent("Ctrl+Alt+3");
-    // Personal has two identities → listed under it; Work has one → shown inline.
+    // Personal has two identities -> listed under it; Work has one -> shown inline.
     expect(work).toHaveTextContent("hoang@acme.dev");
     expect(item(/Hoang \(blog\)/)).toHaveTextContent(PERSONAL_ALT.email);
     expect(item(/^Công ty/)).toHaveAttribute("data-current", "true");

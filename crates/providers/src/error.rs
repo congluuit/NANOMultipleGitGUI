@@ -1,4 +1,4 @@
-//! Typed provider errors the UI can translate, plus HTTP response → error mapping.
+//! Typed provider errors the UI can translate, plus HTTP response -> error mapping.
 
 use reqwest::StatusCode;
 use reqwest::header::HeaderMap;
@@ -35,7 +35,7 @@ pub enum AccessHint {
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum ProviderError {
-    /// 401: token invalid, expired or revoked — sign in again / replace the PAT.
+    /// 401: token invalid, expired or revoked, sign in again / replace the PAT.
     #[error("the provider rejected the token (invalid, expired or revoked): {message}")]
     #[serde(rename_all = "camelCase")]
     Unauthorized { message: String },

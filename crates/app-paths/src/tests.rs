@@ -43,7 +43,7 @@ fn soon() -> Instant {
 
 fn no_progress(_: &MoveProgress) {}
 
-// ----- resolve -------------------------------------------------------------------------------
+// resolve
 
 #[test]
 fn resolve_without_pointer_uses_defaults() {
@@ -90,9 +90,9 @@ fn resolve_corrupt_pointer_falls_back_with_warning() {
 fn resolve_missing_folders() {
     let env = Env::new();
     let pointer = Pointer {
-        // Parent exists → recreated.
+        // Parent exists -> recreated.
         log: Some(env.path("logs-here")),
-        // Drive gone → default.
+        // Drive gone -> default.
         cache: Some(env.path("gone/drive/cache")),
         // Data is never recreated.
         data: Some(env.path("data-gone")),
@@ -145,7 +145,7 @@ fn default_pointer_removes_the_file() {
     assert!(!env.pointer_path().exists());
 }
 
-// ----- usage, probes, cleanup ----------------------------------------------------------------
+// usage, probes, cleanup
 
 #[test]
 fn usage_counts_files_and_honours_exclusions() {
@@ -226,7 +226,7 @@ fn clear_cache_contents() {
     );
 }
 
-// ----- copy / move ---------------------------------------------------------------------------
+// copy / move
 
 #[test]
 fn copy_then_remove_source() {
@@ -288,7 +288,7 @@ fn rollback_removes_created_folders() {
     assert!(from.join("d/e/f").is_file());
 }
 
-// ----- target rules --------------------------------------------------------------------------
+// target rules
 
 #[test]
 fn target_rules() {
@@ -315,7 +315,7 @@ fn target_rules() {
         env.path("new-folder")
     );
 
-    // Non-empty → dedicated subfolder.
+    // Non-empty -> dedicated subfolder.
     let busy = env.path("busy");
     write(&busy.join("my-file.txt"), "user data");
     let sub = plan(StorageKind::Cache, &busy).unwrap();
@@ -398,7 +398,7 @@ fn verify_target_checks_writable_and_space() {
     ));
 }
 
-// ----- pending data move ---------------------------------------------------------------------
+// pending data move
 
 fn seed_data(dir: &Path) {
     write(&dir.join("nanomgg.db"), "sqlite");

@@ -37,7 +37,7 @@ export const commands = {
 	/**  Forgets a repository (does not touch its files). Closes its tab if open. */
 	recentRemove: (id: number) => __TAURI_INVOKE<WorkspaceState>("recent_remove", { id }),
 	repoRefs: (id: number) => __TAURI_INVOKE<RepoRefs>("repo_refs", { id }),
-	worktreeStatus: (repoId: number) => __TAURI_INVOKE<WorkingTreeStatus>("worktree_status", { repoId }),
+	worktreeStatus: (repoId: number) => __TAURI_INVOKE<WorkingTreeStatus_Serialize>("worktree_status", { repoId }),
 	fileDiff: (repoId: number, request: DiffRequest) => __TAURI_INVOKE<FileDiff>("file_diff", { repoId, request }),
 	fileContents: (repoId: number, request: DiffRequest) => __TAURI_INVOKE<FileContents>("file_contents", { repoId, request }),
 	/**  A working-tree file for the built-in editor, read in `encoding` (detected when `None`). */
@@ -61,9 +61,19 @@ export const commands = {
 	 *  is not UTF-8); `None` when it is not staged or not text in that encoding.
 	 */
 	worktreeIndexText: (repoId: number, path: string, encoding: TextEncoding) => __TAURI_INVOKE<string | null>("worktree_index_text", { repoId, path, encoding }),
-	stageFiles: (repoId: number, paths: string[]) => __TAURI_INVOKE<null>("stage_files", { repoId, paths }),
+	/**
+	 *  Stages `paths`. Returns the nested repositories (a subfolder with its own `.git` that is
+	 *  not a submodule) whose paths were left out.
+	 */
+	stageFiles: (repoId: number, paths: string[]) => __TAURI_INVOKE<string[]>("stage_files", { repoId, paths }),
 	unstageFiles: (repoId: number, paths: string[]) => __TAURI_INVOKE<null>("unstage_files", { repoId, paths }),
-	stageAll: (repoId: number) => __TAURI_INVOKE<null>("stage_all", { repoId }),
+	/**  Stages everything except nested repositories, which are returned. */
+	stageAll: (repoId: number) => __TAURI_INVOKE<string[]>("stage_all", { repoId }),
+	/**
+	 *  Adds a nested repository folder to the outer repository's `.gitignore` (`/path/`), so it
+	 *  stops showing up as a change.
+	 */
+	worktreeIgnoreNested: (repoId: number, path: string) => __TAURI_INVOKE<null>("worktree_ignore_nested", { repoId, path }),
 	unstageAll: (repoId: number) => __TAURI_INVOKE<null>("unstage_all", { repoId }),
 	/**  Discards unstaged changes of tracked files and deletes the given untracked files. */
 	discardFiles: (repoId: number, tracked: string[], untracked: string[]) => __TAURI_INVOKE<null>("discard_files", { repoId, tracked, untracked }),
@@ -74,7 +84,7 @@ export const commands = {
 	applyLines: (repoId: number, action: PatchAction, path: string, fingerprint: string, selection: LineSelection[]) => __TAURI_INVOKE<null>("apply_lines", { repoId, action, path, fingerprint, selection }),
 	commitCreate: (repoId: number, message: string, options: CommitOptions, asAccount: {
 	accountId: string,
-	/**  Must belong to the account; omitted → its default identity. */
+	/**  Must belong to the account; omitted -> its default identity. */
 	identityId?: string | null,
 } | null) => __TAURI_INVOKE<CommitResult>("commit_create", { repoId, message, options, asAccount }),
 	/**
@@ -174,7 +184,7 @@ export const commands = {
 	repairConfig: (repoId: number, fix: RepoConfigFix) => __TAURI_INVOKE<null>("repair_config", { repoId, fix }),
 	/**
 	 *  Trusts a repository folder owned by another user (`git config --global --add
-	 *  safe.directory <folder>`), after which git — and the app — can open it.
+	 *  safe.directory <folder>`), after which git, and the app, can open it.
 	 */
 	repairTrustFolder: (path: string) => __TAURI_INVOKE<null>("repair_trust_folder", { path }),
 	/**  git-lfs version, LFS patterns, hooks and filter config of the repository. */
@@ -246,22 +256,22 @@ export const commands = {
 	mergeForecast: (repoId: number, rev: string, base: string | null) => __TAURI_INVOKE<MergeForecast>("merge_forecast", { repoId, rev, base }),
 	remoteFetch: (repoId: number, opId: string, remote: string | null, prune: boolean, tags: boolean, asAccount: {
 	accountId: string,
-	/**  Must belong to the account; omitted → its default identity. */
+	/**  Must belong to the account; omitted -> its default identity. */
 	identityId?: string | null,
 } | null) => __TAURI_INVOKE<Outcome<FetchSummary>>("remote_fetch", { repoId, opId, remote, prune, tags, asAccount }),
 	remotePull: (repoId: number, opId: string, remote: string | null, branch: string | null, mode: PullMode, asAccount: {
 	accountId: string,
-	/**  Must belong to the account; omitted → its default identity. */
+	/**  Must belong to the account; omitted -> its default identity. */
 	identityId?: string | null,
 } | null) => __TAURI_INVOKE<Outcome<MergeOutcome>>("remote_pull", { repoId, opId, remote, branch, mode, asAccount }),
 	remotePush: (repoId: number, opId: string, request: PushRequest, asAccount: {
 	accountId: string,
-	/**  Must belong to the account; omitted → its default identity. */
+	/**  Must belong to the account; omitted -> its default identity. */
 	identityId?: string | null,
 } | null) => __TAURI_INVOKE<Outcome<PushSummary>>("remote_push", { repoId, opId, request, asAccount }),
 	remotePushTag: (repoId: number, opId: string, remote: string, tag: string, asAccount: {
 	accountId: string,
-	/**  Must belong to the account; omitted → its default identity. */
+	/**  Must belong to the account; omitted -> its default identity. */
 	identityId?: string | null,
 } | null) => __TAURI_INVOKE<Outcome<PushSummary>>("remote_push_tag", { repoId, opId, remote, tag, asAccount }),
 	remoteDeleteBranch: (repoId: number, opId: string, remote: string, branch: string) => __TAURI_INVOKE<Outcome<PushSummary>>("remote_delete_branch", { repoId, opId, remote, branch }),
@@ -303,7 +313,7 @@ export const commands = {
 	activityTimeoutSecs?: number | null,
 } | null, asAccount: {
 	accountId: string,
-	/**  Must belong to the account; omitted → its default identity. */
+	/**  Must belong to the account; omitted -> its default identity. */
 	identityId?: string | null,
 } | null) => __TAURI_INVOKE<LfsOutcome<TransferSummary>>("lfs_push", { repoId, opId, remote, branch, options, asAccount }),
 	/**  Objects a download would fetch, and whether they fit on the disk. */
@@ -322,7 +332,7 @@ export const commands = {
 	activityTimeoutSecs?: number | null,
 } | null, asAccount: {
 	accountId: string,
-	/**  Must belong to the account; omitted → its default identity. */
+	/**  Must belong to the account; omitted -> its default identity. */
 	identityId?: string | null,
 } | null) => __TAURI_INVOKE<LfsOutcome<TransferSummary>>("lfs_pull", { repoId, opId, include, ignoreDiskSpace, options, asAccount }),
 	/**  `git lfs fetch --all`: every LFS object of every ref into the local store. */
@@ -383,7 +393,7 @@ export const commands = {
 	accountSettingsGet: () => __TAURI_INVOKE<AccountSettings>("account_settings_get"),
 	accountSettingsUpdate: (patch: AccountSettingsPatch) => __TAURI_INVOKE<AccountSettings>("account_settings_update", { patch }),
 	/**
-	 *  Starts a device flow (GitHub, GitHub Enterprise, GitLab where enabled). `scopes = None` →
+	 *  Starts a device flow (GitHub, GitHub Enterprise, GitLab where enabled). `scopes = None` ->
 	 *  the defaults (`repo workflow read:user user:email` / `read_user api read_repository
 	 *  write_repository`).
 	 */
@@ -687,7 +697,7 @@ export const commands = {
 	/**  Creates an empty repository with `account_id` (see [`NewRepoOptions`]). */
 	publishCreateRepo: (accountId: string, options: NewRepoOptions) => __TAURI_INVOKE<ForkOutcome<ForkRepo>>("publish_create_repo", { accountId, options }),
 	/**
-	 *  Adds remote `name` → `url` to the open repository and, when `account_id` is given, binds
+	 *  Adds remote `name` -> `url` to the open repository and, when `account_id` is given, binds
 	 *  that remote to the account so fetch / push use its credentials.
 	 */
 	publishAddRemote: (repoId: number, name: string, url: string, accountId: string | null) => __TAURI_INVOKE<ForkRemoteChange>("publish_add_remote", { repoId, name, url, accountId }),
@@ -714,7 +724,7 @@ export const commands = {
 	 */
 	pullCheckout: (repoId: number, request: PullCheckoutRequest, asAccount: {
 	accountId: string,
-	/**  Must belong to the account; omitted → its default identity. */
+	/**  Must belong to the account; omitted -> its default identity. */
 	identityId?: string | null,
 } | null) => __TAURI_INVOKE<Outcome<PullCheckout>>("pull_checkout", { repoId, request, asAccount }),
 	/**
@@ -826,7 +836,7 @@ export const commands = {
 	aiCancel: (requestId: string) => __TAURI_INVOKE<boolean>("ai_cancel", { requestId }),
 	aiOllamaStatus: () => __TAURI_INVOKE<OllamaStatus>("ai_ollama_status"),
 	/**
-	 *  Installs Ollama with winget (Windows) / Homebrew (macOS). Linux / no manager →
+	 *  Installs Ollama with winget (Windows) / Homebrew (macOS). Linux / no manager ->
 	 *  `managerMissing` (the UI opens the download page). Progress arrives as
 	 *  [`ollama::AiInstallProgress`].
 	 */
@@ -837,6 +847,19 @@ export const commands = {
 	/**  Downloads an Ollama model; progress arrives as [`AiPullProgress`]. */
 	aiOllamaPull: (model: string, requestId: string) => __TAURI_INVOKE<null>("ai_ollama_pull", { model, requestId }),
 	aiOllamaDelete: (model: string) => __TAURI_INVOKE<null>("ai_ollama_delete", { model }),
+	/**  Which of Claude Code, Codex and Gemini CLI are installed. */
+	aiCliStatus: () => __TAURI_INVOKE<AiCliStatus[]>("ai_cli_status"),
+	/**
+	 *  `npm install -g` of one tool; progress arrives as [`ollama::AiInstallProgress`] and is
+	 *  cancelled with `ai_ollama_install_cancel` (one install at a time).
+	 */
+	aiCliInstall: (cli: AiCliId) => __TAURI_INVOKE<AiInstallResult>("ai_cli_install", { cli }),
+	/**  Opens a terminal window running the tool's sign-in. */
+	aiCliLogin: (cli: AiCliId) => __TAURI_INVOKE<null>("ai_cli_login", { cli }),
+	/**  Ollama and LM Studio on this computer, with their OpenAI-compatible address and models. */
+	aiLocalServices: () => __TAURI_INVOKE<LocalService[]>("ai_local_services"),
+	/**  Starts Ollama or LM Studio's server in the background. */
+	aiLocalStart: (service: LocalServiceId) => __TAURI_INVOKE<null>("ai_local_start", { service }),
 	/**  Stored chats, newest first. */
 	aiChatList: () => __TAURI_INVOKE<AiChat[]>("ai_chat_list"),
 	/**
@@ -1039,7 +1062,7 @@ export type AccountInput = {
 	authMethod: AuthMethod,
 	scopes?: string[],
 	tokenExpiresAt?: number | null,
-	/**  `None` on create → next free palette color. */
+	/**  `None` on create -> next free palette color. */
 	color?: string | null,
 	label?: string | null,
 	defaultCloneDir?: string | null,
@@ -1051,7 +1074,7 @@ export type AccountInput = {
  */
 export type AccountOverride = {
 	accountId: string,
-	/**  Must belong to the account; omitted → its default identity. */
+	/**  Must belong to the account; omitted -> its default identity. */
 	identityId?: string | null,
 };
 
@@ -1153,6 +1176,18 @@ export type AccountsPreview = {
 	hasSecrets: boolean,
 };
 
+/**
+ *  How a cloud service is reached: its HTTP API with a key, or the vendor's own command-line
+ *  tool (Claude Code, Codex, Gemini CLI) signed in with the user's subscription.
+ */
+export type AiAccess = "key" | "cli";
+
+export type AiAccessModes = {
+	openai?: AiAccess,
+	anthropic?: AiAccess,
+	gemini?: AiAccess,
+};
+
 export type AiChat = {
 	id: string,
 	/**  The error the chat is about (the notice's headline). */
@@ -1183,6 +1218,26 @@ export type AiChatStart = {
 	repoName: string | null,
 };
 
+export type AiCliId = "claude" | "codex" | "gemini";
+
+/**  Model passed to each command-line tool; empty uses the tool's own default. */
+export type AiCliModels = {
+	openai?: string,
+	anthropic?: string,
+	gemini?: string,
+};
+
+export type AiCliStatus = {
+	id: AiCliId,
+	installed: boolean,
+	path: string | null,
+	version: string | null,
+	/**  `npm` was found, so "Install" can run `npm install -g`. */
+	canInstall: boolean,
+	installCommand: string,
+	docsUrl: string,
+};
+
 /**  Stored under [`KEY_AI_CONFIG`]. Off by default. */
 export type AiConfig = {
 	enabled?: boolean,
@@ -1195,6 +1250,8 @@ export type AiConfig = {
 	style?: AiMessageStyle,
 	/**  Also write a body under the summary line. */
 	includeBody?: boolean,
+	access?: AiAccessModes,
+	cliModels?: AiCliModels,
 };
 
 /**  Which changes the message describes. */
@@ -1216,7 +1273,11 @@ export type AiError = { kind: "notEnabled"; message: string } | { kind: "missing
 /**  Out of credits / billing. */
 { kind: "quotaExceeded"; message: string } | 
 /**  429 / overloaded: try again later. */
-{ kind: "rateLimited"; message: string } | { kind: "modelNotFound"; message: string; model: string } | { kind: "ollamaNotRunning"; message: string } | { kind: "ollamaNotInstalled"; message: string } | { kind: "network"; message: string } | { kind: "timeout"; message: string } | { kind: "cancelled"; message: string } | 
+{ kind: "rateLimited"; message: string } | { kind: "modelNotFound"; message: string; model: string } | { kind: "ollamaNotRunning"; message: string } | { kind: "ollamaNotInstalled"; message: string } | 
+/**  The command-line tool of the service is not installed. */
+{ kind: "cliMissing"; message: string; cli: AiCliId } | 
+/**  The command-line tool is installed but not signed in. */
+{ kind: "cliSignedOut"; message: string; cli: AiCliId } | { kind: "network"; message: string } | { kind: "timeout"; message: string } | { kind: "cancelled"; message: string } | 
 /**  Any other HTTP error of the service. */
 { kind: "service"; message: string; status: number } | { kind: "emptyAnswer"; message: string } | { kind: "busy"; message: string } | { kind: "invalidInput"; message: string } | { kind: "git"; message: string } | { kind: "internal"; message: string };
 
@@ -1425,7 +1486,7 @@ patUrl: string; patScopes: string[] } |
 export type AuthError = 
 /**  The user refused the authorization (`access_denied`). */
 { kind: "denied" } | 
-/**  The device code expired before the user approved it — start again. */
+/**  The device code expired before the user approved it: start again. */
 { kind: "expired" } | 
 /**  The loopback login waited longer than its timeout for the browser redirect. */
 { kind: "timedOut" } | { kind: "cancelled" } | 
@@ -1435,7 +1496,7 @@ export type AuthError =
  */
 { kind: "deviceFlowUnsupported"; message: string } | 
 /**
- *  The browser redirect carried a missing/foreign `state` (possible CSRF) — nothing was
+ *  The browser redirect carried a missing/foreign `state` (possible CSRF): nothing was
  *  exchanged.
  */
 { kind: "stateMismatch" } | 
@@ -1482,7 +1543,7 @@ export type AvailableUpdate = {
 	version: string,
 	/**  Unix seconds, from the manifest's `pub_date`. */
 	date: number | null,
-	/**  Plain text (Markdown source) — never rendered as HTML. */
+	/**  Plain text (Markdown source): never rendered as HTML. */
 	notes: string | null,
 	/**  The user chose "Bỏ qua bản này" for this version. */
 	skipped: boolean,
@@ -1850,7 +1911,7 @@ export type CliAccountEntry = {
 	 *  CLI's current token (after `gh auth refresh -s …`).
 	 */
 	canUpdate: boolean,
-	/**  Provider row whose host matches (`None` → created on import). */
+	/**  Provider row whose host matches (`None` -> created on import). */
 	providerId: string | null,
 };
 
@@ -2219,7 +2280,7 @@ export type CustomTheme = {
 	id: string,
 	name: string,
 	base: ThemeBase,
-	/**  `--token` → `#rrggbb`. Tokens left out fall back to the base theme. */
+	/**  `--token` -> `#rrggbb`. Tokens left out fall back to the base theme. */
 	colors: { [key in string]: string },
 	/**  Unix time in milliseconds. */
 	createdAt: number,
@@ -2242,7 +2303,7 @@ export type CustomThemes = {
 
 /**  What the UI shows while waiting: the code to type and where. */
 export type DevicePrompt = {
-	/**  e.g. `WDJB-MJHT` — show large, offer "copy". */
+	/**  e.g. `WDJB-MJHT`: show large, offer "copy". */
 	userCode: string,
 	verificationUri: string,
 	/**  URL with the code pre-filled (GitLab); open this one when present. */
@@ -2499,7 +2560,7 @@ export type ForkAttachMode =
 /**  Add the fork as a new remote (`fork` by default); `origin` stays as it is. */
 { kind: "addRemote"; name: string } | 
 /**
- *  Rename `origin` → `upstream`, then add the fork as `origin` (branches keep tracking the
+ *  Rename `origin` -> `upstream`, then add the fork as `origin` (branches keep tracking the
  *  source through `upstream`).
  */
 { kind: "swapOrigin" };
@@ -2507,7 +2568,7 @@ export type ForkAttachMode =
 /**  A place the account may fork into. */
 export type ForkNamespace = {
 	kind: ForkNamespaceKind,
-	/**  Login / org login / group full path — what [`ForkOptions::namespace`] takes. */
+	/**  Login / org login / group full path: what [`ForkOptions::namespace`] takes. */
 	path: string,
 	/**  Display name when the provider has one. */
 	name: string | null,
@@ -2681,7 +2742,7 @@ export type GraphBenchmark = {
 
 /**
  *  One rendered row. `segments` is flat: `[kind, from, to, color]` repeated, where kind 0 is
- *  the upper half (top edge → node) and kind 1 the lower half (node → bottom edge).
+ *  the upper half (top edge -> node) and kind 1 the lower half (node -> bottom edge).
  */
 export type GraphRow = {
 	index: number,
@@ -2863,7 +2924,7 @@ export type IdentityInput = {
 export type IdentityScope = 
 /**  From the global config (applies everywhere unless a rule matches). */
 "global" | 
-/**  From a file included by `includeIf` — see the rule pointing at it. */
+/**  From a file included by `includeIf`: see the rule pointing at it. */
 "conditional";
 
 export type IdentitySource = 
@@ -3395,6 +3456,21 @@ export type LocalBranch = {
 	isHead: boolean,
 };
 
+export type LocalService = {
+	id: LocalServiceId,
+	/**  The program (or, for LM Studio, the app) was found. */
+	installed: boolean,
+	/**  The server answers on its default port. */
+	running: boolean,
+	/**  OpenAI-compatible address to fill in. */
+	baseUrl: string,
+	models: string[],
+	/**  The command-line tool of the service, when found. */
+	cliPath: string | null,
+};
+
+export type LocalServiceId = "ollama" | "lmstudio";
+
 export type LockFailure = {
 	kind: LockFailureKind,
 	/**  git-lfs output (redacted by the app). */
@@ -3618,11 +3694,11 @@ export type Outcome<T> = { status: "done"; value: T } |
 { status: "cancelled" };
 
 export type PatchAction = 
-/**  Unstaged lines → index. */
+/**  Unstaged lines -> index. */
 "stage" | 
-/**  Staged lines → back out of the index. */
+/**  Staged lines -> back out of the index. */
 "unstage" | 
-/**  Unstaged lines → removed from the working tree. */
+/**  Unstaged lines -> removed from the working tree. */
 "discard";
 
 export type PatchFile = {
@@ -3668,7 +3744,7 @@ export type PkceStart = {
 	flowId: string,
 	/**  Open in the system browser. */
 	authorizeUrl: string,
-	/**  `http://127.0.0.1:<port>/callback` — must be registered in the GitLab application. */
+	/**  `http://127.0.0.1:<port>/callback`, must be registered in the GitLab application. */
 	redirectUri: string,
 };
 
@@ -3720,7 +3796,7 @@ export type ProviderEmail = {
 	/**  Commits authored with an unverified email are not linked to the profile (Commit Guard). */
 	verified: boolean,
 	primary: boolean,
-	/**  GitLab `commit_email` — the address the web UI uses for commits. */
+	/**  GitLab `commit_email`: the address the web UI uses for commits. */
 	commitEmail: boolean,
 };
 
@@ -3729,7 +3805,7 @@ export type ProviderEmail = {
  *  frontend can pick a translated message per `kind`.
  */
 export type ProviderError = 
-/**  401: token invalid, expired or revoked — sign in again / replace the PAT. */
+/**  401: token invalid, expired or revoked, sign in again / replace the PAT. */
 { kind: "unauthorized"; message: string } | 
 /**  403 that is not a rate limit. */
 { kind: "forbidden"; message: string; hint: AccessHint | null } | 
@@ -4087,7 +4163,7 @@ export type PullMergeState =
 "unstable" | 
 /**  Draft pull requests cannot be merged. */
 "draft" | 
-/**  The provider is still computing it — ask again in a moment. */
+/**  The provider is still computing it: ask again in a moment. */
 "checking" | 
 /**  Already merged / closed, or not reported. */
 "unknown";
@@ -4438,7 +4514,7 @@ export type RemoteUrl = {
 /**  Which account/identity a repo uses and why (PLAN §4.3, §4.5). */
 export type RepoAccountContext = {
 	repoId: number,
-	/**  `None` → the repo is unbound: show the "choose an account" banner. */
+	/**  `None` -> the repo is unbound: show the "choose an account" banner. */
 	account: Account | null,
 	identity: Identity | null,
 	source: ContextSource,
@@ -4447,12 +4523,12 @@ export type RepoAccountContext = {
 	bindings: RepoBinding[],
 };
 
-/**  Repo → account binding, either for one remote or (remote `None`) as the repo default. */
+/**  Repo -> account binding, either for one remote or (remote `None`) as the repo default. */
 export type RepoBinding = {
 	repoId: number,
 	remoteName: string | null,
 	accountId: string,
-	/**  `None` → the account's default identity. */
+	/**  `None` -> the account's default identity. */
 	identityId: string | null,
 	/**  Preferred transport for clone/new remotes; existing remotes follow their URL. */
 	transport: Transport | null,
@@ -4563,7 +4639,7 @@ export type ResetMode =
 "soft" | 
 /**  Move the branch and reset the index; changes stay in the working tree. */
 "mixed" | 
-/**  Discard everything (index and working tree) — destructive. */
+/**  Discard everything (index and working tree): destructive. */
 "hard";
 
 /**  Outcome of a restore applied at this start (shown once). */
@@ -4651,9 +4727,9 @@ export type RuleInput = {
 };
 
 export type RuleKind = 
-/**  `gitdir:` / `gitdir/i:` → repository path glob. */
+/**  `gitdir:` / `gitdir/i:` -> repository path glob. */
 "pathGlob" | 
-/**  `hasconfig:remote.*.url:` → remote URL pattern. */
+/**  `hasconfig:remote.*.url:` -> remote URL pattern. */
 "remoteUrl";
 
 /**  Preview of the rule engine for a URL and/or folder ("Test rule"). */
@@ -4796,7 +4872,9 @@ export type SetupPackageManager = "winget" | "brew" | "xcodeSelect" |
  *  The official release archive from GitHub, unpacked by the app (git-lfs on macOS when
  *  Homebrew cannot install it: Intel Macs, or no Homebrew).
  */
-"githubRelease";
+"githubRelease" | 
+/**  `npm install -g` (the AI command-line tools). */
+"npm";
 
 /**  Stored under [`KEY_SETUP`]. */
 export type SetupProgress = {
@@ -5102,7 +5180,9 @@ export type StashOptions = {
 	paths?: string[],
 };
 
-export type StatusEntry = {
+export type StatusEntry = StatusEntry_Serialize | StatusEntry_Deserialize;
+
+export type StatusEntry_Deserialize = {
 	path: string,
 	/**  Previous path of a staged rename or copy. */
 	oldPath: string | null,
@@ -5110,6 +5190,28 @@ export type StatusEntry = {
 	/**  Two-letter porcelain code of a conflict (`UU`, `AA`, `DU`...). */
 	conflict: string | null,
 	submodule: boolean,
+	/**
+	 *  A separate Git repository inside this one that is not a declared submodule (its own
+	 *  `.git` in a subfolder). Git cannot stage files inside it from here.
+	 */
+	nestedRepo?: boolean,
+	/**  Size of the file in the working tree, if it exists there. */
+	size: number | null,
+};
+
+export type StatusEntry_Serialize = {
+	path: string,
+	/**  Previous path of a staged rename or copy. */
+	oldPath: string | null,
+	kind: ChangeKind,
+	/**  Two-letter porcelain code of a conflict (`UU`, `AA`, `DU`...). */
+	conflict: string | null,
+	submodule: boolean,
+	/**
+	 *  A separate Git repository inside this one that is not a declared submodule (its own
+	 *  `.git` in a subfolder). Git cannot stage files inside it from here.
+	 */
+	nestedRepo?: boolean,
 	/**  Size of the file in the working tree, if it exists there. */
 	size: number | null,
 };
@@ -5487,7 +5589,7 @@ export type Tools = {
 
 export type TransferKind = "fetch" | "pull" | "push";
 
-/**  Tunables passed as `-c` to each command (Settings → LFS, overridable per repository). */
+/**  Tunables passed as `-c` to each command (Settings -> LFS, overridable per repository). */
 export type TransferOptions = {
 	/**  `lfs.concurrenttransfers` (git-lfs default: 8). */
 	concurrentTransfers?: number | null,
@@ -5749,7 +5851,9 @@ export type WorkOverview = {
 	cancelled: boolean,
 };
 
-export type WorkingTreeStatus = {
+export type WorkingTreeStatus = WorkingTreeStatus_Serialize | WorkingTreeStatus_Deserialize;
+
+export type WorkingTreeStatus_Deserialize = {
 	/**  Current branch; `None` when HEAD is detached. */
 	branch: string | null,
 	headOid: string | null,
@@ -5758,10 +5862,25 @@ export type WorkingTreeStatus = {
 	upstream: string | null,
 	ahead: number,
 	behind: number,
-	staged: StatusEntry[],
+	staged: StatusEntry_Deserialize[],
 	/**  Modified/deleted tracked files and untracked files, in path order. */
-	unstaged: StatusEntry[],
-	conflicted: StatusEntry[],
+	unstaged: StatusEntry_Deserialize[],
+	conflicted: StatusEntry_Deserialize[],
+};
+
+export type WorkingTreeStatus_Serialize = {
+	/**  Current branch; `None` when HEAD is detached. */
+	branch: string | null,
+	headOid: string | null,
+	/**  No commit yet on the current branch. */
+	unborn: boolean,
+	upstream: string | null,
+	ahead: number,
+	behind: number,
+	staged: StatusEntry_Serialize[],
+	/**  Modified/deleted tracked files and untracked files, in path order. */
+	unstaged: StatusEntry_Serialize[],
+	conflicted: StatusEntry_Serialize[],
 };
 
 /**  How a multi-repository search ended. */
