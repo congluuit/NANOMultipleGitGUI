@@ -10,10 +10,13 @@ import type {
 } from "@/ipc";
 
 /** `AiConfig` with every field present (the backend fills defaults; TS sees them optional). */
-export type FullAiConfig = Required<Omit<AiConfig, "models" | "access" | "cliModels">> & {
+export type FullAiConfig = Required<
+  Omit<AiConfig, "models" | "access" | "cliModels" | "cliEfforts">
+> & {
   models: Required<AiModels>;
   access: Required<AiAccessModes>;
   cliModels: Required<AiCliModels>;
+  cliEfforts: Required<AiCliModels>;
 };
 
 export const DEFAULT_OLLAMA_URL = "http://127.0.0.1:11434";
@@ -41,6 +44,7 @@ export const DEFAULT_CONFIG: FullAiConfig = {
   includeBody: true,
   access: { openai: "key", anthropic: "key", gemini: "key" },
   cliModels: DEFAULT_CLI_MODELS,
+  cliEfforts: DEFAULT_CLI_MODELS,
 };
 
 const defined = <T extends object>(o: T | null | undefined) =>
@@ -59,6 +63,7 @@ export function normalizeConfig(config: AiConfig | null | undefined): FullAiConf
     },
     access: { ...DEFAULT_CONFIG.access, ...defined(c.access) },
     cliModels: { ...DEFAULT_CLI_MODELS, ...defined(c.cliModels) },
+    cliEfforts: { ...DEFAULT_CLI_MODELS, ...defined(c.cliEfforts) },
   } as FullAiConfig;
 }
 
@@ -90,13 +95,6 @@ export const hasCli = (p: AiProvider): p is CliProvider =>
 export function accessOf(config: FullAiConfig, p: AiProvider): AiAccess {
   return hasCli(p) ? config.access[p] : "key";
 }
-
-/** Model passed to each tool (empty: the tool's default). */
-export const CLI_MODELS: Record<CliProvider, readonly string[]> = {
-  openai: [],
-  anthropic: ["haiku", "sonnet"],
-  gemini: ["gemini-2.5-flash", "gemini-2.5-flash-lite"],
-};
 
 export interface ModelSuggestion {
   id: string;
@@ -228,9 +226,34 @@ export const CLI_NAMES: Record<AiCliId, string> = {
 /** Chosen model for messages; `cliDefault` names the tool's own default when none is set. */
 export const modelOf = (config: FullAiConfig, cliDefault = "") => {
   const p = config.provider;
-  if (hasCli(p) && config.access[p] === "cli") return config.cliModels[p] || cliDefault;
+  if (hasCli(p) && config.access[p] === "cli") {
+    const model = config.cliModels[p] || cliDefault;
+    const effort = config.cliEfforts[p];
+    return effort ? `${model} · ${effort}` : model;
+  }
   return config.models[p];
 };
+
+/** A service the user can switch to in one click: a provider and how it is reached. */
+export interface AiChoice {
+  provider: AiProvider;
+  access: AiAccess;
+}
+
+export const sameChoice = (config: FullAiConfig, c: AiChoice) =>
+  config.provider === c.provider && accessOf(config, c.provider) === c.access;
+
+/** The config switched to `c`, keeping every other setting. */
+export function withChoice(config: FullAiConfig, c: AiChoice): FullAiConfig {
+  return hasCli(c.provider)
+    ? { ...config, provider: c.provider, access: { ...config.access, [c.provider]: c.access } }
+    : { ...config, provider: c.provider };
+}
+
+/** Name of a choice in the quick switch ("Codex CLI", "OpenAI", "Ollama"). */
+export function choiceName(config: FullAiConfig, c: AiChoice): string {
+  return serviceName(withChoice(config, c));
+}
 
 /** Plain `http://` to another machine with a key: the backend refuses it. */
 export function insecureRemote(url: string): boolean {

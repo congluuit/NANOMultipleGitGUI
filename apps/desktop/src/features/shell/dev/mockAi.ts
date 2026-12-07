@@ -19,10 +19,11 @@ const ANSWER = [
 ].join(String.fromCharCode(10));
 
 let chats: AiChat[] = [];
-const KEYS = { openai: false, anthropic: false, gemini: false, compatible: false };
+const KEYS = { openai: false, anthropic: true, gemini: false, compatible: false };
 let aiConfig: Record<string, unknown> = {
   enabled: true,
-  provider: "ollama",
+  provider: "openai",
+  access: { openai: "cli", anthropic: "key", gemini: "key" },
   models: { ollama: "qwen2.5-coder:3b" },
 };
 
@@ -89,6 +90,58 @@ export function aiHandlers(): Record<string, Handler> {
         canInstall: true,
         installCommand: `npm install -g ${id}`,
         docsUrl: "https://example.com",
+        signedIn: id === "gemini" ? null : id === "codex" ? true : false,
+        account: id === "codex" ? "dev@example.com" : null,
+        plan: id === "codex" ? { kind: "business", name: "team" } : null,
+        usage:
+          id === "codex"
+            ? {
+                checkedAtMs: Date.now() - 20 * 60_000,
+                limitReached: false,
+                windows: [
+                  { minutes: 300, usedPercent: 2, resetsAtMs: Date.now() + 4 * 3600_000 },
+                  { minutes: 10080, usedPercent: 47, resetsAtMs: Date.now() + 3 * 86400_000 },
+                ],
+              }
+            : null,
+        defaultModel: id === "codex" ? "gpt-6.2-astra" : null,
+        models:
+          id === "codex"
+            ? [
+                {
+                  id: "gpt-6.2-sol",
+                  label: "GPT-6.2-Sol",
+                  efforts: ["low", "medium", "high", "xhigh", "max"],
+                  defaultEffort: "medium",
+                },
+                {
+                  id: "gpt-6.2-astra",
+                  label: "GPT-6.2-Astra",
+                  efforts: ["low", "medium", "high"],
+                  defaultEffort: "low",
+                },
+                {
+                  id: "gpt-6-luna",
+                  label: "GPT-6-Luna",
+                  efforts: ["low", "medium", "high"],
+                  defaultEffort: "medium",
+                },
+              ]
+            : id === "claude"
+              ? ["fable", "opus", "sonnet", "haiku"].map((m) => ({
+                  id: m,
+                  label: m[0]!.toUpperCase() + m.slice(1),
+                  efforts: m === "haiku" ? [] : ["low", "medium", "high", "xhigh", "max"],
+                  defaultEffort: null,
+                }))
+              : [
+                  {
+                    id: "gemini-3-flash-preview",
+                    label: "Gemini 3 Flash",
+                    efforts: [],
+                    defaultEffort: null,
+                  },
+                ],
       })),
     ai_local_services: () => [
       {

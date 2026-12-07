@@ -1,6 +1,10 @@
 import { useState } from "react";
+import type { TFunction } from "i18next";
 import { isTauri } from "@tauri-apps/api/core";
 import {
+  Check,
+  ChevronDown,
+  CircleAlert,
   CircleCheck,
   Download,
   ExternalLink,
@@ -10,14 +14,29 @@ import {
   Play,
   RefreshCw,
   SquareTerminal,
+  UserRound,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { openExternal } from "@/features/accounts/manager/openExternal";
 import { InstallProgress } from "@/features/onboarding/setup/InstallProgress";
 import {
   type AiAccess,
+  type AiCliId,
+  type AiCliModel,
   type AiCliStatus,
+  type AiCliUsage,
   type AiInstallProgress,
   type AiInstallResult,
   commands,
@@ -25,7 +44,7 @@ import {
   type LocalService,
 } from "@/ipc";
 import { cn } from "@/lib/utils";
-import { CLI_MODELS, CLI_NAMES, CLI_OF, type CliProvider, type FullAiConfig } from "./model";
+import { CLI_NAMES, CLI_OF, type CliProvider, type FullAiConfig } from "./model";
 import { refreshCli, refreshLocal, useActiveLocalService, useCliStatus } from "./queries";
 import { aiErrorText } from "./suggest";
 
@@ -106,7 +125,21 @@ export function CliPanel({
   const [error, setError] = useState<string | null>(null);
   const [loginOpened, setLoginOpened] = useState(false);
   const model = config.cliModels[provider];
-  const suggestions = CLI_MODELS[provider];
+  const effort = config.cliEfforts[provider];
+  const models = s?.models ?? [];
+  const efforts = effortsFor(models, model || (s?.defaultModel ?? ""));
+  const entry = models.find((m) => m.id === (model || s?.defaultModel));
+
+  const setModel = (next: string) => {
+    const keep =
+      effort === "" || effortsFor(models, next || (s?.defaultModel ?? "")).includes(effort);
+    save({
+      cliModels: { ...config.cliModels, [provider]: next },
+      ...(keep ? {} : { cliEfforts: { ...config.cliEfforts, [provider]: "" } }),
+    });
+  };
+  const setEffort = (next: string) =>
+    save({ cliEfforts: { ...config.cliEfforts, [provider]: next } });
 
   const install = async () => {
     setInstalling(true);
@@ -144,8 +177,7 @@ export function CliPanel({
         <SquareTerminal className="size-3.5 text-muted-foreground" />
         <span className="text-xs font-semibold">{name}</span>
         {s?.installed && (
-          <span className="flex items-center gap-1 text-[11px] text-success">
-            <CircleCheck className="size-3" />
+          <span className="text-[11px] text-muted-foreground">
             {s.version ? t("ai.cli.foundVersion", { version: s.version }) : t("ai.cli.found")}
           </span>
         )}
@@ -178,20 +210,17 @@ export function CliPanel({
           onCancel={() => void commands.aiOllamaInstallCancel()}
         />
       ) : (
-        <div className="space-y-1.5">
-          <p className="text-[11px] text-muted-foreground">
-            {t("ai.cli.loginHint", { cli: name })}
-          </p>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <Button variant="outline" size="sm" onClick={() => void login()}>
-              <LogIn />
-              {t("ai.cli.login")}
-            </Button>
-            {loginOpened && (
-              <span className="text-[11px] text-muted-foreground">{t("ai.cli.loginOpened")}</span>
-            )}
-          </div>
-        </div>
+        <>
+          <AccountRow
+            status={s}
+            name={name}
+            loginOpened={loginOpened}
+            onLogin={() => void login()}
+          />
+          {s.signedIn === true && s.plan?.kind !== "apiKey" && (
+            <UsageView id={id} name={name} usage={s.usage} />
+          )}
+        </>
       )}
 
       {result && !INSTALL_OK.has(result.outcome) && (
@@ -216,37 +245,302 @@ export function CliPanel({
       )}
       {error && <p className="text-xs text-danger">{error}</p>}
 
-      <div className="space-y-1.5">
-        <label htmlFor="ai-cli-model" className="text-xs font-medium">
-          {t("ai.model.label")}
-        </label>
+      <CliModelPicker
+        id={id}
+        name={name}
+        status={s}
+        model={model}
+        effort={effort}
+        efforts={efforts}
+        defaultEffort={entry?.defaultEffort ?? null}
+        onModel={setModel}
+        onEffort={setEffort}
+      />
+    </div>
+  );
+}
+
+/** One button with the model and effort in use; the menu lists the models and an Effort submenu. */
+function CliModelPicker({
+  id,
+  name,
+  status,
+  model,
+  effort,
+  efforts,
+  defaultEffort,
+  onModel,
+  onEffort,
+}: {
+  id: AiCliId;
+  name: string;
+  status: AiCliStatus | undefined;
+  model: string;
+  effort: string;
+  efforts: string[];
+  defaultEffort: string | null;
+  onModel: (m: string) => void;
+  onEffort: (e: string) => void;
+}) {
+  const { t } = useTranslation();
+  const models = status?.models ?? [];
+  const known = model === "" || models.some((m) => m.id === model);
+  const [custom, setCustom] = useState(!known);
+  const defaultLabel = status?.defaultModel
+    ? t("ai.cli.defaultModelNamed", { model: status.defaultModel })
+    : t("ai.cli.defaultModel");
+  const modelLabel =
+    model === "" ? defaultLabel : (models.find((m) => m.id === model)?.label ?? model);
+  const effortLabel =
+    effort || (defaultEffort ? t("ai.cli.defaultEffort", { effort: defaultEffort }) : "");
+  const noEffort =
+    id === "gemini" || models.every((m) => m.efforts.length === 0)
+      ? t("ai.cli.noEffort", { cli: name })
+      : t("ai.cli.noEffortModel");
+
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center gap-2">
+        <span className="text-xs font-medium">{t("ai.model.label")}</span>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" size="sm" className="ml-auto max-w-[70%] justify-between">
+              <span className="truncate">
+                {modelLabel}
+                {efforts.length > 0 && effortLabel && (
+                  <span className="text-muted-foreground"> · {effortLabel}</span>
+                )}
+              </span>
+              <ChevronDown />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-64">
+            <ModelItem label={defaultLabel} on={model === ""} onSelect={() => onModel("")} />
+            {models.map((m) => (
+              <ModelItem
+                key={`ai-cli-model-${m.id}`}
+                label={m.label}
+                title={m.id}
+                on={m.id === model}
+                onSelect={() => {
+                  setCustom(false);
+                  onModel(m.id);
+                }}
+              />
+            ))}
+            {!known && <ModelItem label={model} on onSelect={() => setCustom(true)} />}
+            <DropdownMenuSeparator />
+            {efforts.length === 0 ? (
+              <DropdownMenuItem disabled className="text-xs">
+                {noEffort}
+              </DropdownMenuItem>
+            ) : (
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger className="text-xs">
+                  {t("ai.cli.effort")}
+                  <span className="ml-auto text-muted-foreground">
+                    {effortLabel || t("ai.cli.defaultModel")}
+                  </span>
+                </DropdownMenuSubTrigger>
+                <DropdownMenuSubContent className="w-56">
+                  <DropdownMenuLabel className="text-[11px] font-normal text-muted-foreground">
+                    {t("ai.cli.effortHint")}
+                  </DropdownMenuLabel>
+                  <ModelItem
+                    label={
+                      defaultEffort
+                        ? t("ai.cli.defaultEffort", { effort: defaultEffort })
+                        : t("ai.cli.defaultModel")
+                    }
+                    on={effort === ""}
+                    onSelect={() => onEffort("")}
+                  />
+                  {efforts.map((e) => (
+                    <ModelItem
+                      key={`ai-cli-effort-${e}`}
+                      label={e}
+                      on={e === effort}
+                      onSelect={() => onEffort(e)}
+                    />
+                  ))}
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
+            )}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem className="text-xs" onSelect={() => setCustom(true)}>
+              {t("ai.cli.customModel")}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+      {custom && (
         <ModelInput
           id="ai-cli-model"
           value={model}
-          placeholder={t("ai.cli.defaultModel")}
-          onCommit={(v) => save({ cliModels: { ...config.cliModels, [provider]: v } })}
+          placeholder={t("ai.cli.modelPlaceholder")}
+          onCommit={onModel}
         />
-        <div className="flex flex-wrap gap-1">
-          <Button
-            variant={model === "" ? "secondary" : "outline"}
-            size="xs"
-            onClick={() => save({ cliModels: { ...config.cliModels, [provider]: "" } })}
+      )}
+      <p className="text-[11px] text-muted-foreground">{t("ai.cli.modelHint")}</p>
+    </div>
+  );
+}
+
+function ModelItem({
+  label,
+  title,
+  on,
+  onSelect,
+}: {
+  label: string;
+  title?: string;
+  on: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <DropdownMenuItem className="text-xs" title={title} onSelect={onSelect}>
+      <span className="truncate">{label}</span>
+      {on && <Check className="ml-auto text-primary" />}
+    </DropdownMenuItem>
+  );
+}
+
+/** Effort levels of `model`; for a model the app does not know, those every listed model has. */
+function effortsFor(models: AiCliModel[], model: string): string[] {
+  const entry = models.find((m) => m.id === model);
+  if (entry) return entry.efforts;
+  if (model !== "" || models.length === 0) return [];
+  const withEffort = models.filter((m) => m.efforts.length > 0);
+  return withEffort[0]?.efforts.filter((e) => withEffort.every((m) => m.efforts.includes(e))) ?? [];
+}
+
+function AccountRow({
+  status,
+  name,
+  loginOpened,
+  onLogin,
+}: {
+  status: AiCliStatus;
+  name: string;
+  loginOpened: boolean;
+  onLogin: () => void;
+}) {
+  const { t } = useTranslation();
+  const plan = status.plan;
+  const signedIn = status.signedIn === true;
+  return (
+    <div className="space-y-1.5">
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        {signedIn ? (
+          <span className="flex min-w-0 items-center gap-1.5 text-success">
+            <CircleCheck className="size-3.5 shrink-0" />
+            <span className="truncate">
+              {status.account
+                ? t("ai.cli.signedIn", { account: status.account })
+                : t("ai.cli.signedInNoName")}
+            </span>
+          </span>
+        ) : status.signedIn === false ? (
+          <span className="flex items-center gap-1.5 text-warning">
+            <CircleAlert className="size-3.5" />
+            {t("ai.cli.signedOut")}
+          </span>
+        ) : null}
+        {signedIn && plan && (
+          <span
+            className="flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px]"
+            title={plan.name}
           >
-            {t("ai.cli.defaultModel")}
-          </Button>
-          {suggestions.map((m) => (
-            <Button
-              key={`ai-cli-model-${m}`}
-              variant={m === model ? "secondary" : "outline"}
-              size="xs"
-              onClick={() => save({ cliModels: { ...config.cliModels, [provider]: m } })}
-            >
-              {m}
-            </Button>
-          ))}
-        </div>
-        <p className="text-[11px] text-muted-foreground">{t("ai.cli.modelHint")}</p>
+            <UserRound className="size-3 text-muted-foreground" />
+            {plan.kind ? t(`ai.cli.plan.${plan.kind}`) : plan.name}
+            {plan.kind && plan.kind !== "apiKey" && (
+              <span className="text-muted-foreground">({plan.name})</span>
+            )}
+          </span>
+        )}
+        <Button
+          variant={signedIn ? "outline" : "default"}
+          size="xs"
+          className="ml-auto"
+          onClick={onLogin}
+        >
+          <LogIn />
+          {signedIn ? t("ai.cli.switchAccount") : t("ai.cli.login")}
+        </Button>
       </div>
+      {loginOpened ? (
+        <p className="text-[11px] text-muted-foreground">{t("ai.cli.loginOpened")}</p>
+      ) : !signedIn ? (
+        <p className="text-[11px] text-muted-foreground">{t("ai.cli.loginHint", { cli: name })}</p>
+      ) : status.id === "codex" ? (
+        <p className="text-[11px] text-muted-foreground">{t("ai.cli.codexAccounts")}</p>
+      ) : null}
+    </div>
+  );
+}
+
+function windowLabel(t: TFunction, minutes: number): string {
+  if (minutes === 300) return t("ai.cli.usage.fiveHour");
+  if (minutes === 10080) return t("ai.cli.usage.week");
+  return t("ai.cli.usage.hours", { hours: Math.round(minutes / 60) });
+}
+
+function UsageView({ id, name, usage }: { id: AiCliId; name: string; usage: AiCliUsage | null }) {
+  const { t, i18n } = useTranslation();
+  if (id === "gemini") return null;
+  if (!usage) {
+    return (
+      <p className="text-[11px] text-muted-foreground">
+        {id === "codex" ? t("ai.cli.usage.noneCodex") : t("ai.cli.usage.noneClaude")}
+      </p>
+    );
+  }
+  const when = (ms: number) =>
+    new Date(ms).toLocaleString(i18n.language, {
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  return (
+    <div className="space-y-1.5" data-testid="ai-cli-usage">
+      <div className="text-xs font-medium">{t("ai.cli.usage.title")}</div>
+      {usage.windows.map((w) => {
+        const used = Math.min(100, Math.max(0, w.usedPercent ?? 0));
+        return (
+          <div key={`ai-usage-${w.minutes}`} className="space-y-0.5 text-[11px]">
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <span>{windowLabel(t, w.minutes)}</span>
+              <span className={cn("tabular-nums", used >= 90 && "text-danger")}>
+                {t("ai.cli.usage.used", { percent: Math.round(used) })}
+              </span>
+              {w.resetsAtMs !== null && (
+                <span className="ml-auto text-muted-foreground">
+                  {t("ai.cli.usage.resets", { time: when(w.resetsAtMs) })}
+                </span>
+              )}
+            </div>
+            <div
+              className="h-1.5 overflow-hidden rounded bg-muted"
+              role="meter"
+              aria-label={windowLabel(t, w.minutes)}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(used)}
+            >
+              <div
+                className={cn("h-full", used >= 90 ? "bg-danger" : "bg-primary")}
+                style={{ width: `${used}%` }}
+              />
+            </div>
+          </div>
+        );
+      })}
+      {usage.limitReached && <p className="text-[11px] text-danger">{t("ai.cli.usage.reached")}</p>}
+      {usage.checkedAtMs !== null && (
+        <p className="text-[11px] text-muted-foreground">
+          {t("ai.cli.usage.checked", { cli: name, time: when(usage.checkedAtMs) })}
+        </p>
+      )}
     </div>
   );
 }

@@ -1220,12 +1220,34 @@ export type AiChatStart = {
 
 export type AiCliId = "claude" | "codex" | "gemini";
 
-/**  Model passed to each command-line tool; empty uses the tool's own default. */
+export type AiCliModel = {
+	id: string,
+	label: string,
+	/**  Effort levels the model accepts; empty when the tool has no effort setting. */
+	efforts: string[],
+	defaultEffort: string | null,
+};
+
+/**
+ *  One text setting per command-line tool (its model, its effort); empty uses the tool's own
+ *  default.
+ */
 export type AiCliModels = {
 	openai?: string,
 	anthropic?: string,
 	gemini?: string,
 };
+
+export type AiCliPlan = {
+	/**  `None` for a plan name the app does not know. */
+	kind: AiCliPlanKind | null,
+	/**  The vendor's own name for it ("plus", "team", "max"). */
+	name: string,
+};
+
+export type AiCliPlanKind = "personal" | "business" | 
+/**  Signed in with an API key: paid per use, no plan limits. */
+"apiKey";
 
 export type AiCliStatus = {
 	id: AiCliId,
@@ -1236,6 +1258,33 @@ export type AiCliStatus = {
 	canInstall: boolean,
 	installCommand: string,
 	docsUrl: string,
+	/**  `None` when the tool gives no way to tell. */
+	signedIn: boolean | null,
+	/**  Who is signed in ("name@example.com, team"), when the tool says. */
+	account: string | null,
+	/**  Models the tool offers, best known first. */
+	models: AiCliModel[],
+	/**  The tool's own default model (from its settings), when set. */
+	defaultModel: string | null,
+	/**  Plan of the signed-in account: personal or business (one email can have both). */
+	plan: AiCliPlan | null,
+	/**  How much of the plan's limits is used, as the tool last recorded it. */
+	usage: AiCliUsage | null,
+};
+
+export type AiCliUsage = {
+	/**  When the tool recorded these numbers (they change only when it runs). */
+	checkedAtMs: number | null,
+	windows: AiCliUsageWindow[],
+	/**  A limit is used up: requests fail until it resets. */
+	limitReached: boolean,
+};
+
+export type AiCliUsageWindow = {
+	/**  Length of the limit window: 300 is the 5 hour limit, 10080 the weekly one. */
+	minutes: number,
+	usedPercent: number | null,
+	resetsAtMs: number | null,
 };
 
 /**  Stored under [`KEY_AI_CONFIG`]. Off by default. */
@@ -1252,6 +1301,8 @@ export type AiConfig = {
 	includeBody?: boolean,
 	access?: AiAccessModes,
 	cliModels?: AiCliModels,
+	/**  Reasoning effort passed to the tool (`low`, `high`...), where it has one. */
+	cliEfforts?: AiCliModels,
 };
 
 /**  Which changes the message describes. */

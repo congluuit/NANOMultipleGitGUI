@@ -386,6 +386,7 @@ mod tests {
         ];
         let target = |provider| Target {
             cli: false,
+            effort: String::new(),
             provider,
             base_url: "https://x".into(),
             model: "m".into(),

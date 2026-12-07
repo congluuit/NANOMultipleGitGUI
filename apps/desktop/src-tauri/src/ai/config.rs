@@ -123,7 +123,8 @@ pub struct AiAccessModes {
     pub gemini: AiAccess,
 }
 
-/// Model passed to each command-line tool; empty uses the tool's own default.
+/// One text setting per command-line tool (its model, its effort); empty uses the tool's own
+/// default.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "camelCase", default)]
 pub struct AiCliModels {
@@ -148,6 +149,8 @@ pub struct AiConfig {
     pub include_body: bool,
     pub access: AiAccessModes,
     pub cli_models: AiCliModels,
+    /// Reasoning effort passed to the tool (`low`, `high`...), where it has one.
+    pub cli_efforts: AiCliModels,
 }
 
 impl Default for AiConfig {
@@ -163,6 +166,7 @@ impl Default for AiConfig {
             include_body: true,
             access: AiAccessModes::default(),
             cli_models: AiCliModels::default(),
+            cli_efforts: AiCliModels::default(),
         }
     }
 }
@@ -185,6 +189,16 @@ impl AiConfig {
                 return Err(AiError::invalid("model name is not valid"));
             }
         }
+        for e in [
+            &mut self.cli_efforts.openai,
+            &mut self.cli_efforts.anthropic,
+            &mut self.cli_efforts.gemini,
+        ] {
+            *e = e.trim().to_ascii_lowercase();
+            if e.len() > 16 || !e.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') {
+                return Err(AiError::invalid("effort level is not valid"));
+            }
+        }
         self.compatible_base_url = normalize_base_url(&self.compatible_base_url)?;
         self.ollama_url = match normalize_base_url(&self.ollama_url)? {
             u if u.is_empty() => DEFAULT_OLLAMA_URL.into(),
@@ -202,6 +216,18 @@ impl AiConfig {
             AiProvider::Ollama | AiProvider::Compatible => AiAccess::Key,
         };
         access == AiAccess::Cli
+    }
+
+    /// Effort for the tool in use; empty outside CLI mode.
+    pub fn effort(&self) -> &str {
+        if !self.uses_cli() {
+            return "";
+        }
+        match self.provider {
+            AiProvider::Openai => &self.cli_efforts.openai,
+            AiProvider::Anthropic => &self.cli_efforts.anthropic,
+            _ => &self.cli_efforts.gemini,
+        }
     }
 
     pub fn model(&self) -> &str {

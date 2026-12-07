@@ -45,6 +45,7 @@ fn cfg(provider: AiProvider) -> AiConfig {
 fn target(provider: AiProvider, base: &str, key: Option<&str>) -> Target {
     Target {
         cli: false,
+        effort: String::new(),
         provider,
         base_url: base.to_owned(),
         model: "test-model".into(),

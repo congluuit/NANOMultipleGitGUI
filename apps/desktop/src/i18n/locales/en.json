@@ -4040,7 +4040,8 @@
       "enableHint": "When off, the AI button is hidden and the app sends nothing anywhere.",
       "hint": "Off. Turn it on to get a button that writes commit messages for you.",
       "using": "Using: {{service}} · {{model}}",
-      "open": "AI settings…"
+      "open": "AI settings…",
+      "switch": "Service"
     },
     "provider": {
       "title": "Choose where the AI runs",
@@ -4189,7 +4190,37 @@
       "login": "Sign in",
       "loginOpened": "A terminal window opened. Finish the sign-in there.",
       "defaultModel": "Tool default",
-      "modelHint": "Leave empty to use the tool's default model. A small model is faster for commit messages."
+      "modelHint": "A small model writes commit messages faster.",
+      "signedIn": "Signed in: {{account}}",
+      "signedInNoName": "Signed in",
+      "signedOut": "Not signed in",
+      "switchAccount": "Switch account",
+      "codexAccounts": "One email can have a personal and a business ChatGPT account. To use the other one, click Switch account and choose it when you sign in.",
+      "plan": {
+        "personal": "Personal",
+        "business": "Business",
+        "apiKey": "API key"
+      },
+      "defaultModelNamed": "Tool default ({{model}})",
+      "modelPlaceholder": "Or type a model name",
+      "effort": "Effort",
+      "effortHint": "Lower effort answers faster. A commit message rarely needs more than low.",
+      "noEffort": "{{cli}} has no effort setting.",
+      "noEffortModel": "This model has no effort setting.",
+      "usage": {
+        "title": "Usage of your plan",
+        "fiveHour": "5-hour limit",
+        "week": "Weekly limit",
+        "hours": "{{hours}}-hour limit",
+        "used": "{{percent}}% used",
+        "resets": "resets {{time}}",
+        "checked": "As {{cli}} last recorded it, {{time}}.",
+        "reached": "A limit is used up: requests fail until it resets. Switch to another account or service until then.",
+        "noneCodex": "Usage shows here after Codex has run once, for example after Test connection.",
+        "noneClaude": "Claude Code has not recorded usage for this account yet. Run /usage in Claude Code, then click Check again."
+      },
+      "defaultEffort": "Default ({{effort}})",
+      "customModel": "Other model…"
     },
     "local": {
       "title": "Found on this computer",

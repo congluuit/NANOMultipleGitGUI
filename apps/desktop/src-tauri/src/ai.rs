@@ -286,6 +286,7 @@ pub async fn test_impl(
         cli::ask(
             cfg.provider,
             cfg.model(),
+            cfg.effort(),
             "Reply with the single word OK.",
             "OK?",
             cancel,

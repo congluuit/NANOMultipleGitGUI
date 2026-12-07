@@ -2,9 +2,10 @@ import { MessageSquareText, Settings2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { cn } from "@/lib/utils";
 import { useUi } from "@/stores/ui";
-import { modelOf, serviceName } from "./model";
-import { saveAiConfig, useAiConfig } from "./queries";
+import { choiceName, modelOf, sameChoice, serviceName, withChoice } from "./model";
+import { saveAiConfig, useAiChoices, useAiConfig } from "./queries";
 import { openAiSettings } from "./store";
 import { openAiHelp } from "./help/store";
 
@@ -13,6 +14,7 @@ export function AiSettingsSection() {
   const { t } = useTranslation();
   const config = useAiConfig();
   const enabled = config?.enabled ?? false;
+  const choices = useAiChoices(config);
 
   return (
     <div className="space-y-2" data-testid="ai-settings">
@@ -45,6 +47,39 @@ export function AiSettingsSection() {
           className="mt-0.5"
         />
       </div>
+      {config && enabled && choices.length > 1 && (
+        <div className="space-y-1">
+          <div id="settings-ai-switch" className="text-[11px] text-muted-foreground">
+            {t("ai.settings.switch")}
+          </div>
+          <div
+            className="flex flex-wrap gap-1"
+            role="radiogroup"
+            aria-labelledby="settings-ai-switch"
+          >
+            {choices.map((c) => {
+              const on = sameChoice(config, c);
+              return (
+                <button
+                  key={`ai-choice-${c.provider}-${c.access}`}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => {
+                    if (!on) void saveAiConfig(withChoice(config, c));
+                  }}
+                  className={cn(
+                    "rounded-md border px-2 py-1 text-[11px] transition-colors hover:bg-accent",
+                    on && "border-primary bg-accent font-medium",
+                  )}
+                >
+                  {choiceName(config, c)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
       <Button
         variant="outline"
         size="sm"

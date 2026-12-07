@@ -4040,7 +4040,8 @@
       "enableHint": "Tắt thì nút AI không hiện và app không gửi gì đi đâu.",
       "hint": "Đang tắt. Bật lên để có nút viết commit message giúp bạn.",
       "using": "Đang dùng: {{service}} · {{model}}",
-      "open": "Cài đặt AI…"
+      "open": "Cài đặt AI…",
+      "switch": "Dịch vụ"
     },
     "provider": {
       "title": "Chọn nguồn AI",
@@ -4189,7 +4190,37 @@
       "login": "Đăng nhập",
       "loginOpened": "Đã mở cửa sổ terminal. Hoàn tất đăng nhập ở đó.",
       "defaultModel": "Mặc định của công cụ",
-      "modelHint": "Để trống thì dùng model mặc định của công cụ. Model nhỏ viết commit message nhanh hơn."
+      "modelHint": "Model nhỏ viết commit message nhanh hơn.",
+      "signedIn": "Đã đăng nhập: {{account}}",
+      "signedInNoName": "Đã đăng nhập",
+      "signedOut": "Chưa đăng nhập",
+      "switchAccount": "Đổi tài khoản",
+      "codexAccounts": "Một email có thể có cả tài khoản ChatGPT cá nhân và doanh nghiệp. Muốn dùng tài khoản kia, bấm Đổi tài khoản rồi chọn nó khi đăng nhập.",
+      "plan": {
+        "personal": "Cá nhân",
+        "business": "Doanh nghiệp",
+        "apiKey": "API key"
+      },
+      "defaultModelNamed": "Mặc định của tool ({{model}})",
+      "modelPlaceholder": "Hoặc gõ tên model",
+      "effort": "Effort (mức suy nghĩ)",
+      "effortHint": "Effort thấp trả lời nhanh hơn. Viết commit message hiếm khi cần hơn mức low.",
+      "noEffort": "{{cli}} không có tùy chọn effort.",
+      "noEffortModel": "Model này không có tùy chọn effort.",
+      "usage": {
+        "title": "Mức đã dùng của gói",
+        "fiveHour": "Giới hạn 5 giờ",
+        "week": "Giới hạn tuần",
+        "hours": "Giới hạn {{hours}} giờ",
+        "used": "đã dùng {{percent}}%",
+        "resets": "đặt lại {{time}}",
+        "checked": "Theo số liệu {{cli}} ghi lần cuối, {{time}}.",
+        "reached": "Đã hết một giới hạn: yêu cầu sẽ lỗi cho tới khi được đặt lại. Trong lúc chờ, hãy chuyển sang tài khoản hoặc dịch vụ khác.",
+        "noneCodex": "Mức đã dùng hiện ở đây sau khi Codex chạy ít nhất một lần, ví dụ sau khi bấm Kiểm tra kết nối.",
+        "noneClaude": "Claude Code chưa ghi mức đã dùng cho tài khoản này. Chạy /usage trong Claude Code rồi bấm Kiểm tra lại."
+      },
+      "defaultEffort": "Mặc định ({{effort}})",
+      "customModel": "Model khác…"
     },
     "local": {
       "title": "Tìm thấy trên máy này",

@@ -26,6 +26,7 @@ tauri-plugin-opener = "2"
 tauri-plugin-notification = "2"
 serde = { workspace = true }
 serde_json = { workspace = true }
+base64 = "0.22"
 thiserror = { workspace = true }
 tracing = { workspace = true }
 # tauri-specta is pre-1.0: versions must be pinned exactly and kept in lockstep.

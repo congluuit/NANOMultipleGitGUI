@@ -46,6 +46,8 @@ pub struct Target {
     pub provider: AiProvider,
     /// Answer through the service's command-line tool instead of its HTTP API.
     pub cli: bool,
+    /// Effort level for the command-line tool; empty for its default.
+    pub effort: String,
     pub base_url: String,
     pub model: String,
     pub key: Option<Zeroizing<String>>,
@@ -65,6 +67,7 @@ impl Target {
             return Ok(Self {
                 provider,
                 cli: true,
+                effort: cfg.effort().to_owned(),
                 base_url: String::new(),
                 model: cfg.model().trim().to_owned(),
                 key: None,
@@ -114,6 +117,7 @@ impl Target {
         Ok(Self {
             provider,
             cli: false,
+            effort: String::new(),
             base_url,
             model,
             key,
@@ -456,6 +460,7 @@ pub async fn complete(
         return super::cli::ask(
             target.provider,
             &target.model,
+            &target.effort,
             &prompt.system,
             &prompt.user,
             cancel,
@@ -477,7 +482,15 @@ pub async fn converse(
 ) -> Result<String, AiError> {
     if target.cli {
         let user = cli_transcript(turns);
-        return super::cli::ask(target.provider, &target.model, system, &user, cancel).await;
+        return super::cli::ask(
+            target.provider,
+            &target.model,
+            &target.effort,
+            system,
+            &user,
+            cancel,
+        )
+        .await;
     }
     let (url, body) = messages_request(target, system, turns, false, max_tokens);
     send_completion(http, target, &url, &body, cancel).await

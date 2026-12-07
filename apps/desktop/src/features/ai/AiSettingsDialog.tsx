@@ -63,6 +63,7 @@ import {
 import { AccessToggle, CliPanel, LocalServicesPicker } from "./AccessPanels";
 import { OllamaPanel } from "./OllamaPanel";
 import {
+  refreshCli,
   saveAiConfig,
   setAiSettings,
   useActiveLocalService,
@@ -343,6 +344,8 @@ function CloudPanel({
       if (!(isAiError(e) && e.kind === "cancelled")) setTestError(aiErrorText(t, e));
     } finally {
       setTesting((cur) => (cur === id ? null : cur));
+      // A test run through a CLI shows its sign-in and records fresh usage.
+      if (viaCli) void refreshCli();
     }
   };
 
