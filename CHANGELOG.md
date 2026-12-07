@@ -5,6 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-07
+
+### Added
+
+- **Switch AI service from Settings**: under AI commit messages, a row lists the services that are ready (a signed-in CLI, a saved key, Ollama running). One click switches, without opening AI settings.
+- **Your plan and its usage**: for Codex CLI and Claude Code, AI settings shows whether the account is personal or business and how much of the 5-hour and weekly limits is used, with the time each one resets. One email can have both a personal and a business ChatGPT account; **Switch account** signs in with the other one.
+- **Model and effort in one menu**: the model button lists the models the tool offers (Codex reads its own list) with an Effort submenu (low to max where the model supports it), and **Other model…** to type a name.
+
+### Fixed
+
+- Codex CLI, Claude Code and Gemini CLI no longer show **Sign in** when you are already signed in. The app now asks each tool, and checks again when you come back from the sign-in window.
+
 ## [1.5.0] - 2026-12-07
 
 ### Added
