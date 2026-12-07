@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- New app icon: the same N with branches, redrawn with cleaner shapes and less gradient.
+
 ## [1.5.0] - 2026-12-07
 
 ### Added
