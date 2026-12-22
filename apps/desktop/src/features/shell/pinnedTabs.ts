@@ -4,6 +4,7 @@
  */
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { shownTabs } from "@/features/projects/store";
 import type { RepoTab } from "@/ipc";
 
 interface PinnedTabsState {
@@ -32,9 +33,12 @@ export function orderTabs<T extends Pick<RepoTab, "id">>(
   return [...tabs.filter((t) => set.has(t.id)), ...tabs.filter((t) => !set.has(t.id))];
 }
 
-/** Tabs as shown in the strip right now (used by Ctrl+Tab and "close to the right"). */
+/**
+ * Tabs as shown in the strip right now: those of the current project, pinned ones first. Ctrl+Tab
+ * and the "Close ..." items of the tab menu only act on these.
+ */
 export function displayedTabs<T extends Pick<RepoTab, "id">>(tabs: readonly T[]): T[] {
-  return orderTabs(tabs, usePinnedTabs.getState().pinned);
+  return orderTabs(shownTabs(tabs), usePinnedTabs.getState().pinned);
 }
 
 export function isPinned(id: number): boolean {

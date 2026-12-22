@@ -36,6 +36,8 @@ mod linked_worktrees;
 mod mywork;
 // Phase 3B.2: first-run setup (tool check / install, progress).
 mod onboarding;
+// Named groups of repositories (tab strip).
+mod projects;
 // Phase 4.1: pull requests (GitHub) / merge requests (GitLab).
 mod publish;
 mod pulls;
@@ -97,6 +99,12 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
             repos::recent_repos,
             repos::recent_remove,
             repos::repo_refs,
+            projects::projects_state,
+            projects::project_save,
+            projects::project_set_member,
+            projects::project_delete,
+            projects::projects_set_view,
+            projects::project_repos,
             worktree::worktree_status,
             worktree::file_diff,
             worktree::file_contents,
@@ -432,6 +440,7 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
             tools::sparse_disable,
             tools::repo_stats,
             tools::workspace_overview,
+            tools::repo_pending,
             tools::server_limits,
             tools::server_limit_learn,
             tools::os_notify,
@@ -572,9 +581,9 @@ mod tests {
 
     #[test]
     fn app_info_serializes_camel_case() {
-        let info = AppInfo::current("NANOMultipleGitGUI", "0.0.1");
+        let info = AppInfo::current(commands::APP_NAME, "0.0.1");
         let json = serde_json::to_value(&info).unwrap();
-        assert_eq!(json["name"], "NANOMultipleGitGUI");
+        assert_eq!(json["name"], "NANO Multiple Git GUI");
         assert_eq!(json["version"], "0.0.1");
         assert_eq!(json["os"], std::env::consts::OS);
         assert_eq!(json["arch"], std::env::consts::ARCH);

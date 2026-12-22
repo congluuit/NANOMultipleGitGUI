@@ -19,7 +19,7 @@
     "active": false,
     "publisher": "Cong Luu",
     "copyright": "Copyright 2026 Cong Luu. Licensed under Apache-2.0.",
-    "shortDescription": "NANOMultipleGitGUI Setup",
+    "shortDescription": "NANO Multiple Git GUI Setup",
     "icon": [
       "../../desktop/src-tauri/icons/32x32.png",
       "../../desktop/src-tauri/icons/128x128.png",

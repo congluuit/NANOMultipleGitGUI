@@ -1,8 +1,8 @@
 # Privacy / Quyền riêng tư
 
-**Tóm tắt:** NANOMultipleGitGUI chạy hoàn toàn trên máy của bạn. Dự án **không vận hành máy chủ nào** và **không thu thập dữ liệu** của bạn. Telemetry **mặc định tắt**.
+**Tóm tắt:** NANO Multiple Git GUI chạy hoàn toàn trên máy của bạn. Dự án **không vận hành máy chủ nào** và **không thu thập dữ liệu** của bạn. Telemetry **mặc định tắt**.
 
-**Summary:** NANOMultipleGitGUI runs entirely on your computer. The project **operates no servers** and **collects none of your data**. Telemetry is **off by default**.
+**Summary:** NANO Multiple Git GUI runs entirely on your computer. The project **operates no servers** and **collects none of your data**. Telemetry is **off by default**.
 
 ## What stays on your device
 

@@ -102,3 +102,27 @@ test("statistics show authors and the most changed files", async ({ page }) => {
   await expect(dialog.getByText("Hoang Nguyen")).toBeVisible();
   await expect(dialog.getByText("session.ts")).toBeVisible();
 });
+
+test("projects show their own tabs, and switching comes back to the tab used last", async ({
+  page,
+}) => {
+  await page.goto("/?mock=shell&lang=en&projects");
+  await expect(page.getByRole("tab")).toHaveCount(5);
+  const switcher = page.getByTestId("project-switcher");
+  await expect(switcher).toHaveAccessibleName(
+    "Project: Space Miner. Work is also waiting in: Web shop",
+  );
+
+  await switcher.click();
+  await page.getByRole("menuitemradio", { name: /Web shop/ }).click();
+  await expect(page.getByRole("tab", { name: /web-store.*3 commits to push/ })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+
+  await switcher.click();
+  await page.getByRole("menuitem", { name: "Delete Web shop" }).click();
+  await expect(page.getByRole("tab")).toHaveCount(12);
+  await page.getByRole("button", { name: "Restore project" }).click();
+  await expect(page.getByRole("tab")).toHaveCount(5);
+});

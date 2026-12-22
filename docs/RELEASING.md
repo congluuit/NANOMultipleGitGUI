@@ -37,6 +37,8 @@ Repo → **Settings → Secrets and variables → Actions**:
 | Secrets   | `TAURI_SIGNING_PRIVATE_KEY`          | Nội dung file private key (bước A2)                      |
 | Secrets   | `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Mật khẩu của private key (bước A2)                       |
 
+Muốn tạm bỏ macOS (ví dụ hết phút Actions), thêm variable `SKIP_MACOS` = `true` trước khi đẩy tag. Trang Release khi đó dẫn tới bản `.dmg` mới nhất đang có, còn app trên Mac không nhận được bản cập nhật này. Xóa variable là build macOS trở lại.
+
 `NANOMGG_GITHUB_REPO` (`owner/repo`, dùng cho link "About" và nơi app tìm bản cập nhật) được CI tự đặt bằng `github.repository` — không cần khai báo.
 
 ### A2. Khóa ký gói cập nhật (bật Check for Update)

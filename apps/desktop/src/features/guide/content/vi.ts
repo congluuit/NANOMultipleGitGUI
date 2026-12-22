@@ -13,7 +13,7 @@ export const guideVi: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "NANOMultipleGitGUI giúp bạn dùng Git bằng nút bấm thay vì gõ lệnh, và được làm cho người có nhiều tài khoản GitHub / GitLab (ví dụ một tài khoản công ty, một tài khoản cá nhân). Mỗi repo nhớ nó dùng tài khoản nào, nên commit và push luôn đi đúng tên.",
+            text: "NANO Multiple Git GUI giúp bạn dùng Git bằng nút bấm thay vì gõ lệnh, và được làm cho người có nhiều tài khoản GitHub / GitLab (ví dụ một tài khoản công ty, một tài khoản cá nhân). Mỗi repo nhớ nó dùng tài khoản nào, nên commit và push luôn đi đúng tên.",
           },
           {
             kind: "term",
@@ -93,6 +93,38 @@ export const guideVi: GuideTopic[] = [
           {
             kind: "p",
             text: "Các repo đang mở sẽ hiện lại thành tab ở lần mở app sau. Nút **+** cũng liệt kê các repo mở gần đây.",
+          },
+        ],
+      },
+      {
+        id: "projects",
+        title: "Nhóm tab theo Project",
+        blocks: [
+          {
+            kind: "steps",
+            items: [
+              "Bấm nút hình các lớp xếp chồng bên trái dãy tab, chọn **Tạo Project mới…**. Đặt tên rồi tick các repo thuộc Project.",
+              "Bấm lại nút đó để chuyển Project. Thanh tab chỉ hiện tab của Project đó và quay về tab bạn dùng gần nhất.",
+              "Bấm chuột phải vào tab > **Project** để thêm repo vào Project hoặc bỏ ra.",
+            ],
+          },
+          {
+            kind: "p",
+            text: "Tab của các Project khác vẫn mở ngầm. Một repo có thể nằm trong nhiều Project. Repo bạn mở khi đang xem một Project sẽ tự vào Project đó nếu chưa thuộc Project nào. Xóa Project chỉ bỏ nhóm, không đóng tab và không đổi file nào.",
+          },
+        ],
+      },
+      {
+        id: "tab-badges",
+        title: "Badge trên tab",
+        blocks: [
+          {
+            kind: "p",
+            text: "Mỗi tab cho biết repo còn việc gì: file chưa commit, commit cần pull (mũi tên xuống), commit cần push (mũi tên lên) và file xung đột. Rê chuột lên tab để đọc bằng chữ. Chấm tròn trên nút Project nghĩa là Project khác còn việc chưa làm.",
+          },
+          {
+            kind: "p",
+            text: "Để biết server có commit mới, app tự fetch ngầm các tab đang mở khác, từng repo một và mỗi repo tối đa 15 phút một lần. App chỉ làm vậy với repo đã gắn tài khoản và đã đăng nhập.",
           },
         ],
       },

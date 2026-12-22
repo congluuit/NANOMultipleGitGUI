@@ -4,6 +4,7 @@
  */
 import i18n from "i18next";
 import { cachedRepoAccount } from "@/features/accounts/switcher/hooks";
+import { shownTabs } from "@/features/projects/store";
 import { useUi } from "@/stores/ui";
 import { useWorkspace } from "@/stores/workspace";
 import { usePinnedTabs } from "./pinnedTabs";
@@ -42,10 +43,10 @@ export function canGroupByAccount(
 
 export const accountOfTab = (id: number) => cachedRepoAccount(id).account?.id ?? null;
 
-/** Regroups the open tabs and saves the order. */
+/** Regroups the tabs shown now and saves the order. */
 export async function groupTabsByAccount() {
   const { tabs, reorder } = useWorkspace.getState();
-  const order = tabs.map((t) => t.id);
+  const order = shownTabs(tabs).map((t) => t.id);
   const next = groupByAccount(order, usePinnedTabs.getState().pinned, accountOfTab);
   if (next.every((id, i) => id === order[i])) {
     useUi.getState().showNotice({ kind: "info", message: i18n.t("tabs.alreadyGrouped") });

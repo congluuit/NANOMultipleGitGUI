@@ -8,6 +8,7 @@ import {
   FolderPlus,
   Group,
   History,
+  Layers,
   Pin,
   PinOff,
   Plus,
@@ -32,6 +33,9 @@ import {
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuSeparator,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
 import {
@@ -49,6 +53,13 @@ import { AccountPill } from "@/features/accounts/AccountPill";
 import { useRepoAccount } from "@/features/accounts/switcher";
 import { openCloneDialog } from "@/features/clone/commands";
 import { openCommandPalette } from "@/features/command-palette/store";
+import { badgesWidth, hasPending, pendingText } from "@/features/pending/model";
+import { PendingBadges } from "@/features/pending/PendingBadges";
+import { usePending, usePendingMap } from "@/features/pending/queries";
+import { toggleMember } from "@/features/projects/actions";
+import { projectsWith, tabsInView } from "@/features/projects/model";
+import { ProjectSwitcher } from "@/features/projects/ProjectSwitcher";
+import { useProjects } from "@/features/projects/store";
 import {
   closeAllRepositories,
   closeOtherRepositories,
@@ -129,6 +140,42 @@ function NewTabMenu() {
   );
 }
 
+/** "Projects" in the tab menu: tick the projects this repository belongs to. */
+function ProjectsSubmenu({ tab }: { tab: RepoTab }) {
+  const { t } = useTranslation();
+  const projects = useProjects((s) => s.projects);
+  const openDialog = useProjects((s) => s.openDialog);
+  return (
+    <ContextMenuSub>
+      <ContextMenuSubTrigger>
+        <Layers />
+        {t("projects.menu")}
+      </ContextMenuSubTrigger>
+      <ContextMenuSubContent className="max-h-80 w-60 overflow-y-auto">
+        {projects.map((p) => {
+          const member = p.repoIds.includes(tab.id);
+          return (
+            <ContextMenuItem
+              key={p.id}
+              role="menuitemcheckbox"
+              aria-checked={member}
+              onSelect={() => void toggleMember(p, tab.id, tab.name)}
+            >
+              <Check className={member ? undefined : "invisible"} />
+              <span className="truncate">{p.name}</span>
+            </ContextMenuItem>
+          );
+        })}
+        {projects.length > 0 && <ContextMenuSeparator />}
+        <ContextMenuItem onSelect={() => openDialog({ id: null, repoIds: [tab.id] })}>
+          <FolderPlus />
+          {t("projects.newWith")}
+        </ContextMenuItem>
+      </ContextMenuSubContent>
+    </ContextMenuSub>
+  );
+}
+
 export interface TabDropMark {
   id: number;
   after: boolean;
@@ -138,6 +185,11 @@ export interface TabDropMark {
  * One repo tab; its icon (and top edge when active) take the color of the repo's account.
  * Pinned tabs are narrower and show a pin instead of the close button.
  */
+/** In a crowded strip, a tab shrinks until this much of the repository name is left. */
+const NAME_CHARS = 10;
+/** Pixels of a tab around its name and badges: padding, icons, gaps, close button. */
+const TAB_FRAME = 82;
+
 function RepoTabItem({
   tab,
   active,
@@ -165,7 +217,18 @@ function RepoTabItem({
   const setActive = useWorkspace((s) => s.setActive);
   const canReopen = useWorkspace((s) => s.recentlyClosed.length > 0);
   const { color, label } = useRepoAccount(tab.missing ? null : tab.id);
-  const tip = tab.missing ? `${t("tabs.missing")}: ${tab.path}` : tab.path;
+  const pending = usePending(tab);
+  const projects = useProjects((s) => s.projects);
+  const tip = [
+    tab.missing ? `${t("tabs.missing")}: ${tab.path}` : tab.path,
+    label ? `● ${label}` : null,
+    projectsWith(projects, tab.id)
+      .map((p) => p.name)
+      .join(", "),
+    hasPending(pending) ? pendingText(t, pending) : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const isMac = navigator.userAgent.includes("Mac");
   const shadows = [
     // Account color: a full top edge on the active tab, a faint bottom line on the others,
@@ -185,7 +248,7 @@ function RepoTabItem({
           role="tab"
           aria-selected={active}
           tabIndex={0}
-          title={label ? `${tip} · ● ${label}` : tip}
+          title={tip}
           data-tab-id={tab.id}
           data-pinned={pinned || undefined}
           data-account-color={color ?? undefined}
@@ -197,12 +260,20 @@ function RepoTabItem({
           onAuxClick={(e) => e.button === 1 && !pinned && void closeRepository(tab.id)}
           className={cn(
             "group flex h-8 shrink cursor-default items-center gap-2 rounded-t-md border border-b-0 text-xs select-none",
-            pinned ? "max-w-32 min-w-16 px-2" : "max-w-48 min-w-24 px-3",
+            pinned ? "max-w-32 min-w-16 px-2" : "max-w-48 px-3",
+            hasPending(pending) && "max-w-72",
             active
               ? "bg-background font-medium"
               : "border-transparent text-muted-foreground hover:bg-surface",
           )}
-          style={shadows.length ? { boxShadow: shadows.join(", ") } : undefined}
+          style={{
+            boxShadow: shadows.join(", ") || undefined,
+            // The badges come on top of a readable piece of the name, never instead of it.
+            minWidth:
+              pinned && !hasPending(pending)
+                ? undefined
+                : `calc(${Math.min(tab.name.length, NAME_CHARS)}ch + ${TAB_FRAME + (hasPending(pending) ? badgesWidth(pending) : 0)}px)`,
+          }}
         >
           {tab.missing ? (
             <TriangleAlert className="size-3.5 shrink-0 text-warning" />
@@ -212,6 +283,7 @@ function RepoTabItem({
           <span className={cn("truncate", tab.missing && "line-through opacity-70")}>
             {tab.name}
           </span>
+          <PendingBadges pending={pending} />
           {pinned ? (
             <Pin aria-label={t("tabs.pinned")} className="size-3 shrink-0 opacity-60" />
           ) : (
@@ -242,6 +314,7 @@ function RepoTabItem({
           <Group />
           {t("tabs.groupByAccount")}
         </ContextMenuItem>
+        <ProjectsSubmenu tab={tab} />
         <ContextMenuSeparator />
         <ContextMenuItem onSelect={() => void closeRepository(tab.id)}>
           <X />
@@ -361,6 +434,7 @@ function TabListRow({
 }) {
   const { t } = useTranslation();
   const { color } = useRepoAccount(tab.missing ? null : tab.id);
+  const pending = usePending(tab);
   return (
     <li className="group flex items-center gap-1">
       <button
@@ -383,6 +457,7 @@ function TabListRow({
           <span className="truncate">{tab.name}</span>
           <span className="truncate text-[11px] text-muted-foreground">{tab.path}</span>
         </span>
+        <PendingBadges pending={pending} />
         {active && <Check className="size-3.5 shrink-0 text-primary" />}
       </button>
       <button
@@ -398,14 +473,11 @@ function TabListRow({
 }
 
 /**
- * "▾ N": every open tab in a list with a filter box, for the moment the strip is too crowded
- * to read. Shown from two tabs on.
+ * "▾ N": the tabs of the strip in a list with a filter box, for the moment it is too crowded to
+ * read. Shown from two tabs on.
  */
-function TabListMenu() {
+function TabListMenu({ tabs }: { tabs: RepoTab[] }) {
   const { t } = useTranslation();
-  const pinned = usePinnedTabs((s) => s.pinned);
-  const allTabs = useWorkspace((s) => s.tabs);
-  const tabs = orderTabs(allTabs, pinned);
   const activeId = useWorkspace((s) => s.activeId);
   const setActive = useWorkspace((s) => s.setActive);
   const [open, setOpen] = useState(false);
@@ -483,7 +555,9 @@ export function TopBar() {
   const isMac = navigator.userAgent.includes("Mac");
   const tabsRef = useRef<HTMLElement>(null);
   const pinned = usePinnedTabs((s) => s.pinned);
-  const ordered = orderTabs(tabs, pinned);
+  const projects = useProjects((s) => s.projects);
+  const view = useProjects((s) => s.view);
+  const ordered = orderTabs(tabsInView(tabs, projects, view), pinned);
   const pinnedSet = new Set(pinned);
   const drag = useTabDrag(
     ordered.map((tab) => tab.id),
@@ -491,11 +565,13 @@ export function TopBar() {
   );
   useTabShortcuts();
 
-  // Keep the active tab in view when it changes (or the strip scrolls).
+  // Keep the active tab in view when it changes, or grows because its badges came in.
+  const activePending = usePendingMap(ordered).get(activeId ?? 0);
+  const activeBadges = activePending ? badgesWidth(activePending) : 0;
   useEffect(() => {
     const el = tabsRef.current?.querySelector<HTMLElement>("[role=tab][aria-selected=true]");
     el?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [activeId, tabs.length]);
+  }, [activeId, activeBadges, ordered.length]);
 
   // A mouse wheel scrolls the tab strip sideways.
   const onTabsWheel = (e: WheelEvent<HTMLElement>) => {
@@ -509,6 +585,7 @@ export function TopBar() {
       <div className="flex shrink-0">
         <AccountPill />
       </div>
+      <ProjectSwitcher />
       {/* Tabs shrink to a minimum, then scroll sideways; "+", the tab list and the search box stay visible. */}
       <div className="flex min-w-0 flex-1 items-end gap-1 self-end">
         <nav
@@ -543,7 +620,7 @@ export function TopBar() {
         </nav>
         <div className="flex shrink-0 items-end">
           <NewTabMenu />
-          <TabListMenu />
+          <TabListMenu tabs={ordered} />
         </div>
       </div>
       <button

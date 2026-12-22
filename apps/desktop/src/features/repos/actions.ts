@@ -1,7 +1,10 @@
 import { isTauri } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
 import { errorMessage, isAppError } from "@/ipc";
+import { forgetPending } from "@/features/pending/queries";
+import { nextTab } from "@/features/projects/model";
 import { isPinned, displayedTabs, usePinnedTabs } from "@/features/shell/pinnedTabs";
+import { useProjects } from "@/features/projects/store";
 import { useUi } from "@/stores/ui";
 import { useWorkspace } from "@/stores/workspace";
 import { queryClient } from "@/lib/queryClient";
@@ -52,9 +55,13 @@ export async function initRepository(path: string, initialBranch: string): Promi
 }
 
 export async function closeRepository(id: number): Promise<void> {
+  const { tabs, close } = useWorkspace.getState();
+  const shown = displayedTabs(tabs).map((t) => t.id);
   try {
-    await useWorkspace.getState().close(id);
+    // The next tab comes from the strip as shown, so closing never jumps to another project.
+    await close(id, nextTab(shown, id, shown));
     usePinnedTabs.getState().unpin(id);
+    forgetPending(id);
   } catch (e) {
     useUi.getState().showNotice({ kind: "error", message: errorMessage(e) });
   }
@@ -65,11 +72,10 @@ export async function closeRepositories(ids: number[]): Promise<void> {
   for (const id of ids) await closeRepository(id);
 }
 
-/** Tab context menu: every tab but `keepId` (pinned tabs stay). */
+/** Tab context menu: every tab shown but `keepId` (pinned tabs and other projects stay). */
 export function closeOtherRepositories(keepId: number): Promise<void> {
-  const ids = useWorkspace
-    .getState()
-    .tabs.filter((t) => t.id !== keepId && !isPinned(t.id))
+  const ids = displayedTabs(useWorkspace.getState().tabs)
+    .filter((t) => t.id !== keepId && !isPinned(t.id))
     .map((t) => t.id);
   return closeRepositories(ids);
 }
@@ -88,12 +94,11 @@ export function closeRepositoriesToTheRight(id: number): Promise<void> {
   );
 }
 
-/** Every unpinned tab. */
+/** Every unpinned tab of the strip as shown. */
 export function closeAllRepositories(): Promise<void> {
   return closeRepositories(
-    useWorkspace
-      .getState()
-      .tabs.filter((t) => !isPinned(t.id))
+    displayedTabs(useWorkspace.getState().tabs)
+      .filter((t) => !isPinned(t.id))
       .map((t) => t.id),
   );
 }
@@ -105,8 +110,12 @@ export async function reopenLastClosed(): Promise<void> {
 }
 
 export async function forgetRepository(id: number): Promise<void> {
+  const { tabs, forget } = useWorkspace.getState();
+  const shown = displayedTabs(tabs).map((t) => t.id);
   try {
-    await useWorkspace.getState().forget(id);
+    await forget(id, nextTab(shown, id, shown));
+    forgetPending(id);
+    useProjects.getState().dropRepo(id);
     void queryClient.invalidateQueries({ queryKey: ["recent"] });
   } catch (e) {
     useUi.getState().showNotice({ kind: "error", message: errorMessage(e) });

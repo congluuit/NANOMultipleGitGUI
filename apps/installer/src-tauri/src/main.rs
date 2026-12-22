@@ -139,7 +139,7 @@ fn main() {
         ])
         .setup(move |app| {
             WebviewWindowBuilder::new(app, "main", WebviewUrl::default())
-                .title("NANOMultipleGitGUI Setup")
+                .title("NANO Multiple Git GUI Setup")
                 .inner_size(880.0, 580.0)
                 .resizable(false)
                 .maximizable(false)

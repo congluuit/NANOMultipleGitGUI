@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { initI18n } from "@/i18n";
 import type { RepoTab } from "@/ipc";
 import { queryClient } from "@/lib/queryClient";
+import { pendingKey } from "@/features/pending/queries";
+import { useProjects } from "@/features/projects/store";
 import { useUpdater } from "@/features/updater/store";
 import { useUi } from "@/stores/ui";
 import { useWorkspace } from "@/stores/workspace";
@@ -35,6 +37,7 @@ beforeEach(() => {
   useUi.setState({ settingsOpen: false });
   useWorkspace.setState({ tabs: [], activeId: null, loaded: true, recentlyClosed: [] });
   usePinnedTabs.setState({ pinned: [] });
+  useProjects.setState({ projects: [], view: "all", loaded: true });
   useUpdater.setState({ pending: null });
 });
 
@@ -55,13 +58,41 @@ describe("TopBar", () => {
 
   it("lists every open tab behind the ▾ button once there are two", async () => {
     renderTopBar();
-    expect(screen.queryByRole("button", { name: "All open tabs" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Open tabs" })).not.toBeInTheDocument();
     act(() => useWorkspace.setState({ tabs: [tab(1, "api"), tab(2, "web")], activeId: 1 }));
-    await userEvent.click(await screen.findByRole("button", { name: "All open tabs" }));
-    const list = await screen.findByRole("listbox", { name: "All open tabs" });
+    await userEvent.click(await screen.findByRole("button", { name: "Open tabs" }));
+    const list = await screen.findByRole("listbox", { name: "Open tabs" });
     expect(list).toHaveTextContent("api");
     await userEvent.click(screen.getByRole("option", { name: /web/ }));
     expect(useWorkspace.getState().activeId).toBe(2);
+  });
+
+  it("shows only the tabs of the project, and where else work waits", async () => {
+    useWorkspace.setState({ tabs: [tab(1, "api"), tab(2, "web")], activeId: 1 });
+    useProjects.setState({
+      projects: [
+        { id: "a", name: "Backend", repoIds: [1] },
+        { id: "b", name: "Shop", repoIds: [2] },
+      ],
+      view: "a",
+    });
+    queryClient.setQueryData(pendingKey(2), {
+      repoId: 2,
+      changes: 3,
+      conflicts: 0,
+      ahead: 0,
+      behind: 0,
+    });
+    renderTopBar();
+    expect(screen.getAllByRole("tab").map((el) => el.textContent)).toEqual(["api"]);
+    await userEvent.click(
+      screen.getByRole("button", { name: "Project: Backend. Work is also waiting in: Shop" }),
+    );
+    await userEvent.click(await screen.findByRole("menuitemradio", { name: /Shop/ }));
+    expect(useWorkspace.getState().activeId).toBe(2);
+    const shop = screen.getByRole("tab", { name: /web/ });
+    expect(shop).toHaveTextContent("3 files to commit");
+    expect(shop.title).toBe("D:/Work/web · Shop · 3 files to commit");
   });
 
   it("shows a dot on Settings while an update waits to be installed", () => {

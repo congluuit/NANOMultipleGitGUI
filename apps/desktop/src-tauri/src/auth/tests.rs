@@ -239,7 +239,7 @@ async fn device_flow_requires_client_id_and_can_be_cancelled() {
             ..
         } => {
             assert!(pat_url.ends_with(
-                "/settings/tokens/new?scopes=repo,workflow,read:user,user:email&description=NANOMultipleGitGUI"
+                "/settings/tokens/new?scopes=repo,workflow,read:user,user:email&description=NANO%20Multiple%20Git%20GUI"
             ));
             assert_eq!(pat_scopes, &["repo", "workflow", "read:user", "user:email"]);
         }
@@ -549,7 +549,7 @@ async fn pkce_start_uses_the_configured_loopback_port() {
     );
     assert!(cfg.pkce && cfg.has_client_id);
     assert!(cfg.pat_url.contains(
-        "/-/user_settings/personal_access_tokens?name=NANOMultipleGitGUI&scopes=read_user,api,read_repository,write_repository"
+        "/-/user_settings/personal_access_tokens?name=NANO%20Multiple%20Git%20GUI&scopes=read_user,api,read_repository,write_repository"
     ));
 
     assert_eq!(start.redirect_uri, cfg.redirect_uri);

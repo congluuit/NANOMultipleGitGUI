@@ -1099,7 +1099,7 @@ pub async fn ssh_key_upload(
 ) -> AppResult<SshUploadResult> {
     let plan = blocking(app.clone(), move |st, _| upload_plan(st, &key_id)).await?;
     let title = match title.trim() {
-        "" => "NANOMultipleGitGUI".to_owned(),
+        "" => "NANO Multiple Git GUI".to_owned(),
         t => t.to_owned(),
     };
     let outcome = upload_network(&plan, &title).await?;

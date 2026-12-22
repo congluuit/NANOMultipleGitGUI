@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { isTauri } from "@tauri-apps/api/core";
 import App from "./App";
+import { startProjectSync } from "./features/projects/actions";
+import { useProjects } from "./features/projects/store";
 import { openRepository } from "./features/repos/actions";
 import { startSettingsSync } from "./features/settings/settingsSync";
 import { initI18n } from "./i18n";
@@ -40,9 +42,12 @@ initI18n(language);
 void startSettingsSync();
 
 // Restore the saved tabs, then open a repository passed on the command line (`nanomgg <path>`).
-void useWorkspace
+// The projects come first, so the strip never flashes every tab before showing one project.
+startProjectSync();
+void useProjects
   .getState()
   .load()
+  .then(() => useWorkspace.getState().load())
   .then(async () => {
     if (!isTauri()) return;
     const { repo, benchGraph } = await commands.startupArgs();

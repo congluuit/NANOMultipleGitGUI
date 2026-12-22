@@ -8,6 +8,8 @@ import { FilesHost } from "@/features/files/FileDialogs";
 import { FileViewHost } from "@/features/file-history/FileViewHost";
 import { GraphView } from "@/features/graph/GraphView";
 import { FirstStepsBanner } from "@/features/publish/FirstStepsBanner";
+import { ProjectHome } from "@/features/projects/ProjectHome";
+import { useProjects } from "@/features/projects/store";
 import { MissingRepo } from "@/features/repos/MissingRepo";
 import { WelcomeScreen } from "@/features/repos/WelcomeScreen";
 import { TerminalHost } from "@/features/terminal/TerminalHost";
@@ -43,6 +45,7 @@ import { TopBar } from "./TopBar";
 export function AppShell() {
   const repo = useActiveRepo();
   const loaded = useWorkspace((s) => s.loaded);
+  const project = useProjects((s) => s.projects.find((p) => p.id === s.view));
   // Window top border in the color of the active repo's account (neutral when unbound).
   const { color } = useActiveRepoAccount();
   const selection = useSelection(repo?.id);
@@ -143,7 +146,7 @@ export function AppShell() {
           <LfsManagerHost />
         </>
       ) : (
-        loaded && <WelcomeScreen />
+        loaded && (project ? <ProjectHome project={project} /> : <WelcomeScreen />)
       )}
       {/* Outside the repo branch so shells survive switching repos (hidden when not shown). */}
       <TerminalHost />

@@ -14,6 +14,9 @@ name: Release
 # TAURI_SIGNING_PRIVATE_KEY_PASSWORD) secret and the NANOMGG_UPDATER_PUBKEY variable. Builds
 # then also produce signed update packages (.sig) and a `latest.json` manifest. Without them
 # the release is built exactly as before and the app says "updates not enabled".
+# The macOS build is left out while the repository variable SKIP_MACOS=true: the release page then
+# links the newest macOS package there is, and `latest.json` offers Mac users no update.
+#
 # Publishing a *pre-release* copies its `latest.json` to the fixed `updater-beta` pre-release,
 # which the app's beta channel reads (see docs/RELEASING.md).
 
@@ -79,13 +82,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NOTES: ${{ steps.notes.outputs.notes }}
+          SKIP_MACOS: ${{ vars.SKIP_MACOS }}
         run: |
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             body="$RUNNER_TEMP/release-body.md"
             prev=$(git describe --tags --abbrev=0 --match 'v*' "$TAG^" 2>/dev/null || true)
+            template="$RUNNER_TEMP/release-notes.md"
+            cp .github/release-notes.md "$template"
+            if [ "$SKIP_MACOS" = true ]; then
+              mac=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '[.[] | select((.draft or .prerelease) | not)
+                | select(any(.assets[]; .name | endswith("_universal.dmg")))][0].tag_name // empty')
+              if [ -n "$mac" ]; then
+                sed -i -e "/_universal\.dmg/ { s|{{VERSION}}|${mac#v}|g; s|{{TAG}}|$mac|g; s/Open it and drag/Stays at ${mac#v} for now. Open it and drag/; s/tải file/tạm thời vẫn là bản ${mac#v}, tải file/ }" "$template"
+              else
+                sed -i '/_universal\.dmg/d' "$template"
+              fi
+            fi
             {
               sed -e '/^<!--.*-->$/d' -e "s|{{VERSION}}|${TAG#v}|g" -e "s|{{TAG}}|$TAG|g" \
-                -e "s|{{REPO}}|$GITHUB_REPOSITORY|g" .github/release-notes.md
+                -e "s|{{REPO}}|$GITHUB_REPOSITORY|g" "$template"
               echo
               echo "$NOTES"
               echo
@@ -96,7 +111,7 @@ jobs:
               fi
             } > "$body"
             gh release create "$TAG" --draft --verify-tag \
-              --title "NANOMultipleGitGUI $TAG" \
+              --title "NANO Multiple Git GUI $TAG" \
               --notes-file "$body"
           fi
           echo "release_id=$(gh release view "$TAG" --json databaseId --jq .databaseId)" >> "$GITHUB_OUTPUT"
@@ -105,26 +120,15 @@ jobs:
           fi
 
   build:
-    name: Build (${{ matrix.name }})
+    name: Build (${{ matrix.os }})
     needs: create-release
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - name: macOS universal
-            os: macos-latest
-            args: --target universal-apple-darwin
-            rust-targets: aarch64-apple-darwin,x86_64-apple-darwin
-          - name: Linux x64
-            os: ubuntu-22.04
-            args: ""
-            rust-targets: ""
-          # Native ARM64 runner (free for public repositories). Ubuntu 22.04 like the x64 build,
-          # so the packages also run on older distros (glibc 2.35 or newer).
-          - name: Linux ARM64
-            os: ubuntu-22.04-arm
-            args: ""
-            rust-targets: ""
+        # macOS universal, Linux x64, Linux ARM64. The ARM64 runner is native (free for public
+        # repositories) and Ubuntu 22.04 like the x64 one, so the packages also run on older
+        # distros (glibc 2.35 or newer).
+        os: ${{ fromJSON(vars.SKIP_MACOS == 'true' && '["ubuntu-22.04", "ubuntu-22.04-arm"]' || '["macos-latest", "ubuntu-22.04", "ubuntu-22.04-arm"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -142,7 +146,7 @@ jobs:
           cache: pnpm
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.rust-targets }}
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
       - uses: Swatinem/rust-cache@v2
       - run: pnpm install --frozen-lockfile
       - id: updater
@@ -166,7 +170,7 @@ jobs:
           uploadUpdaterJson: ${{ env.UPDATER_ENABLED == 'true' }}
           # Only used for latest.json's `notes` (the draft keeps its own body).
           releaseBody: ${{ needs.create-release.outputs.notes }}
-          args: ${{ matrix.args }} ${{ steps.updater.outputs.args }}
+          args: ${{ runner.os == 'macOS' && '--target universal-apple-darwin' || '' }} ${{ steps.updater.outputs.args }}
 
   # Windows x64 and ARM64. ARM64 is cross-compiled on the x64 runner: its output lands in
   # target/aarch64-pc-windows-msvc/release and its installers are named `_arm64`, so nothing
@@ -419,6 +423,7 @@ jobs:
           REPO: ${{ github.repository }}
           NOTES: ${{ needs.create-release.outputs.notes }}
           SIGNPATH: ${{ vars.SIGNPATH_ENABLED }}
+          SKIP_MACOS: ${{ vars.SKIP_MACOS }}
         run: |
           set -euo pipefail
           mkdir manifest && cd manifest
@@ -471,7 +476,9 @@ jobs:
           cat latest.json
           gh release upload "$TAG" --repo "$REPO" --clobber latest.json
           missing=""
-          for key in windows-x86_64 windows-aarch64 darwin-aarch64 darwin-x86_64 linux-x86_64 linux-aarch64; do
+          expected="windows-x86_64 windows-aarch64 linux-x86_64 linux-aarch64"
+          if [ "$SKIP_MACOS" != true ]; then expected="$expected darwin-aarch64 darwin-x86_64"; fi
+          for key in $expected; do
             jq -e --arg k "$key" '.platforms[$k].signature | length > 0' latest.json > /dev/null \
               || missing="$missing $key"
           done

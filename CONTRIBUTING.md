@@ -1,4 +1,4 @@
-# Contributing to NANOMultipleGitGUI
+# Contributing to NANO Multiple Git GUI
 
 Cảm ơn bạn đã quan tâm! Tài liệu này viết bằng tiếng Anh để mọi contributor đều đọc được; issue và PR có thể viết bằng **tiếng Việt hoặc tiếng Anh**.
 

@@ -1,7 +1,7 @@
 export type Language = "en" | "vi";
 
 const en = {
-  "window.title": "NANOMultipleGitGUI Setup",
+  "window.title": "NANO Multiple Git GUI Setup",
   "window.minimize": "Minimize",
   "window.close": "Close",
   "sidebar.tagline": "Multi-account Git GUI",
@@ -12,7 +12,7 @@ const en = {
   "step.location": "Location",
   "step.install": "Install",
   "step.done": "Done",
-  "welcome.title": "Welcome to NANOMultipleGitGUI",
+  "welcome.title": "Welcome to NANO Multiple Git GUI",
   "welcome.tagline": "The Git GUI for people with more than one GitHub or GitLab account.",
   "welcome.feature1": "Every repository remembers which account it belongs to.",
   "welcome.feature2": "Clone, commit and push with the right name, email and token, automatically.",
@@ -30,7 +30,7 @@ const en = {
     "Development build: the app package is not embedded, so the Install step will fail. Set NANOMGG_SETUP_PAYLOAD when building.",
   "license.title": "License agreement",
   "license.intro":
-    "NANOMultipleGitGUI is free software. Please read the license before you continue.",
+    "NANO Multiple Git GUI is free software. Please read the license before you continue.",
   "license.accept": "I accept the terms of the license",
   "location.title": "Choose where to install",
   "location.intro":
@@ -42,28 +42,28 @@ const en = {
   "location.startMenu":
     "A Start menu shortcut is always created. Uninstall any time from Settings → Apps.",
   "location.running":
-    "NANOMultipleGitGUI is open. It will be closed while installing, so save your work first.",
-  "location.summary": "Ready to install NANOMultipleGitGUI {version}.",
+    "NANO Multiple Git GUI is open. It will be closed while installing, so save your work first.",
+  "location.summary": "Ready to install NANO Multiple Git GUI {version}.",
   "error.notAbsolute": "Enter a full folder path, for example {example}.",
   "error.notWritable":
     "This folder needs administrator rights. Choose a folder inside your user profile, such as the default one.",
   "error.notEmpty":
     "This folder already contains other files. Choose an empty folder or a new one.",
-  "install.title": "Installing NANOMultipleGitGUI",
+  "install.title": "Installing NANO Multiple Git GUI",
   "install.extracting": "Preparing the files…",
   "install.installing": "Copying the app to your computer…",
   "install.finishing": "Creating shortcuts…",
   "install.hint": "This usually takes less than a minute.",
   "done.title": "All set!",
-  "done.body": "NANOMultipleGitGUI {version} is installed in {dir}.",
+  "done.body": "NANO Multiple Git GUI {version} is installed in {dir}.",
   "done.next":
     "When the app opens, a short Getting started guide helps you check Git and add your GitHub / GitLab accounts.",
-  "done.launch": "Open NANOMultipleGitGUI now",
+  "done.launch": "Open NANO Multiple Git GUI now",
   "failed.title": "The installation did not finish",
   "failed.body":
     "Nothing important was changed. You can try again, or use the classic installer from the Releases page.",
   "failed.details": "Details: {code}",
-  "failed.exit2": "Close NANOMultipleGitGUI (check the system tray) and try again.",
+  "failed.exit2": "Close NANO Multiple Git GUI (check the system tray) and try again.",
   "button.back": "Back",
   "button.next": "Next",
   "button.install": "Install",
@@ -76,7 +76,7 @@ const en = {
 export type MessageKey = keyof typeof en;
 
 const vi: Record<MessageKey, string> = {
-  "window.title": "Cài đặt NANOMultipleGitGUI",
+  "window.title": "Cài đặt NANO Multiple Git GUI",
   "window.minimize": "Thu nhỏ",
   "window.close": "Đóng",
   "sidebar.tagline": "Git GUI nhiều tài khoản",
@@ -87,7 +87,7 @@ const vi: Record<MessageKey, string> = {
   "step.location": "Thư mục",
   "step.install": "Cài đặt",
   "step.done": "Hoàn tất",
-  "welcome.title": "Chào mừng đến với NANOMultipleGitGUI",
+  "welcome.title": "Chào mừng đến với NANO Multiple Git GUI",
   "welcome.tagline": "Git GUI dành cho người dùng nhiều tài khoản GitHub hoặc GitLab.",
   "welcome.feature1": "Mỗi repository tự nhớ nó thuộc tài khoản nào.",
   "welcome.feature2": "Clone, commit và push đúng tên, email và token — hoàn toàn tự động.",
@@ -105,7 +105,7 @@ const vi: Record<MessageKey, string> = {
     "Bản build thử: chưa nhúng gói cài app nên bước Cài đặt sẽ lỗi. Đặt NANOMGG_SETUP_PAYLOAD khi build.",
   "license.title": "Thỏa thuận giấy phép",
   "license.intro":
-    "NANOMultipleGitGUI là phần mềm tự do. Vui lòng đọc giấy phép trước khi tiếp tục.",
+    "NANO Multiple Git GUI là phần mềm tự do. Vui lòng đọc giấy phép trước khi tiếp tục.",
   "license.accept": "Tôi đồng ý với các điều khoản của giấy phép",
   "location.title": "Chọn nơi cài đặt",
   "location.intro":
@@ -117,27 +117,27 @@ const vi: Record<MessageKey, string> = {
   "location.startMenu":
     "Luôn tạo lối tắt trong menu Start. Gỡ cài đặt bất cứ lúc nào trong Settings → Apps.",
   "location.running":
-    "NANOMultipleGitGUI đang mở và sẽ bị đóng trong lúc cài — hãy lưu công việc trước.",
-  "location.summary": "Sẵn sàng cài NANOMultipleGitGUI {version}.",
+    "NANO Multiple Git GUI đang mở và sẽ bị đóng trong lúc cài. Hãy lưu công việc trước.",
+  "location.summary": "Sẵn sàng cài NANO Multiple Git GUI {version}.",
   "error.notAbsolute": "Nhập đường dẫn đầy đủ, ví dụ {example}.",
   "error.notWritable":
     "Thư mục này cần quyền quản trị. Hãy chọn thư mục trong hồ sơ người dùng của bạn, ví dụ thư mục mặc định.",
   "error.notEmpty": "Thư mục này đã có file khác. Hãy chọn thư mục trống hoặc thư mục mới.",
-  "install.title": "Đang cài NANOMultipleGitGUI",
+  "install.title": "Đang cài NANO Multiple Git GUI",
   "install.extracting": "Đang chuẩn bị file…",
   "install.installing": "Đang chép app vào máy…",
   "install.finishing": "Đang tạo lối tắt…",
   "install.hint": "Thường mất chưa tới một phút.",
   "done.title": "Xong rồi!",
-  "done.body": "Đã cài NANOMultipleGitGUI {version} vào {dir}.",
+  "done.body": "Đã cài NANO Multiple Git GUI {version} vào {dir}.",
   "done.next":
     "Khi mở app, phần Hướng dẫn ban đầu sẽ giúp bạn kiểm tra Git và thêm tài khoản GitHub / GitLab.",
-  "done.launch": "Mở NANOMultipleGitGUI ngay",
+  "done.launch": "Mở NANO Multiple Git GUI ngay",
   "failed.title": "Cài đặt chưa hoàn tất",
   "failed.body":
     "Chưa có thay đổi quan trọng nào. Bạn có thể thử lại, hoặc dùng bộ cài cổ điển ở trang Releases.",
   "failed.details": "Chi tiết: {code}",
-  "failed.exit2": "Hãy đóng NANOMultipleGitGUI (xem cả khay hệ thống) rồi thử lại.",
+  "failed.exit2": "Hãy đóng NANO Multiple Git GUI (xem cả khay hệ thống) rồi thử lại.",
   "button.back": "Quay lại",
   "button.next": "Tiếp tục",
   "button.install": "Cài đặt",

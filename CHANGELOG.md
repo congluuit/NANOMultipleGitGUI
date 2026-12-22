@@ -5,6 +5,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-22
+
+### Added
+
+- **Projects**: group repository tabs into projects. The button left of the tabs switches between them: only the tabs of that project are shown, with the one used last selected, and the others stay open in the background. A repository can be in several projects. Create one from that button, from a tab's right-click menu or from the command palette.
+- **Badges on the tabs**: each tab shows the files to commit, the commits to pull and to push, and conflicts. The project menu adds them up per project, and a dot on its button says that another project has work waiting.
+- Open repositories in other tabs are fetched in the background too (one at a time, each at most every 15 minutes, only with a signed-in account), so their "to pull" badge stays right.
+
+### Changed
+
+- The app is now shown as **NANO Multiple Git GUI**. The installed program, its folder and the download files keep the name NANOMultipleGitGUI, so updates install over the current version.
+- **Close other tabs**, **Close tabs to the right** and **Close all tabs** act on the tabs shown, not on those of other projects.
+
 ## [1.5.1] - 2026-12-07
 
 ### Added

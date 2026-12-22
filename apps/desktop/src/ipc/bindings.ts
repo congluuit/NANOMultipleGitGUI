@@ -37,6 +37,15 @@ export const commands = {
 	/**  Forgets a repository (does not touch its files). Closes its tab if open. */
 	recentRemove: (id: number) => __TAURI_INVOKE<WorkspaceState>("recent_remove", { id }),
 	repoRefs: (id: number) => __TAURI_INVOKE<RepoRefs>("repo_refs", { id }),
+	projectsState: () => __TAURI_INVOKE<ProjectsState>("projects_state"),
+	projectSave: (id: string | null, name: string, repoIds: number[]) => __TAURI_INVOKE<Project>("project_save", { id, name, repoIds }),
+	/**  Puts a repository in a project or takes it out. */
+	projectSetMember: (projectId: string, repoId: number, member: boolean) => __TAURI_INVOKE<null>("project_set_member", { projectId, repoId, member }),
+	/**  Deletes the group only: its repositories and their tabs stay. */
+	projectDelete: (id: string) => __TAURI_INVOKE<null>("project_delete", { id }),
+	projectsSetView: (view: ProjectView) => __TAURI_INVOKE<null>("projects_set_view", { view }),
+	/**  Every repository of a project, open or not, in the order they were added. */
+	projectRepos: (id: string) => __TAURI_INVOKE<RecentRepo[]>("project_repos", { id }),
 	worktreeStatus: (repoId: number) => __TAURI_INVOKE<WorkingTreeStatus_Serialize>("worktree_status", { repoId }),
 	fileDiff: (repoId: number, request: DiffRequest) => __TAURI_INVOKE<FileDiff>("file_diff", { repoId, request }),
 	fileContents: (repoId: number, request: DiffRequest) => __TAURI_INVOKE<FileContents>("file_contents", { repoId, request }),
@@ -942,6 +951,8 @@ export const commands = {
 	 *  order). Reads only local state: run a fetch first to learn about new remote commits.
 	 */
 	workspaceOverview: () => __TAURI_INVOKE<RepoOverview[]>("workspace_overview"),
+	/**  Uncommitted files and commits to push / pull of one repository. Local state only. */
+	repoPending: (repoId: number) => __TAURI_INVOKE<RepoPending>("repo_pending", { repoId }),
 	/**  File size limits learned from servers that refused a push, by host. */
 	serverLimits: () => __TAURI_INVOKE<{ [key in string]: number }>("server_limits"),
 	/**  Remembers the smallest file size limit `host` reported; returns every known limit. */
@@ -3808,6 +3819,25 @@ export type ProgressPhase = "enumerating" | "counting" | "compressing" | "receiv
 /**  `Uploading LFS objects` / `Downloading LFS objects`. */
 "lfs" | "other";
 
+export type Project = {
+	id: string,
+	name: string,
+	repoIds: number[],
+};
+
+/**  What the tab strip shows. */
+export type ProjectView = {
+	/**  A project id, `none` (tabs in no project) or `all`; `null` before the first choice. */
+	current: string | null,
+	/**  Tab last used in each project, by project id. */
+	lastActive?: { [key in string]: number },
+};
+
+export type ProjectsState = {
+	projects: Project[],
+	view: ProjectView,
+};
+
 /**  A GitHub/GitLab instance. `github.com` and `gitlab.com` are built in (ids `github`, `gitlab`). */
 export type Provider = {
 	id: string,
@@ -4638,6 +4668,18 @@ export type RepoOverview = {
 	operation: RepoOperation | null,
 	/**  Why the state could not be read. */
 	error: string | null,
+};
+
+/**  Work waiting in one open repository, for the badges on its tab. */
+export type RepoPending = {
+	repoId: number,
+	/**  Files with uncommitted changes (staged, unstaged and untracked). */
+	changes: number,
+	conflicts: number,
+	/**  Commits of the current branch that are not on the server yet. */
+	ahead: number,
+	/**  Commits of the upstream branch to pull (as of the last fetch). */
+	behind: number,
 };
 
 export type RepoRefs = {

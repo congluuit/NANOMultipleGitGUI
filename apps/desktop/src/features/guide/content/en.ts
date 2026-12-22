@@ -13,7 +13,7 @@ export const guideEn: GuideTopic[] = [
         blocks: [
           {
             kind: "p",
-            text: "NANOMultipleGitGUI lets you use Git with buttons instead of typed commands, and is built for people who have several GitHub / GitLab accounts (for example a work account and a personal one). Each repository remembers which account it uses, so commits and pushes always go out under the right name.",
+            text: "NANO Multiple Git GUI lets you use Git with buttons instead of typed commands, and is built for people who have several GitHub / GitLab accounts (for example a work account and a personal one). Each repository remembers which account it uses, so commits and pushes always go out under the right name.",
           },
           {
             kind: "term",
@@ -94,6 +94,38 @@ export const guideEn: GuideTopic[] = [
           {
             kind: "p",
             text: "Open repositories come back as tabs the next time you start the app. **+** also lists recently opened repositories.",
+          },
+        ],
+      },
+      {
+        id: "projects",
+        title: "Group tabs into projects",
+        blocks: [
+          {
+            kind: "steps",
+            items: [
+              "Click the layers button left of the tabs, then **New project…**. Give it a name and tick its repositories.",
+              "Click the same button to switch. Only the tabs of that project are shown, with the tab you used last selected.",
+              "Right-click a tab > **Projects** to add the repository to a project or take it out.",
+            ],
+          },
+          {
+            kind: "p",
+            text: "Tabs of the other projects stay open in the background. A repository can be in several projects, and one you open while a project is shown joins it if it has no project yet. Deleting a project only removes the group: no tab closes and no file changes.",
+          },
+        ],
+      },
+      {
+        id: "tab-badges",
+        title: "Badges on the tabs",
+        blocks: [
+          {
+            kind: "p",
+            text: "A tab shows what waits in its repository: files to commit, commits to pull (arrow down), commits to push (arrow up) and files with conflicts. Hover the tab to read it in words. A dot on the project button means another project has work waiting.",
+          },
+          {
+            kind: "p",
+            text: "To know about new commits on the server, the app fetches the other open tabs in the background, one at a time and at most every 15 minutes each. It only does so for repositories with an account that is signed in.",
           },
         ],
       },

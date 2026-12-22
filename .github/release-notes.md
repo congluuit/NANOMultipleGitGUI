@@ -1,6 +1,6 @@
 <!-- The release workflow replaces {{VERSION}}, {{TAG}} and {{REPO}}, then appends this version's CHANGELOG section. -->
 
-**NANOMultipleGitGUI** is a free, open-source Git GUI for people who work with several GitHub / GitLab accounts. It picks the right account for every repository, so clone, commit and push always use the account you meant.
+**NANO Multiple Git GUI** is a free, open-source Git GUI for people who work with several GitHub / GitLab accounts. It picks the right account for every repository, so clone, commit and push always use the account you meant.
 
 ## Download
 

@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "NANOMultipleGitGUI",
+    "name": "NANO Multiple Git GUI",
     "tagline": "Git GUI đa tài khoản cho GitHub & GitLab"
   },
   "account": {
@@ -17,7 +17,7 @@
     "missing": "Không tìm thấy thư mục của repo này",
     "recent": "Repo gần đây",
     "noRecent": "Chưa có repo nào khác (tab vừa đóng sẽ hiện ở đây).",
-    "list": "Tất cả tab đang mở",
+    "list": "Các tab đang mở",
     "filter": "Tìm tab…",
     "noMatch": "Không có tab nào khớp.",
     "closeOthers": "Đóng các tab khác",
@@ -30,6 +30,60 @@
     "pinned": "Đã ghim",
     "groupByAccount": "Nhóm tab theo tài khoản",
     "alreadyGrouped": "Các tab đã được nhóm theo tài khoản."
+  },
+  "projects": {
+    "all": "Tất cả tab",
+    "none": "Chưa có Project",
+    "start": "Nhóm tab theo Project",
+    "current": "Project: {{name}}",
+    "intro": "Gom các repo liên quan vào một Project. Thanh tab sẽ chỉ hiện một Project mỗi lần, các tab còn lại vẫn mở ngầm.",
+    "elsewhere": "Còn việc chưa làm ở: {{names}}",
+    "openTabs": "{{count}} tab đang mở",
+    "openTabs_one": "{{count}} tab đang mở",
+    "openClosed": "Mở {{count}} repo đã đóng",
+    "openClosed_one": "Mở {{count}} repo đã đóng",
+    "switch": "Chuyển Project…",
+    "new": "Tạo Project mới…",
+    "newWith": "Tạo Project mới với repo này…",
+    "edit": "Sửa {{name}}…",
+    "delete": "Xóa {{name}}",
+    "menu": "Project",
+    "showTab": "Mở tab đó",
+    "added": "Đã đưa {{repo}} vào {{project}}.",
+    "removed": "Đã bỏ {{repo}} khỏi {{project}}.",
+    "deleted": "Đã xóa Project {{project}}.",
+    "deletedHint": "Các repo vẫn đang mở, không có gì trên ổ đĩa thay đổi.",
+    "undo": "Khôi phục Project",
+    "newTitle": "Tạo Project mới",
+    "editTitle": "Sửa {{name}}",
+    "dialogHint": "Một repo có thể nằm trong nhiều Project. Repo bạn mở khi đang xem một Project sẽ tự vào Project đó.",
+    "name": "Tên Project",
+    "repos": "Repo",
+    "filter": "Tìm repo…",
+    "noRepos": "Chưa mở repo nào. Bạn cứ tạo Project trước rồi mở repo trong đó sau.",
+    "tickAll": "Chọn cả {{count}}",
+    "alsoIn": "Cũng ở {{names}}",
+    "create": "Tạo Project",
+    "save": "Lưu thay đổi",
+    "nameProblem": {
+      "empty": "Hãy nhập tên Project.",
+      "taken": "Đã có Project khác dùng tên này."
+    },
+    "home": {
+      "closed": "Chưa có tab nào của Project này đang mở.",
+      "empty": "Project này chưa có repo. Mở, tạo hoặc clone repo ở đây thì repo sẽ tự vào Project.",
+      "loading": "Đang đọc danh sách repo của Project…"
+    }
+  },
+  "pending": {
+    "conflicts": "{{count}} file xung đột",
+    "conflicts_one": "{{count}} file xung đột",
+    "changes": "{{count}} file chưa commit",
+    "changes_one": "{{count}} file chưa commit",
+    "behind": "{{count}} commit cần pull",
+    "behind_one": "{{count}} commit cần pull",
+    "ahead": "{{count}} commit cần push",
+    "ahead_one": "{{count}} commit cần push"
   },
   "toolbar": {
     "fetch": "Fetch",
@@ -1417,7 +1471,7 @@
     "uploadForm": {
       "title": "Tải public key lên {{provider}}",
       "keyTitle": "Tên khóa trên provider",
-      "defaultTitle": "NANOMultipleGitGUI",
+      "defaultTitle": "NANO Multiple Git GUI",
       "submit": "Tải lên"
     },
     "uploadResult": {
@@ -2572,9 +2626,9 @@
     "close": "Đóng",
     "blocked": "Cần cài Git trước khi tiếp tục",
     "welcome": {
-      "title": "Chào mừng đến với NANOMultipleGitGUI",
+      "title": "Chào mừng đến với NANO Multiple Git GUI",
       "tagline": "Git GUI cho người dùng nhiều tài khoản GitHub / GitLab.",
-      "about": "NANOMultipleGitGUI là dự án mã nguồn mở (giấy phép Apache-2.0) do NANO Pret phát triển. Bạn có thể dùng, chia sẻ và góp ý miễn phí.",
+      "about": "NANO Multiple Git GUI là dự án mã nguồn mở (giấy phép Apache-2.0) do NANO Pret phát triển. Bạn có thể dùng, chia sẻ và góp ý miễn phí.",
       "repo": "Mã nguồn trên GitHub"
     },
     "tools": {
@@ -3541,7 +3595,7 @@
     "problem": {
       "wrongPassword": "Mật khẩu không đúng hoặc file đã bị sửa.",
       "wrongPasswordHint": "Kiểm tra lại mật khẩu (có phân biệt chữ hoa, chữ thường). Nếu chắc chắn mật khẩu đúng, có thể file đã hỏng khi sao chép. Hãy lấy lại file gốc.",
-      "notABackup": "File này không phải file sao lưu của NANOMultipleGitGUI. Hãy chọn đúng file đã tạo bằng app.",
+      "notABackup": "File này không phải file sao lưu của NANO Multiple Git GUI. Hãy chọn đúng file đã tạo bằng app.",
       "wrongKindAccounts": "Đây là bản sao lưu toàn bộ app, không phải file cấu hình tài khoản. Hãy mở nó ở Cài đặt > Sao lưu & khôi phục.",
       "wrongKindFull": "Đây là file cấu hình tài khoản, không phải bản sao lưu toàn bộ app. Hãy mở nó ở Quản lý tài khoản > Nhập cấu hình…",
       "newerVersion": "File được tạo bởi phiên bản app mới hơn. Hãy cập nhật app rồi thử lại.",
@@ -3552,8 +3606,8 @@
     "file": {
       "choose": "Chọn file…",
       "none": "Chưa chọn file",
-      "filterAccounts": "Cấu hình tài khoản NANOMultipleGitGUI",
-      "filterFull": "Bản sao lưu NANOMultipleGitGUI",
+      "filterAccounts": "Cấu hình tài khoản NANO Multiple Git GUI",
+      "filterFull": "Bản sao lưu NANO Multiple Git GUI",
       "filterAll": "Mọi file"
     },
     "secrets": {
@@ -3719,7 +3773,7 @@
     "unsavedDiscard": "Bỏ thay đổi",
     "exportTitle": "Xuất theme ra file",
     "importTitle": "Chọn file theme (.json)",
-    "fileFilter": "Theme NANOMultipleGitGUI",
+    "fileFilter": "Theme NANO Multiple Git GUI",
     "exported": "Đã lưu theme vào {{path}}",
     "exportFailed": "Không xuất được theme.",
     "imported": "Đã nhập theme “{{name}}”.",
@@ -3754,7 +3808,7 @@
     "exportTitle": "Xuất ghi chú ra file",
     "exportMarkdownTitle": "Xuất ghi chú dạng Markdown",
     "importTitle": "Chọn file ghi chú (.json)",
-    "fileFilter": "Ghi chú NANOMultipleGitGUI",
+    "fileFilter": "Ghi chú NANO Multiple Git GUI",
     "exported": "Đã lưu {{count}} ghi chú vào {{path}}",
     "exported_one": "Đã lưu {{count}} ghi chú vào {{path}}",
     "exportFailed": "Không xuất được ghi chú.",

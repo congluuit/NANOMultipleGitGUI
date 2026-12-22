@@ -44,7 +44,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, windows-latest, macos-latest]
+        # Repository variable SKIP_MACOS=true leaves macOS out (also in release.yml).
+        os: ${{ fromJSON(vars.SKIP_MACOS == 'true' && '["ubuntu-22.04", "windows-latest"]' || '["ubuntu-22.04", "windows-latest", "macos-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7

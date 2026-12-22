@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "NANOMultipleGitGUI",
+    "name": "NANO Multiple Git GUI",
     "tagline": "Multi-account Git GUI for GitHub & GitLab"
   },
   "account": {
@@ -17,7 +17,7 @@
     "missing": "This repository folder cannot be found",
     "recent": "Recent repositories",
     "noRecent": "No other recent repository (closed tabs show up here).",
-    "list": "All open tabs",
+    "list": "Open tabs",
     "filter": "Find a tab…",
     "noMatch": "No tab matches.",
     "closeOthers": "Close other tabs",
@@ -30,6 +30,60 @@
     "pinned": "Pinned",
     "groupByAccount": "Group tabs by account",
     "alreadyGrouped": "Tabs are already grouped by account."
+  },
+  "projects": {
+    "all": "All tabs",
+    "none": "No project",
+    "start": "Group tabs into projects",
+    "current": "Project: {{name}}",
+    "intro": "Put repositories that belong together in a project. The tab bar then shows one project at a time, and the other tabs stay open in the background.",
+    "elsewhere": "Work is also waiting in: {{names}}",
+    "openTabs": "{{count}} open tabs",
+    "openTabs_one": "{{count}} open tab",
+    "openClosed": "Open {{count}} closed repositories",
+    "openClosed_one": "Open {{count}} closed repository",
+    "switch": "Switch project…",
+    "new": "New project…",
+    "newWith": "New project with this repository…",
+    "edit": "Edit {{name}}…",
+    "delete": "Delete {{name}}",
+    "menu": "Projects",
+    "showTab": "Show the tab",
+    "added": "{{repo}} is now in {{project}}.",
+    "removed": "{{repo}} is no longer in {{project}}.",
+    "deleted": "Project {{project}} deleted.",
+    "deletedHint": "Its repositories stay open and nothing on disk changed.",
+    "undo": "Restore project",
+    "newTitle": "New project",
+    "editTitle": "Edit {{name}}",
+    "dialogHint": "A repository can be in several projects. Repositories you open while a project is shown join it by themselves.",
+    "name": "Project name",
+    "repos": "Repositories",
+    "filter": "Find a repository…",
+    "noRepos": "No repository is open. Create the project now and open repositories in it afterwards.",
+    "tickAll": "Select all {{count}}",
+    "alsoIn": "Also in {{names}}",
+    "create": "Create project",
+    "save": "Save changes",
+    "nameProblem": {
+      "empty": "Enter a name for the project.",
+      "taken": "Another project already has this name."
+    },
+    "home": {
+      "closed": "No tab of this project is open.",
+      "empty": "This project has no repository yet. Open, create or clone one here and it joins the project.",
+      "loading": "Reading the repositories of this project…"
+    }
+  },
+  "pending": {
+    "conflicts": "{{count}} files with conflicts",
+    "conflicts_one": "{{count}} file with conflicts",
+    "changes": "{{count}} files to commit",
+    "changes_one": "{{count}} file to commit",
+    "behind": "{{count}} commits to pull",
+    "behind_one": "{{count}} commit to pull",
+    "ahead": "{{count}} commits to push",
+    "ahead_one": "{{count}} commit to push"
   },
   "toolbar": {
     "fetch": "Fetch",
@@ -1417,7 +1471,7 @@
     "uploadForm": {
       "title": "Upload the public key to {{provider}}",
       "keyTitle": "Key title on the provider",
-      "defaultTitle": "NANOMultipleGitGUI",
+      "defaultTitle": "NANO Multiple Git GUI",
       "submit": "Upload"
     },
     "uploadResult": {
@@ -2572,9 +2626,9 @@
     "close": "Close",
     "blocked": "Install Git to continue",
     "welcome": {
-      "title": "Welcome to NANOMultipleGitGUI",
+      "title": "Welcome to NANO Multiple Git GUI",
       "tagline": "A Git GUI for people with several GitHub / GitLab accounts.",
-      "about": "NANOMultipleGitGUI is an open-source project (Apache-2.0 license) developed by NANO Pret. It is free to use, share and give feedback on.",
+      "about": "NANO Multiple Git GUI is an open-source project (Apache-2.0 license) developed by NANO Pret. It is free to use, share and give feedback on.",
       "repo": "Source code on GitHub"
     },
     "tools": {
@@ -3541,7 +3595,7 @@
     "problem": {
       "wrongPassword": "Wrong password, or the file was modified.",
       "wrongPasswordHint": "Check the password (upper and lower case matter). If you are sure it is right, the file may have been damaged while copying. Get the original file again.",
-      "notABackup": "This file is not a NANOMultipleGitGUI backup. Choose a file created by the app.",
+      "notABackup": "This file is not a NANO Multiple Git GUI backup. Choose a file created by the app.",
       "wrongKindAccounts": "This is a full app backup, not an account configuration file. Open it from Settings > Backup & restore.",
       "wrongKindFull": "This is an account configuration file, not a full app backup. Open it from Account manager > Import configuration…",
       "newerVersion": "The file was made by a newer version of the app. Update the app and try again.",
@@ -3552,8 +3606,8 @@
     "file": {
       "choose": "Choose file…",
       "none": "No file chosen",
-      "filterAccounts": "NANOMultipleGitGUI account configuration",
-      "filterFull": "NANOMultipleGitGUI backup",
+      "filterAccounts": "NANO Multiple Git GUI account configuration",
+      "filterFull": "NANO Multiple Git GUI backup",
       "filterAll": "All files"
     },
     "secrets": {
@@ -3719,7 +3773,7 @@
     "unsavedDiscard": "Discard changes",
     "exportTitle": "Export theme to a file",
     "importTitle": "Choose a theme file (.json)",
-    "fileFilter": "NANOMultipleGitGUI theme",
+    "fileFilter": "NANO Multiple Git GUI theme",
     "exported": "Theme saved to {{path}}",
     "exportFailed": "Could not export the theme.",
     "imported": "Imported theme “{{name}}”.",
@@ -3754,7 +3808,7 @@
     "exportTitle": "Export notes to a file",
     "exportMarkdownTitle": "Export notes as Markdown",
     "importTitle": "Choose a notes file (.json)",
-    "fileFilter": "NANOMultipleGitGUI notes",
+    "fileFilter": "NANO Multiple Git GUI notes",
     "exported": "Saved {{count}} notes to {{path}}",
     "exported_one": "Saved {{count}} note to {{path}}",
     "exportFailed": "Could not export the notes.",

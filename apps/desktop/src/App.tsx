@@ -19,10 +19,12 @@ import { MyWorkHost } from "@/features/mywork/MyWorkPanel";
 import { SetupHost } from "@/features/onboarding/setup/SetupWizard";
 import { PalettePage } from "@/features/palette/PalettePage";
 import { CreatePullDialogHost } from "@/features/pulls/CreatePullDialog";
+import { ProjectDialogHost } from "@/features/projects/ProjectDialog";
 import { InitRepoDialog } from "@/features/repos/InitRepoDialog";
 // Plain-words explanations and one-click fixes for git errors in the notice bar.
 import "@/features/recovery";
 import { useRepoChangeEvents } from "@/features/repos/queries";
+import { useBackgroundFetch } from "@/features/remote/autoFetch";
 import { useTransferEvents } from "@/features/remote/transfers";
 import { SettingsDialog } from "@/features/settings/SettingsDialog";
 import { StorageHost } from "@/features/settings/storage/StorageHost";
@@ -43,6 +45,7 @@ export default function App() {
   useUiScale();
   useRepoChangeEvents();
   useTransferEvents();
+  useBackgroundFetch();
   useOsNotifications();
   const language = useSettings((s) => s.language);
   const view = useUi((s) => s.view);
@@ -61,6 +64,7 @@ export default function App() {
       {view === "palette" ? <PalettePage /> : <AppShell />}
       <SettingsDialog />
       <InitRepoDialog />
+      <ProjectDialogHost />
       <CommandPalette />
       <AccountManagerHost />
       <SshKeysDialog />

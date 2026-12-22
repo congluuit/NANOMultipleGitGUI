@@ -7,6 +7,7 @@
 import { mockIPC, mockWindows } from "@tauri-apps/api/mocks";
 import { accountHandlers } from "./mockAccounts";
 import { aiHandlers } from "./mockAi";
+import { projectHandlers } from "./mockProjects";
 import { toolHandlers } from "./mockTools";
 import type {
   DiffRequest,
@@ -427,7 +428,7 @@ export function installShellMock() {
     params.get("accounts") === "gitlab"
       ? accountHandlers((cmd, args) => handlers[cmd]?.(args))
       : {};
-  Object.assign(extra, toolHandlers(params));
+  Object.assign(extra, toolHandlers(params), projectHandlers(params, workspace));
   if (params.has("ai")) Object.assign(extra, aiHandlers());
   mockIPC(
     (cmd, args) => {

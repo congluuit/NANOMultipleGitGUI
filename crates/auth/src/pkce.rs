@@ -311,8 +311,8 @@ fn page_html(page: Page) -> String {
     let (title, en, vi) = match page {
         Page::Success => (
             "Signed in · Đã đăng nhập",
-            "You are signed in. You can close this tab and return to NANOMultipleGitGUI.",
-            "Đăng nhập thành công. Bạn có thể đóng tab này và quay lại NANOMultipleGitGUI.",
+            "You are signed in. You can close this tab and return to NANO Multiple Git GUI.",
+            "Đăng nhập thành công. Bạn có thể đóng tab này và quay lại NANO Multiple Git GUI.",
         ),
         Page::Denied => (
             "Sign-in cancelled · Đã hủy đăng nhập",
@@ -321,8 +321,8 @@ fn page_html(page: Page) -> String {
         ),
         Page::Failure => (
             "Sign-in failed · Đăng nhập không thành công",
-            "Sign-in did not complete. Please return to NANOMultipleGitGUI and try again.",
-            "Đăng nhập chưa hoàn tất. Vui lòng quay lại NANOMultipleGitGUI và thử lại.",
+            "Sign-in did not complete. Please return to NANO Multiple Git GUI and try again.",
+            "Đăng nhập chưa hoàn tất. Vui lòng quay lại NANO Multiple Git GUI và thử lại.",
         ),
         Page::NotFound => (
             "Not found · Không tìm thấy",
@@ -334,7 +334,7 @@ fn page_html(page: Page) -> String {
         "<!doctype html><html><head><meta charset=\"utf-8\"><title>{title}</title>\
          <meta name=\"viewport\" content=\"width=device-width\"></head>\
          <body style=\"font-family:system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem\">\
-         <h1 style=\"font-size:1.25rem\">NANOMultipleGitGUI</h1>\
+         <h1 style=\"font-size:1.25rem\">NANO Multiple Git GUI</h1>\
          <p lang=\"en\">{en}</p><p lang=\"vi\">{vi}</p></body></html>"
     )
 }

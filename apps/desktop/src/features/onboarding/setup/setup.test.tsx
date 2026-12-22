@@ -90,7 +90,7 @@ function mockBackend(tools: SetupToolsReport) {
   vi.spyOn(commands, "accountList").mockResolvedValue([]);
   vi.spyOn(commands, "providerList").mockResolvedValue([]);
   vi.spyOn(commands, "appInfo").mockResolvedValue({
-    name: "NANOMultipleGitGUI",
+    name: "NANO Multiple Git GUI",
     version: "0.1.0",
     os: "windows",
     arch: "x86_64",
@@ -123,7 +123,7 @@ describe("first-run setup", () => {
     queryClient.setQueryData(setupKeys.status, status());
     renderHost();
     const dialog = await screen.findByRole("dialog");
-    expect(within(dialog).getByText("Chào mừng đến với NANOMultipleGitGUI")).toBeInTheDocument();
+    expect(within(dialog).getByText("Chào mừng đến với NANO Multiple Git GUI")).toBeInTheDocument();
     expect(within(dialog).getByText(/NANO Pret/)).toBeInTheDocument();
     // No repository configured in this build -> no link.
     expect(within(dialog).queryByText("Mã nguồn trên GitHub")).toBeNull();

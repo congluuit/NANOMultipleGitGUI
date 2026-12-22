@@ -23,6 +23,7 @@ import "@/features/issues/palette";
 import "@/features/mywork/palette";
 import "@/features/pulls/palette";
 import "@/features/files/palette";
+import "@/features/projects/palette";
 
 export { CommandPalette } from "./CommandPalette";
 export {

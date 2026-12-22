@@ -6,6 +6,11 @@ use crate::error::AppResult;
 use crate::settings::{self, AppSettings, SettingsPatch};
 use crate::state::AppState;
 
+/// Name shown to people. `productName` in `tauri.conf.json` stays `NANOMultipleGitGUI`: the
+/// install folder, the uninstall entry and the release files are named after it, so changing it
+/// would make an update install a second copy.
+pub const APP_NAME: &str = "NANO Multiple Git GUI";
+
 #[derive(Debug, Clone, Serialize, PartialEq, Eq, Type)]
 #[serde(rename_all = "camelCase")]
 pub struct AppInfo {
@@ -50,8 +55,7 @@ fn valid_repo_slug(slug: &str) -> bool {
 #[tauri::command]
 #[specta::specta]
 pub fn app_info(app: tauri::AppHandle) -> AppInfo {
-    let pkg = app.package_info();
-    AppInfo::current(&pkg.name, &pkg.version.to_string())
+    AppInfo::current(APP_NAME, &app.package_info().version.to_string())
 }
 
 #[tauri::command]

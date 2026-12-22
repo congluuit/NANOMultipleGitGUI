@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { isTauri } from "@tauri-apps/api/core";
 import { commands, errorMessage, type DiffRequest, type StatusEntry } from "@/ipc";
 import { queryClient } from "@/lib/queryClient";
+import { refreshPending } from "@/features/pending/queries";
 import { repoKeys } from "@/features/repos/queries";
 import { useUi } from "@/stores/ui";
 
@@ -41,6 +42,7 @@ export function useCommitIdentity(repoId: number) {
 
 /** Re-reads everything that a working-tree operation may have changed. */
 export function invalidateWorktree(repoId: number) {
+  refreshPending(repoId);
   void queryClient.invalidateQueries({ queryKey: worktreeKeys.status(repoId) });
   void queryClient.invalidateQueries({ queryKey: worktreeKeys.diffs(repoId) });
   void queryClient.invalidateQueries({ queryKey: ["contents", repoId] });

@@ -49,6 +49,7 @@ import {
   reopenLastClosed,
 } from "@/features/repos/actions";
 import { groupTabsByAccount } from "@/features/shell/tabGroups";
+import { neighbourTab } from "@/features/shell/tabShortcuts";
 import { applyStash } from "@/features/stash/actions";
 import { useStashUi } from "@/features/stash/store";
 import { hasLocalChanges, topStash } from "@/features/stash/useStashToolbar";
@@ -124,10 +125,9 @@ function repoCommands(c: PaletteContext): PaletteCommand[] {
 function tabCommands(c: PaletteContext): PaletteCommand[] {
   const { t, tabs, activeId } = c;
   const group = t("cmd.group.tabs");
-  const index = tabs.findIndex((tab) => tab.id === activeId);
-  const go = (step: number) => () => {
-    const next = tabs[(index + step + tabs.length) % tabs.length];
-    if (next) useWorkspace.getState().setActive(next.id);
+  const go = (step: 1 | -1) => () => {
+    const next = neighbourTab(step);
+    if (next !== null) useWorkspace.getState().setActive(next);
   };
   return [
     {

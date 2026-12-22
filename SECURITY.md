@@ -1,6 +1,6 @@
 # Security Policy
 
-NANOMultipleGitGUI handles access tokens, SSH keys and credentials for several GitHub/GitLab accounts, so we take security reports seriously.
+NANO Multiple Git GUI handles access tokens, SSH keys and credentials for several GitHub/GitLab accounts, so we take security reports seriously.
 
 ## Reporting a vulnerability
 

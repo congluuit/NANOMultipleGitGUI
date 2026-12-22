@@ -11,8 +11,8 @@ use nanomgg_git_engine::patch::{self, ApplyMode, PatchInfo, PatchSource};
 use nanomgg_git_engine::reflog::{self, ReflogEntry};
 use nanomgg_git_engine::sparse::{self, SparseState};
 use nanomgg_git_engine::stats::{self, RepoStats};
-use nanomgg_git_engine::status::read_status;
-use nanomgg_git_engine::{AccountContext, GitRunner};
+use nanomgg_git_engine::status::{WorkingTreeStatus, read_status};
+use nanomgg_git_engine::{AccountContext, GitError, GitRunner};
 use serde::Serialize;
 use specta::Type;
 use tauri::{AppHandle, Manager};
@@ -251,18 +251,73 @@ pub struct RepoOverview {
     pub error: Option<String>,
 }
 
+/// Work waiting in one open repository, for the badges on its tab.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct RepoPending {
+    pub repo_id: i64,
+    /// Files with uncommitted changes (staged, unstaged and untracked).
+    pub changes: u32,
+    pub conflicts: u32,
+    /// Commits of the current branch that are not on the server yet.
+    pub ahead: u32,
+    /// Commits of the upstream branch to pull (as of the last fetch).
+    pub behind: u32,
+}
+
+/// Number of distinct files in the staged and unstaged lists.
+fn changed_files(status: &WorkingTreeStatus) -> u32 {
+    let mut paths: Vec<&str> = status
+        .staged
+        .iter()
+        .chain(&status.unstaged)
+        .map(|e| e.path.as_str())
+        .collect();
+    paths.sort_unstable();
+    paths.dedup();
+    paths.len() as u32
+}
+
+fn pending_of(git: &GitRunner, root: &Path, repo_id: i64) -> Result<RepoPending, GitError> {
+    let status = read_status(git, root)?;
+    let mut ahead = status.ahead;
+    // A branch never pushed has no upstream to compare with: count the commits no remote has.
+    if status.upstream.is_none() && status.branch.is_some() && !status.unborn {
+        let ctx = AccountContext::default();
+        if !git.run_text(root, &ctx, ["remote"])?.is_empty() {
+            ahead = git
+                .run_text(
+                    root,
+                    &ctx,
+                    ["rev-list", "--count", "HEAD", "--not", "--remotes"],
+                )?
+                .parse()
+                .unwrap_or(0);
+        }
+    }
+    Ok(RepoPending {
+        repo_id,
+        changes: changed_files(&status),
+        conflicts: status.conflicted.len() as u32,
+        ahead,
+        behind: status.behind,
+    })
+}
+
+/// Uncommitted files and commits to push / pull of one repository. Local state only.
+#[tauri::command]
+#[specta::specta]
+pub async fn repo_pending(app: AppHandle, repo_id: i64) -> AppResult<RepoPending> {
+    read(app, repo_id, move |git, repo| {
+        Ok(pending_of(git, repo, repo_id)?)
+    })
+    .await
+}
+
 fn overview_of(git: &GitRunner, root: &Path, mut row: RepoOverview) -> RepoOverview {
     match read_status(git, root) {
         Ok(status) => {
-            let mut paths: Vec<&str> = status
-                .staged
-                .iter()
-                .chain(&status.unstaged)
-                .map(|e| e.path.as_str())
-                .collect();
-            paths.sort_unstable();
-            paths.dedup();
-            row.changes = paths.len() as u32;
+            row.changes = changed_files(&status);
             row.conflicts = status.conflicted.len() as u32;
             row.branch = status.branch;
             row.upstream = status.upstream;
@@ -435,6 +490,60 @@ mod tests {
             .body(clip("Push done (notification test)", NOTIFY_BODY_CHARS))
             .show()
             .expect("the operating system accepted the notification");
+    }
+
+    #[test]
+    fn pending_counts_files_and_commits_no_remote_has() {
+        let dir = tempfile::tempdir().unwrap();
+        let git = GitRunner::default();
+        let ctx = AccountContext::default();
+        let root = nanomgg_git_engine::repo::init(&git, &dir.path().join("r"), "main")
+            .unwrap()
+            .root;
+        let run = |args: &[&str]| git.run_text(&root, &ctx, args).unwrap();
+        let commit = |name: &str| {
+            std::fs::write(root.join(name), name).unwrap();
+            run(&["add", "."]);
+            run(&[
+                "-c",
+                "user.name=t",
+                "-c",
+                "user.email=t@t",
+                "-c",
+                "commit.gpgsign=false",
+                "commit",
+                "-m",
+                name,
+            ]);
+        };
+        // No commit yet: nothing to push, one new file.
+        std::fs::write(root.join("a"), "a").unwrap();
+        let p = pending_of(&git, &root, 1).unwrap();
+        assert_eq!((p.changes, p.ahead, p.behind), (1, 0, 0));
+
+        // Commits without any remote are not "to push".
+        commit("a");
+        assert_eq!(pending_of(&git, &root, 1).unwrap().ahead, 0);
+
+        let bare = dir.path().join("bare.git");
+        run(&["init", "--bare", bare.to_str().unwrap()]);
+        run(&["remote", "add", "origin", bare.to_str().unwrap()]);
+        assert_eq!(pending_of(&git, &root, 1).unwrap().ahead, 1);
+        run(&["push", "-u", "origin", "main"]);
+        assert_eq!(pending_of(&git, &root, 1).unwrap().ahead, 0);
+
+        // A new branch without upstream counts only its own commits.
+        run(&["checkout", "-b", "feature"]);
+        commit("b");
+        let p = pending_of(&git, &root, 1).unwrap();
+        assert_eq!((p.changes, p.ahead), (0, 1));
+
+        // One behind the upstream.
+        run(&["checkout", "main"]);
+        run(&["push", "origin", "feature:main"]);
+        run(&["fetch"]);
+        let p = pending_of(&git, &root, 1).unwrap();
+        assert_eq!((p.ahead, p.behind), (0, 1));
     }
 
     #[test]

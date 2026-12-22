@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { isTauri } from "@tauri-apps/api/core";
 import { commands, events } from "@/ipc";
 import { queryClient } from "@/lib/queryClient";
+import { refreshPending } from "@/features/pending/queries";
 import { isQuiet } from "@/stores/quietRepos";
 
 export const repoKeys = {
@@ -46,6 +47,7 @@ export function useRepoChangeEvents() {
     void events.repoChanged
       .listen(({ payload }) => {
         const id = payload.repoId;
+        refreshPending(id);
         if (payload.refs) {
           void queryClient.invalidateQueries({ queryKey: repoKeys.refs(id) });
           void queryClient.invalidateQueries({ queryKey: repoKeys.graph(id) });

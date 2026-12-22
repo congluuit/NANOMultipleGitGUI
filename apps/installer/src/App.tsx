@@ -209,7 +209,7 @@ function Sidebar({ t, step, version }: { t: T; step: Step; version: string }) {
           className="rounded-2xl shadow-lg ring-2 ring-white/25"
         />
         <div className="leading-tight">
-          <div className="text-[16px] font-bold tracking-tight">NANOMultipleGitGUI</div>
+          <div className="text-[16px] font-bold tracking-tight">NANO Multiple Git GUI</div>
           <div className="mt-0.5 text-[11.5px] text-white/75">{t("sidebar.tagline")}</div>
         </div>
       </div>

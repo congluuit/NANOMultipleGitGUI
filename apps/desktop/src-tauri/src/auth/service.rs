@@ -147,10 +147,12 @@ pub fn pat_url(provider: &Provider) -> String {
     let scopes = pat_scopes(provider).join(",");
     match family(provider) {
         ProviderFamily::Github => {
-            format!("{base}/settings/tokens/new?scopes={scopes}&description=NANOMultipleGitGUI")
+            format!(
+                "{base}/settings/tokens/new?scopes={scopes}&description=NANO%20Multiple%20Git%20GUI"
+            )
         }
         ProviderFamily::Gitlab => format!(
-            "{base}/-/user_settings/personal_access_tokens?name=NANOMultipleGitGUI&scopes={scopes}"
+            "{base}/-/user_settings/personal_access_tokens?name=NANO%20Multiple%20Git%20GUI&scopes={scopes}"
         ),
     }
 }

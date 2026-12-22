@@ -2,7 +2,7 @@ use crate::BackupKind;
 
 #[derive(Debug, thiserror::Error)]
 pub enum BackupError {
-    #[error("the file is not a NANOMultipleGitGUI backup")]
+    #[error("the file is not a NANO Multiple Git GUI backup")]
     NotABackup,
     #[error("the file was made by a newer version of the app (format v{0})")]
     NewerFormat(u32),

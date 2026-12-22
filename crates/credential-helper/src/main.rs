@@ -81,13 +81,13 @@ fn get() {
             println!("quit=1");
         }
         Ok(CredentialResponse::Secret { .. }) => warn("unexpected answer from the app"),
-        Err(e) => warn(&format!("cannot reach NANOMultipleGitGUI ({e})")),
+        Err(e) => warn(&format!("cannot reach NANO Multiple Git GUI ({e})")),
     }
 }
 
 fn askpass(prompt: &str) -> ExitCode {
     let Some((socket, session, account)) = session_env() else {
-        warn("askpass used outside NANOMultipleGitGUI");
+        warn("askpass used outside NANO Multiple Git GUI");
         return ExitCode::FAILURE;
     };
     let request = AskpassRequest::new(session, account, prompt.to_owned());
@@ -108,7 +108,7 @@ fn askpass(prompt: &str) -> ExitCode {
             ExitCode::FAILURE
         }
         Err(e) => {
-            warn(&format!("cannot reach NANOMultipleGitGUI ({e})"));
+            warn(&format!("cannot reach NANO Multiple Git GUI ({e})"));
             ExitCode::FAILURE
         }
     }
