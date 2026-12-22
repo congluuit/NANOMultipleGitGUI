@@ -12,7 +12,7 @@
  * real model.
  */
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { chromium, expect, test, type Browser, type Page } from "@playwright/test";
@@ -120,6 +120,38 @@ test("opens the repository and lists recent branches from git's reflog", async (
   // AI is off on a new profile: no AI button anywhere near the commit box.
   await expect(page.getByTestId("ai-review")).toHaveCount(0);
   await expect(page.getByTestId("ai-suggest")).toHaveCount(0);
+});
+
+test("tab badges follow the files and commits of the repository", async () => {
+  const tab = page.getByRole("tab", { name: /repo/ });
+  await expect(tab).toContainText("1 file to commit");
+  writeFileSync(path.join(REPO, "new.txt"), "new");
+  await expect(tab).toContainText("2 files to commit", { timeout: 15_000 });
+  rmSync(path.join(REPO, "new.txt"));
+  git("commit", "-q", "--allow-empty", "-m", "Not pushed");
+  await expect(tab).toContainText("1 file to commit, 1 commit to push", { timeout: 15_000 });
+  git("reset", "-q", "--soft", "HEAD~1");
+  await expect(tab).not.toContainText("to push", { timeout: 15_000 });
+});
+
+test("a project is saved, survives a reload, and deleting it keeps the tab", async () => {
+  const switcher = page.getByTestId("project-switcher");
+  await switcher.click();
+  await page.getByRole("menuitem", { name: "New project…" }).click();
+  await dialog().getByLabel("Project name").fill("Sample project");
+  await dialog().getByRole("checkbox").first().check();
+  await dialog().getByRole("button", { name: "Create project" }).click();
+  await expect(switcher).toHaveAccessibleName("Project: Sample project");
+
+  await page.reload();
+  await expect(switcher).toHaveAccessibleName("Project: Sample project", { timeout: 30_000 });
+  await expect(page.getByRole("tab", { name: /repo/ })).toHaveAttribute("aria-selected", "true");
+
+  await switcher.click();
+  await page.getByRole("menuitem", { name: "Delete Sample project" }).click();
+  await expect(page.getByRole("tab", { name: /repo/ })).toBeVisible();
+  const { projects } = await invoke<{ projects: unknown[] }>("projects_state");
+  expect(projects).toEqual([]);
 });
 
 test("highlights the changed words inside an edited line", async () => {
